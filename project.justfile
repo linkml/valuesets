@@ -60,13 +60,8 @@ validate-merged:
 
 # Generate OWL from merged hierarchy
 [group('model development')]
-gen-owl:
+gen-owl: merge-hierarchy
   @echo "🦉 Generating OWL from merged hierarchy..."
-  # Ensure merged hierarchy exists
-  @if [ ! -f src/valuesets/merged/merged_hierarchy.yaml ]; then \
-    echo "⚠️  Merged hierarchy not found, creating it..."; \
-    just merge-hierarchy; \
-  fi
   # Create output directory
   mkdir -p project/owl
   # Generate OWL
