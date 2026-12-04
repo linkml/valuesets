@@ -827,6 +827,62 @@ BiologicalKingdom._metadata = {
     "VIRUSES": {'description': 'Viruses (not a true kingdom)', 'meaning': 'NCBITaxon:10239'},
 }
 
+class DarwinCoreEstablishmentMeans(RichEnum):
+    """
+    Describes whether modern human activity accounts for a taxon's presence. Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning IRI for dwciri:establishmentMeans.
+    """
+    # Enum members
+    NATIVE = "native"
+    NATIVEREINTRODUCED = "nativeReintroduced"
+    INTRODUCED = "introduced"
+    INTRODUCEDASSISTEDCOLONISATION = "introducedAssistedColonisation"
+    VAGRANT = "vagrant"
+    UNCERTAIN = "uncertain"
+    NATIVEENDEMIC = "nativeEndemic"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DarwinCoreEstablishmentMeans._metadata = {
+    "NATIVE": {'description': "The taxon occurs within its natural range, as understood from the area's biogeographic history.", 'meaning': 'dwcem:e001'},
+    "NATIVEREINTRODUCED": {'description': 'People returned the taxon to a part of its natural range where it had died out.', 'meaning': 'dwcem:e002'},
+    "INTRODUCED": {'description': 'Human activity brought the taxon beyond its natural range, deliberately or inadvertently.', 'meaning': 'dwcem:e003'},
+    "INTRODUCEDASSISTEDCOLONISATION": {'description': 'People moved the taxon outside its natural range to establish a self-sustaining wild population.', 'meaning': 'dwcem:e004'},
+    "VAGRANT": {'description': 'The taxon occurs temporarily far beyond the area where it normally lives or migrates.', 'meaning': 'dwcem:e005'},
+    "UNCERTAIN": {'description': "Available evidence leaves the origin of the taxon's presence in the area unresolved.", 'meaning': 'dwcem:e006'},
+    "NATIVEENDEMIC": {'description': "The taxon's entire natural distribution lies within the geographic area in question.", 'meaning': 'dwcem:e007'},
+}
+
+class DarwinCoreDegreeOfEstablishment(RichEnum):
+    """
+    Describes survival, reproduction and spread. Use the case-sensitive string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment. The blackburn_category annotation gives the corresponding invasion-framework category.
+    """
+    # Enum members
+    NATIVE = "native"
+    CAPTIVE = "captive"
+    CULTIVATED = "cultivated"
+    RELEASED = "released"
+    FAILING = "failing"
+    CASUAL = "casual"
+    REPRODUCING = "reproducing"
+    ESTABLISHED = "established"
+    COLONISING = "colonising"
+    INVASIVE = "invasive"
+    WIDESPREADINVASIVE = "widespreadInvasive"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DarwinCoreDegreeOfEstablishment._metadata = {
+    "NATIVE": {'description': 'The individuals remain within their native range.', 'meaning': 'dwcdoe:d001', 'annotations': {'blackburn_category': 'A'}},
+    "CAPTIVE": {'description': 'Individuals are held in captivity or quarantine with measures to prevent escape of individuals or propagules.', 'meaning': 'dwcdoe:d002', 'annotations': {'blackburn_category': 'B1'}},
+    "CULTIVATED": {'description': 'Individuals grow under cultivation, with little or no containment to prevent dispersal.', 'meaning': 'dwcdoe:d003', 'annotations': {'blackburn_category': 'B2'}},
+    "RELEASED": {'description': 'People have released individuals directly into a new environment.', 'meaning': 'dwcdoe:d004', 'annotations': {'blackburn_category': 'B3'}},
+    "FAILING": {'description': 'Released individuals cannot persist for a significant time outside captivity or cultivation.', 'meaning': 'dwcdoe:d005', 'annotations': {'blackburn_category': 'C0'}},
+    "CASUAL": {'description': 'Individuals persist outside captivity or cultivation without reproducing.', 'meaning': 'dwcdoe:d006', 'annotations': {'blackburn_category': 'C1'}},
+    "REPRODUCING": {'description': 'Individuals reproduce outside captivity or cultivation, but reproduction cannot sustain the population.', 'meaning': 'dwcdoe:d007', 'annotations': {'blackburn_category': 'C2'}},
+    "ESTABLISHED": {'description': 'Reproduction sustains the population outside captivity or cultivation at the introduction site.', 'meaning': 'dwcdoe:d008', 'annotations': {'blackburn_category': 'C3'}},
+    "COLONISING": {'description': 'The population sustains itself, and individuals survive a significant distance from the introduction site.', 'meaning': 'dwcdoe:d009', 'annotations': {'blackburn_category': 'D1'}},
+    "INVASIVE": {'description': 'The population sustains itself, and individuals both survive and reproduce far from the introduction site.', 'meaning': 'dwcdoe:d010', 'annotations': {'blackburn_category': 'D2'}},
+    "WIDESPREADINVASIVE": {'description': 'Individuals disperse, survive and reproduce across multiple sites, habitats and regions. Reserve this category for the highest degree of encroachment.', 'meaning': 'dwcdoe:d011', 'annotations': {'blackburn_category': 'E'}},
+}
+
 class CellCyclePhase(RichEnum):
     """
     Major phases of the eukaryotic cell cycle
@@ -9837,6 +9893,54 @@ HydrogeologyWellType._metadata = {
     "EXTRACTION_WELL": {'description': 'A well used to remove contaminated groundwater as part of remediation activities'},
     "RECHARGE_WELL": {'description': 'A well used to artificially replenish groundwater by injecting treated water into an aquifer'},
     "GEOTHERMAL_WELL": {'description': 'A well drilled to access geothermal resources for energy production or direct use'},
+}
+
+class CanadianSoilDrainageClass(RichEnum):
+    """
+    Rate at which a soil profile loses water relative to its supply. The Soil Name Table uses different codes for these classes than Soil Landscapes of Canada version 1.0.
+    """
+    # Enum members
+    VR = "VR"
+    R = "R"
+    W = "W"
+    MW = "MW"
+    I = "I"
+    P = "P"
+    VP = "VP"
+    _ = "-"
+
+# Set metadata after class creation to avoid it becoming an enum member
+CanadianSoilDrainageClass._metadata = {
+    "VR": {'description': 'Water drains very rapidly relative to supply. The control section usually stores less than 2.5 cm of available water.'},
+    "R": {'description': 'Water drains rapidly. The control section typically stores 2.5 to 4 cm of available water.'},
+    "W": {'description': 'Water drains readily. The control section typically stores 4 to 5 cm of available water.'},
+    "MW": {'description': 'Restricted permeability, a shallow water table or a low gradient slows drainage. Typical water storage is 5 to 6 cm.'},
+    "I": {'description': 'Slow water removal keeps the profile wet for a significant part of the growing season.'},
+    "P": {'description': 'The profile stays wet through much of the unfrozen period, often with inputs from groundwater or subsurface flow.'},
+    "VP": {'description': 'The water table stays at or on the surface for most of the unfrozen period.'},
+    "_": {'description': 'The material, such as rock or ice, has no applicable soil drainage class.'},
+}
+
+class CanadianSoilWaterTableClass(RichEnum):
+    """
+    Presence and timing of a water table at a depth of 100 cm in the soil profile. A present water table can have an unspecified period. The table also assigns separate codes to an absent water table and an inapplicable field.
+    """
+    # Enum members
+    YB = "YB"
+    YG = "YG"
+    YN = "YN"
+    YU = "YU"
+    NO = "NO"
+    _ = "-"
+
+# Set metadata after class creation to avoid it becoming an enum member
+CanadianSoilWaterTableClass._metadata = {
+    "YB": {'description': 'The water table is present year-round.'},
+    "YG": {'description': 'The water table is present during the growing season.'},
+    "YN": {'description': 'The water table is present outside the growing season.'},
+    "YU": {'description': 'A water table is present, with its period of occurrence unspecified.'},
+    "NO": {'description': 'A water table is absent at this depth throughout the year.'},
+    "_": {'description': 'The water table field does not apply to this record.'},
 }
 
 class RemoteSensingPlatformType(RichEnum):

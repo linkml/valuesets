@@ -1380,6 +1380,34 @@
             "title": "CanadianProvinceCodeEnum",
             "type": "string"
         },
+        "CanadianSoilDrainageClass": {
+            "description": "Rate at which a soil profile loses water relative to its supply. The Soil Name Table uses different codes for these classes than Soil Landscapes of Canada version 1.0.",
+            "enum": [
+                "VR",
+                "R",
+                "W",
+                "MW",
+                "I",
+                "P",
+                "VP",
+                "-"
+            ],
+            "title": "CanadianSoilDrainageClass",
+            "type": "string"
+        },
+        "CanadianSoilWaterTableClass": {
+            "description": "Presence and timing of a water table at a depth of 100 cm in the soil profile. A present water table can have an unspecified period. The table also assigns separate codes to an absent water table and an inapplicable field.",
+            "enum": [
+                "YB",
+                "YG",
+                "YN",
+                "YU",
+                "NO",
+                "-"
+            ],
+            "title": "CanadianSoilWaterTableClass",
+            "type": "string"
+        },
         "Cancer": {
             "description": "Neoplastic and cancerous diseases",
             "title": "Cancer",
@@ -3095,6 +3123,38 @@
                 "CHECKPOINT_ADAPTATION"
             ],
             "title": "DNADamageResponse",
+            "type": "string"
+        },
+        "DarwinCoreDegreeOfEstablishment": {
+            "description": "Describes survival, reproduction and spread. Use the case-sensitive string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment. The blackburn_category annotation gives the corresponding invasion-framework category.",
+            "enum": [
+                "native",
+                "captive",
+                "cultivated",
+                "released",
+                "failing",
+                "casual",
+                "reproducing",
+                "established",
+                "colonising",
+                "invasive",
+                "widespreadInvasive"
+            ],
+            "title": "DarwinCoreDegreeOfEstablishment",
+            "type": "string"
+        },
+        "DarwinCoreEstablishmentMeans": {
+            "description": "Describes whether modern human activity accounts for a taxon's presence. Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning IRI for dwciri:establishmentMeans.",
+            "enum": [
+                "native",
+                "nativeReintroduced",
+                "introduced",
+                "introducedAssistedColonisation",
+                "vagrant",
+                "uncertain",
+                "nativeEndemic"
+            ],
+            "title": "DarwinCoreEstablishmentMeans",
             "type": "string"
         },
         "DataAbsentEnum": {

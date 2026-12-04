@@ -16,6 +16,7 @@ imports:
 - investigation
 - bio/go_evidence
 - bio/taxonomy
+- bio/darwin_core_establishment
 - bio/cell_cycle
 - bio/genome_features
 - bio/bio_entities
@@ -80,6 +81,7 @@ imports:
 - spatial/spatial_qualifiers
 - earth_science/subsurface
 - earth_science/hydrogeology
+- earth_science/canadian_soil_water
 - earth_science/remote_sensing
 - earth_science/water_resources
 - materials_science/crystal_structures
@@ -2537,6 +2539,196 @@ enums:
         text: VIRUSES
         description: Viruses (not a true kingdom)
         meaning: NCBITaxon:10239
+  DarwinCoreEstablishmentMeans:
+    name: DarwinCoreEstablishmentMeans
+    definition_uri: https://w3id.org/valuesets/DarwinCoreEstablishmentMeans
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Describes whether modern human activity accounts for a taxon's presence.
+      Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning
+      IRI for dwciri:establishmentMeans.
+    title: Darwin Core Establishment Means
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    source: http://rs.tdwg.org/dwc/doc/em/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/em/
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    enum_uri: dwcem:e
+    permissible_values:
+      native:
+        text: native
+        description: The taxon occurs within its natural range, as understood from
+          the area's biogeographic history.
+        meaning: dwcem:e001
+        title: native (indigenous)
+      nativeReintroduced:
+        text: nativeReintroduced
+        description: People returned the taxon to a part of its natural range where
+          it had died out.
+        meaning: dwcem:e002
+        title: 'native: reintroduced'
+      introduced:
+        text: introduced
+        description: Human activity brought the taxon beyond its natural range, deliberately
+          or inadvertently.
+        meaning: dwcem:e003
+        title: introduced (alien, exotic, non-native, nonindigenous)
+      introducedAssistedColonisation:
+        text: introducedAssistedColonisation
+        description: People moved the taxon outside its natural range to establish
+          a self-sustaining wild population.
+        meaning: dwcem:e004
+        title: 'introduced: assisted colonisation'
+      vagrant:
+        text: vagrant
+        description: The taxon occurs temporarily far beyond the area where it normally
+          lives or migrates.
+        meaning: dwcem:e005
+        title: vagrant (casual)
+      uncertain:
+        text: uncertain
+        description: Available evidence leaves the origin of the taxon's presence
+          in the area unresolved.
+        meaning: dwcem:e006
+        title: uncertain (unknown, cryptogenic)
+      nativeEndemic:
+        text: nativeEndemic
+        description: The taxon's entire natural distribution lies within the geographic
+          area in question.
+        meaning: dwcem:e007
+        title: 'native: endemic'
+  DarwinCoreDegreeOfEstablishment:
+    name: DarwinCoreDegreeOfEstablishment
+    definition_uri: https://w3id.org/valuesets/DarwinCoreDegreeOfEstablishment
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Describes survival, reproduction and spread. Use the case-sensitive
+      string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment.
+      The blackburn_category annotation gives the corresponding invasion-framework
+      category.
+    title: Darwin Core Degree of Establishment
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    source: http://rs.tdwg.org/dwc/doc/doe/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/doe/
+    - https://doi.org/10.1016/j.tree.2011.03.023
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    enum_uri: dwcdoe:d
+    permissible_values:
+      native:
+        text: native
+        description: The individuals remain within their native range.
+        meaning: dwcdoe:d001
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: A
+        title: native (category A)
+      captive:
+        text: captive
+        description: Individuals are held in captivity or quarantine with measures
+          to prevent escape of individuals or propagules.
+        meaning: dwcdoe:d002
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B1
+        title: captive (category B1)
+      cultivated:
+        text: cultivated
+        description: Individuals grow under cultivation, with little or no containment
+          to prevent dispersal.
+        meaning: dwcdoe:d003
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B2
+        title: cultivated (category B2)
+      released:
+        text: released
+        description: People have released individuals directly into a new environment.
+        meaning: dwcdoe:d004
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B3
+        title: released (category B3)
+      failing:
+        text: failing
+        description: Released individuals cannot persist for a significant time outside
+          captivity or cultivation.
+        meaning: dwcdoe:d005
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C0
+        title: failing (category C0)
+      casual:
+        text: casual
+        description: Individuals persist outside captivity or cultivation without
+          reproducing.
+        meaning: dwcdoe:d006
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C1
+        title: casual (category C1)
+      reproducing:
+        text: reproducing
+        description: Individuals reproduce outside captivity or cultivation, but reproduction
+          cannot sustain the population.
+        meaning: dwcdoe:d007
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C2
+        title: reproducing (category C2)
+      established:
+        text: established
+        description: Reproduction sustains the population outside captivity or cultivation
+          at the introduction site.
+        meaning: dwcdoe:d008
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C3
+        title: established (category C3)
+      colonising:
+        text: colonising
+        description: The population sustains itself, and individuals survive a significant
+          distance from the introduction site.
+        meaning: dwcdoe:d009
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: D1
+        title: colonising (category D1)
+      invasive:
+        text: invasive
+        description: The population sustains itself, and individuals both survive
+          and reproduce far from the introduction site.
+        meaning: dwcdoe:d010
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: D2
+        title: invasive (category D2)
+      widespreadInvasive:
+        text: widespreadInvasive
+        description: Individuals disperse, survive and reproduce across multiple sites,
+          habitats and regions. Reserve this category for the highest degree of encroachment.
+        meaning: dwcdoe:d011
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: E
+        title: widespread invasive (category E)
   CellCyclePhase:
     name: CellCyclePhase
     definition_uri: https://w3id.org/valuesets/CellCyclePhase
@@ -31133,6 +31325,116 @@ enums:
           or direct use
         broad_mappings:
         - ENVO:01000002
+  CanadianSoilDrainageClass:
+    name: CanadianSoilDrainageClass
+    definition_uri: https://w3id.org/valuesets/CanadianSoilDrainageClass
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    annotations:
+      source_field:
+        tag: source_field
+        value: DRAINAGE
+      source_version:
+        tag: source_version
+        value: Soil Name Table v2 (2013-06-25)
+    description: Rate at which a soil profile loses water relative to its supply.
+      The Soil Name Table uses different codes for these classes than Soil Landscapes
+      of Canada version 1.0.
+    title: Canadian Soil Drainage Class
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    source: https://sis.agr.gc.ca/cansis/nsdb/soil/v2/snt/drainage.html
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      VR:
+        text: VR
+        description: Water drains very rapidly relative to supply. The control section
+          usually stores less than 2.5 cm of available water.
+        title: Very rapidly drained
+      R:
+        text: R
+        description: Water drains rapidly. The control section typically stores 2.5
+          to 4 cm of available water.
+        title: Rapidly drained
+      W:
+        text: W
+        description: Water drains readily. The control section typically stores 4
+          to 5 cm of available water.
+        title: Well drained
+      MW:
+        text: MW
+        description: Restricted permeability, a shallow water table or a low gradient
+          slows drainage. Typical water storage is 5 to 6 cm.
+        title: Moderately well drained
+      I:
+        text: I
+        description: Slow water removal keeps the profile wet for a significant part
+          of the growing season.
+        title: Imperfectly drained
+      P:
+        text: P
+        description: The profile stays wet through much of the unfrozen period, often
+          with inputs from groundwater or subsurface flow.
+        title: Poorly drained
+      VP:
+        text: VP
+        description: The water table stays at or on the surface for most of the unfrozen
+          period.
+        title: Very poorly drained
+      '-':
+        text: '-'
+        description: The material, such as rock or ice, has no applicable soil drainage
+          class.
+        title: Not applicable
+  CanadianSoilWaterTableClass:
+    name: CanadianSoilWaterTableClass
+    definition_uri: https://w3id.org/valuesets/CanadianSoilWaterTableClass
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    annotations:
+      source_field:
+        tag: source_field
+        value: WATERTBL
+      source_version:
+        tag: source_version
+        value: Soil Name Table v2 (2013-06-25)
+    description: Presence and timing of a water table at a depth of 100 cm in the
+      soil profile. A present water table can have an unspecified period. The table
+      also assigns separate codes to an absent water table and an inapplicable field.
+    title: Canadian Soil Water Table Characteristics
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    source: https://sis.agr.gc.ca/cansis/nsdb/soil/v2/snt/watertbl.html
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      YB:
+        text: YB
+        description: The water table is present year-round.
+        title: Always
+      YG:
+        text: YG
+        description: The water table is present during the growing season.
+        title: Growing season
+      YN:
+        text: YN
+        description: The water table is present outside the growing season.
+        title: Non growing season
+      YU:
+        text: YU
+        description: A water table is present, with its period of occurrence unspecified.
+        title: Unspecified period
+      'NO':
+        text: 'NO'
+        description: A water table is absent at this depth throughout the year.
+        title: Never
+      '-':
+        text: '-'
+        description: The water table field does not apply to this record.
+        title: Not applicable
   RemoteSensingPlatformType:
     name: RemoteSensingPlatformType
     definition_uri: https://w3id.org/valuesets/RemoteSensingPlatformType
@@ -84625,6 +84927,25 @@ slots:
     from_schema: https://w3id.org/valuesets/bio/taxonomy
     slot_uri: valuesets:biological_kingdom
     range: BiologicalKingdom
+  establishment_means:
+    name: establishment_means
+    definition_uri: https://w3id.org/valuesets/establishment_means
+    description: How a taxon came to occur at the recorded place and time.
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    mappings:
+    - dwc:establishmentMeans
+    slot_uri: dwc:establishmentMeans
+    range: DarwinCoreEstablishmentMeans
+  degree_of_establishment:
+    name: degree_of_establishment
+    definition_uri: https://w3id.org/valuesets/degree_of_establishment
+    description: Extent of survival, reproduction and spread at the recorded place
+      and time.
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    mappings:
+    - dwc:degreeOfEstablishment
+    slot_uri: dwc:degreeOfEstablishment
+    range: DarwinCoreDegreeOfEstablishment
   cell_cycle_phase:
     name: cell_cycle_phase
     definition_uri: https://w3id.org/valuesets/cell_cycle_phase
@@ -86717,6 +87038,20 @@ slots:
     from_schema: https://w3id.org/valuesets/earth_science/hydrogeology
     slot_uri: valuesets:hydrogeology_well_type
     range: HydrogeologyWellType
+  canadian_soil_drainage:
+    name: canadian_soil_drainage
+    definition_uri: https://w3id.org/valuesets/canadian_soil_drainage
+    description: Code from the DRAINAGE field of the NSDB Soil Name Table.
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    slot_uri: valuesets:canadian_soil_drainage
+    range: CanadianSoilDrainageClass
+  canadian_soil_water_table:
+    name: canadian_soil_water_table
+    definition_uri: https://w3id.org/valuesets/canadian_soil_water_table
+    description: Code from the WATERTBL field of the NSDB Soil Name Table.
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    slot_uri: valuesets:canadian_soil_water_table
+    range: CanadianSoilWaterTableClass
   remote_sensing_platform_type:
     name: remote_sensing_platform_type
     definition_uri: https://w3id.org/valuesets/remote_sensing_platform_type
@@ -89368,7 +89703,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-10-08T14:20:22'
-source_file_size: 4820
-generation_date: '2026-10-08T14:22:02'
+source_file_date: '2026-12-04T00:44:33'
+source_file_size: 4888
+generation_date: '2026-12-04T00:45:45'
 

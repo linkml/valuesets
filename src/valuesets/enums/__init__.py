@@ -33,6 +33,7 @@ from .bio.biosafety import BiosafetyLevelEnum
 from .bio.cell_cycle import CellCyclePhase, MitoticPhase, CellCycleCheckpoint, MeioticPhase, CellCycleRegulator, CellProliferationState, DNADamageResponse
 from .bio.cell_free_expression import CellFreeExpressionSystemEnum, CellFreeReactionFormatEnum, EnergyRegenerationSubstrateEnum, CellFreeApplicationEnum
 from .bio.currency_chemicals import CurrencyChemical
+from .bio.darwin_core_establishment import DarwinCoreEstablishmentMeans, DarwinCoreDegreeOfEstablishment
 from .bio.developmental_stages import HumanDevelopmentalStage, MouseDevelopmentalStage, HumanAgeGroupEnum, MousePostnatalAgeGroupEnum
 from .bio.expression_units import ExpressionUnitEnum, ConcentrationUnitEnum, TimeUnitEnum
 from .bio.gene_perturbation import GenePerturbationMethodEnum, GeneKnockoutMethodEnum, GenotypeEnum, VectorTypeEnum
@@ -138,6 +139,7 @@ from .data_science.sentiment_analysis import SentimentClassificationEnum, FineSe
 from .data_science.text_classification import NewsTopicCategoryEnum, ToxicityClassificationEnum, IntentClassificationEnum
 
 # Earth_Science domain
+from .earth_science.canadian_soil_water import CanadianSoilDrainageClass, CanadianSoilWaterTableClass
 from .earth_science.collection_methods import SESARCollectionMethod
 from .earth_science.fao_soil import FAOSoilType
 from .earth_science.hydrogeology import AquiferType, GroundwaterProcessType, HydrogeologyWellType
@@ -337,6 +339,8 @@ __all__ = [
     "CElegansChromosome",
     "CIOConfidenceLevel",
     "CanadianProvinceCodeEnum",
+    "CanadianSoilDrainageClass",
+    "CanadianSoilWaterTableClass",
     "CapabilityMaturityLevel",
     "CapabilityStatus",
     "CarbonIntensity",
@@ -413,6 +417,8 @@ __all__ = [
     "DNABaseEnum",
     "DNABaseExtendedEnum",
     "DNADamageResponse",
+    "DarwinCoreDegreeOfEstablishment",
+    "DarwinCoreEstablishmentMeans",
     "DataAbsentEnum",
     "DataCenterCoolingType",
     "DataCenterTierLevel",
