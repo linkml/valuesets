@@ -14,6 +14,7 @@ imports:
 - investigation
 - bio/go_evidence
 - bio/taxonomy
+- bio/darwin_core_establishment
 - bio/cell_cycle
 - bio/genome_features
 - bio/bio_entities
@@ -78,6 +79,7 @@ imports:
 - spatial/spatial_qualifiers
 - earth_science/subsurface
 - earth_science/hydrogeology
+- earth_science/canadian_soil_water
 - earth_science/remote_sensing
 - earth_science/water_resources
 - materials_science/crystal_structures

@@ -30,6 +30,9 @@ ontology_adapters:
   CHR:
   # INSDC assembly accessions (GCA_*) are checked against the NCBI Datasets API
   insdc.gca:
+  # TDWG publishes these SKOS vocabularies at rs.tdwg.org outside OBO and OLS.
+  dwcem:
+  dwcdoe:
 
   # Data format and computation ontologies
   EDAM: sqlite:obo:edam

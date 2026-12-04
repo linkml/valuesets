@@ -1,0 +1,154 @@
+name: darwin_core_establishment
+id: https://w3id.org/valuesets/bio/darwin_core_establishment
+title: Darwin Core Establishment Vocabularies
+description: TDWG controlled values for recording a taxon's origin and degree of establishment at a place and time.
+source: https://github.com/ClimateSmartAgCollab/term-harvester/blob/50dccc4244c4233977429bddcfb280580d28496b/examples/dwc/schema.yaml
+prefixes:
+  valuesets: https://w3id.org/valuesets/
+  valuesets_meta: https://w3id.org/valuesets/meta/
+  dwc: http://rs.tdwg.org/dwc/terms/
+  dwcem: http://rs.tdwg.org/dwcem/values/
+  dwcdoe: http://rs.tdwg.org/dwcdoe/values/
+default_prefix: valuesets
+
+slots:
+  establishment_means:
+    description: How a taxon came to occur at the recorded place and time.
+    slot_uri: dwc:establishmentMeans
+    range: DarwinCoreEstablishmentMeans
+  degree_of_establishment:
+    description: Extent of survival, reproduction and spread at the recorded place and time.
+    slot_uri: dwc:degreeOfEstablishment
+    range: DarwinCoreDegreeOfEstablishment
+
+enums:
+  DarwinCoreEstablishmentMeans:
+    title: Darwin Core Establishment Means
+    description: >-
+      Describes whether modern human activity accounts for a taxon's presence.
+      Use the case-sensitive string for dwc:establishmentMeans and the expanded
+      meaning IRI for dwciri:establishmentMeans.
+    enum_uri: dwcem:e
+    source: http://rs.tdwg.org/dwc/doc/em/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/em/
+    status: DRAFT
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      native:
+        title: native (indigenous)
+        description: The taxon occurs within its natural range, as understood from the area's biogeographic history.
+        meaning: dwcem:e001
+      nativeReintroduced:
+        title: 'native: reintroduced'
+        description: People returned the taxon to a part of its natural range where it had died out.
+        meaning: dwcem:e002
+      introduced:
+        title: introduced (alien, exotic, non-native, nonindigenous)
+        description: Human activity brought the taxon beyond its natural range, deliberately or inadvertently.
+        meaning: dwcem:e003
+      introducedAssistedColonisation:
+        title: 'introduced: assisted colonisation'
+        description: People moved the taxon outside its natural range to establish a self-sustaining wild population.
+        meaning: dwcem:e004
+      vagrant:
+        title: vagrant (casual)
+        description: The taxon occurs temporarily far beyond the area where it normally lives or migrates.
+        meaning: dwcem:e005
+      uncertain:
+        title: uncertain (unknown, cryptogenic)
+        description: Available evidence leaves the origin of the taxon's presence in the area unresolved.
+        meaning: dwcem:e006
+      nativeEndemic:
+        title: 'native: endemic'
+        description: The taxon's entire natural distribution lies within the geographic area in question.
+        meaning: dwcem:e007
+
+  DarwinCoreDegreeOfEstablishment:
+    title: Darwin Core Degree of Establishment
+    description: >-
+      Describes survival, reproduction and spread. Use the case-sensitive string for
+      dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment.
+      The blackburn_category annotation gives the corresponding invasion-framework category.
+    enum_uri: dwcdoe:d
+    source: http://rs.tdwg.org/dwc/doc/doe/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/doe/
+    - https://doi.org/10.1016/j.tree.2011.03.023
+    status: DRAFT
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      native:
+        title: native (category A)
+        description: The individuals remain within their native range.
+        meaning: dwcdoe:d001
+        annotations:
+          blackburn_category: A
+      captive:
+        title: captive (category B1)
+        description: Individuals are held in captivity or quarantine with measures to prevent escape of individuals or propagules.
+        meaning: dwcdoe:d002
+        annotations:
+          blackburn_category: B1
+      cultivated:
+        title: cultivated (category B2)
+        description: Individuals grow under cultivation, with little or no containment to prevent dispersal.
+        meaning: dwcdoe:d003
+        annotations:
+          blackburn_category: B2
+      released:
+        title: released (category B3)
+        description: People have released individuals directly into a new environment.
+        meaning: dwcdoe:d004
+        annotations:
+          blackburn_category: B3
+      failing:
+        title: failing (category C0)
+        description: Released individuals cannot persist for a significant time outside captivity or cultivation.
+        meaning: dwcdoe:d005
+        annotations:
+          blackburn_category: C0
+      casual:
+        title: casual (category C1)
+        description: Individuals persist outside captivity or cultivation without reproducing.
+        meaning: dwcdoe:d006
+        annotations:
+          blackburn_category: C1
+      reproducing:
+        title: reproducing (category C2)
+        description: Individuals reproduce outside captivity or cultivation, but reproduction cannot sustain the population.
+        meaning: dwcdoe:d007
+        annotations:
+          blackburn_category: C2
+      established:
+        title: established (category C3)
+        description: Reproduction sustains the population outside captivity or cultivation at the introduction site.
+        meaning: dwcdoe:d008
+        annotations:
+          blackburn_category: C3
+      colonising:
+        title: colonising (category D1)
+        description: The population sustains itself, and individuals survive a significant distance from the introduction site.
+        meaning: dwcdoe:d009
+        annotations:
+          blackburn_category: D1
+      invasive:
+        title: invasive (category D2)
+        description: The population sustains itself, and individuals both survive and reproduce far from the introduction site.
+        meaning: dwcdoe:d010
+        annotations:
+          blackburn_category: D2
+      widespreadInvasive:
+        title: widespread invasive (category E)
+        description: Individuals disperse, survive and reproduce across multiple sites, habitats and regions. Reserve this category for the highest degree of encroachment.
+        meaning: dwcdoe:d011
+        annotations:
+          blackburn_category: E
