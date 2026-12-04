@@ -1,9 +1,12 @@
 """Protect source codes that differ from display labels, category codes or YAML scalars."""
 
 from pathlib import Path
+from runpy import run_path
 
 import pytest
 import yaml
+
+from valuesets.generators.modular_rich_generator import ModularRichEnumGenerator
 
 
 SCHEMA = Path(__file__).resolve().parents[1] / "src" / "valuesets" / "schema"
@@ -23,6 +26,7 @@ def test_darwin_core_codes_and_categories():
     assert means["introducedAssistedColonisation"]["meaning"] == "dwcem:e004"
     assert degree["widespreadInvasive"]["meaning"] == "dwcdoe:d011"
     assert degree["widespreadInvasive"]["annotations"]["blackburn_category"] == "E"
+    # The harvested example used Blackburn categories as Darwin Core wire values.
     assert {pv["annotations"]["blackburn_category"] for pv in degree.values()}.isdisjoint(degree)
 
 
@@ -39,3 +43,14 @@ def test_soil_codes_are_literal_strings(name, codes):
     assert values["-"]["title"] == "Not applicable"
     if "NO" in values:
         assert values["NO"]["title"] == "Never"
+
+
+def test_generated_soil_sentinels(tmp_path):
+    module = Path("earth_science/canadian_soil_water.yaml")
+    generator = ModularRichEnumGenerator(SCHEMA, tmp_path)
+    generator.process_schema_file(SCHEMA / module)
+    enums = run_path(str(tmp_path / module.with_suffix(".py")))
+    water_table = enums["CanadianSoilWaterTableClass"]
+    assert water_table("NO").value == "NO"
+    assert water_table("-").value == "-"
+    assert enums["CanadianSoilDrainageClass"]("-").value == "-"
