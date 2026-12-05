@@ -1380,6 +1380,34 @@
             "title": "CanadianProvinceCodeEnum",
             "type": "string"
         },
+        "CanadianSoilDrainageClass": {
+            "description": "Rate at which a soil profile loses water relative to its supply. The Soil Name Table uses different codes for these classes than Soil Landscapes of Canada version 1.0.",
+            "enum": [
+                "VR",
+                "R",
+                "W",
+                "MW",
+                "I",
+                "P",
+                "VP",
+                "-"
+            ],
+            "title": "CanadianSoilDrainageClass",
+            "type": "string"
+        },
+        "CanadianSoilWaterTableClass": {
+            "description": "Presence and timing of a water table at a depth of 100 cm in the soil profile. A present water table can have an unspecified period. The table also assigns separate codes to an absent water table and an inapplicable field.",
+            "enum": [
+                "YB",
+                "YG",
+                "YN",
+                "YU",
+                "NO",
+                "-"
+            ],
+            "title": "CanadianSoilWaterTableClass",
+            "type": "string"
+        },
         "Cancer": {
             "description": "Neoplastic and cancerous diseases",
             "title": "Cancer",
@@ -3097,6 +3125,38 @@
             "title": "DNADamageResponse",
             "type": "string"
         },
+        "DarwinCoreDegreeOfEstablishment": {
+            "description": "Describes survival, reproduction and spread. Use the case-sensitive string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment. The blackburn_category annotation gives the corresponding invasion-framework category.",
+            "enum": [
+                "native",
+                "captive",
+                "cultivated",
+                "released",
+                "failing",
+                "casual",
+                "reproducing",
+                "established",
+                "colonising",
+                "invasive",
+                "widespreadInvasive"
+            ],
+            "title": "DarwinCoreDegreeOfEstablishment",
+            "type": "string"
+        },
+        "DarwinCoreEstablishmentMeans": {
+            "description": "Describes whether modern human activity accounts for a taxon's presence. Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning IRI for dwciri:establishmentMeans.",
+            "enum": [
+                "native",
+                "nativeReintroduced",
+                "introduced",
+                "introducedAssistedColonisation",
+                "vagrant",
+                "uncertain",
+                "nativeEndemic"
+            ],
+            "title": "DarwinCoreEstablishmentMeans",
+            "type": "string"
+        },
         "DataAbsentEnum": {
             "description": "Used to specify why the normally expected content of the data element is missing.",
             "enum": [
@@ -3361,12 +3421,25 @@
             "description": "Additional conditions and modifiers for data use from the GA4GH Data Use Ontology (DUO).",
             "enum": [
                 "NPUNCU",
-                "NPO",
                 "NCU",
                 "IRB",
                 "NRES",
                 "NMDS",
-                "RS"
+                "RS",
+                "PUB",
+                "US",
+                "NPOA",
+                "COL",
+                "TS",
+                "NPU",
+                "MOR",
+                "GSO",
+                "RTN",
+                "CC",
+                "IS",
+                "GS",
+                "PS",
+                "NPO"
             ],
             "title": "DataUseModifierEnum",
             "type": "string"
@@ -3377,6 +3450,8 @@
                 "GRU",
                 "HMB",
                 "DS",
+                "NRES",
+                "POA",
                 "NO_RESTRICTION"
             ],
             "title": "DataUsePermissionEnum",
@@ -3758,6 +3833,23 @@
                 "OTIC"
             ],
             "title": "DrugRouteEnum",
+            "type": "string"
+        },
+        "DuoResearchPurposeEnum": {
+            "description": "DUO classes describing an investigation under OBI:0000066, including biomedical research and its subclasses. The keys are local names derived from the OWL labels.",
+            "enum": [
+                "METHOD_DEVELOPMENT",
+                "POPULATION_RESEARCH",
+                "ANCESTRY_RESEARCH",
+                "AGE_CATEGORY_RESEARCH",
+                "GENDER_CATEGORY_RESEARCH",
+                "RESEARCH_CONTROL",
+                "BIOMEDICAL_RESEARCH",
+                "GENETIC_RESEARCH",
+                "DRUG_DEVELOPMENT_RESEARCH",
+                "DISEASE_CATEGORY_RESEARCH"
+            ],
+            "title": "DuoResearchPurposeEnum",
             "type": "string"
         },
         "EconomicSectorEnum": {
@@ -5683,6 +5775,22 @@
                 "HISTORICAL"
             ],
             "title": "HistoricalStatusEnum",
+            "type": "string"
+        },
+        "Hl7ResearchPurposeEnum": {
+            "description": "The HRESCH branch of HL7 v3 ActReason, including HRESCH itself. This snapshot supplies the codes for LinkML validators and Python enums.",
+            "enum": [
+                "HRESCH",
+                "BIORCH",
+                "CLINTRCH",
+                "CLINTRCHNPC",
+                "CLINTRCHPC",
+                "PRECLINTRCH",
+                "DSRCH",
+                "POARCH",
+                "TRANSRCH"
+            ],
+            "title": "Hl7ResearchPurposeEnum",
             "type": "string"
         },
         "HomoscedasticityTestEnum": {
