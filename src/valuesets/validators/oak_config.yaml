@@ -14,6 +14,9 @@ ontology_adapters:
 
   # Investigations, experiments, and protocols
   OBI: sqlite:obo:obi
+  DUO: sqlite:obo:duo
+  # The pinned HL7 FHIR CodeSystem is checked in tests/test_data_use.py.
+  ActReason:
   STATO: sqlite:obo:stato
   MS: sqlite:obo:ms
   mixs:
