@@ -326,6 +326,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../how-to-guides/data-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Describe a data access request
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to-guides/agentic-ide-support/" class="md-nav__link">
         
   
@@ -709,10 +732,12 @@
 <!-- bioportal-link -->
 <p><a href="https://bioportal.bioontology.org/ontologies/VALUESETS?p=classes&amp;conceptid=https%3A%2F%2Fw3id.org%2Fvaluesets%2FDataUsePermissionEnum">View in BioPortal</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
+<!-- annotations-table -->
 <table>
 <thead>
 <tr>
 <th>Value</th>
+<th>Title</th>
 <th>Meaning</th>
 <th>Description</th>
 </tr>
@@ -720,23 +745,39 @@
 <tbody>
 <tr>
 <td>GRU</td>
-<td>DUO:0000042</td>
-<td>General research use - allowed for any research purpose including health/medi...</td>
+<td>general research use</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000042">DUO:0000042</a></td>
+<td>General research use - allowed for any research purpose including health/medical/biomedical, fundamental biology, population origins, statistical methods development, and social-sciences research.</td>
 </tr>
 <tr>
 <td>HMB</td>
-<td>DUO:0000006</td>
-<td>Health/medical/biomedical research only - does not include study of populatio...</td>
+<td>health or medical or biomedical research</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000006">DUO:0000006</a></td>
+<td>Health/medical/biomedical research only - does not include study of population origins or ancestry.</td>
 </tr>
 <tr>
 <td>DS</td>
-<td>DUO:0000007</td>
-<td>Disease-specific research - use allowed only for research related to specifie...</td>
+<td>disease specific research</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000007">DUO:0000007</a></td>
+<td>Disease-specific research - use allowed only for research related to specified disease(s). Should be coupled with disease ontology term.</td>
+</tr>
+<tr>
+<td>NRES</td>
+<td>no restriction</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000004">DUO:0000004</a></td>
+<td>This data use permission indicates there is no restriction on use.</td>
+</tr>
+<tr>
+<td>POA</td>
+<td>population origins or ancestry research only</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000011">DUO:0000011</a></td>
+<td>This data use permission indicates that use of the data is limited to the study of population origins or ancestry.</td>
 </tr>
 <tr>
 <td>NO_RESTRICTION</td>
-<td>DUO:0000004</td>
-<td>No restriction on use of the data</td>
+<td>no restriction</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000004">DUO:0000004</a></td>
+<td>No restriction on use of the data.</td>
 </tr>
 </tbody>
 </table>
@@ -757,8 +798,8 @@
 </table>
 <h2 id="see-also">See Also</h2>
 <ul>
-<li><a href="https://github.com/EBISPOT/DUO">https://github.com/EBISPOT/DUO</a></li>
-<li><a href="https://www.ga4gh.org/">https://www.ga4gh.org/</a></li>
+<li><a href="https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv">https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv</a></li>
+<li><a href="https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl">https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -776,13 +817,15 @@ description: Primary data use permissions from the GA4GH Data Use Ontology (DUO)
 title: Data Use Permissions
 from_schema: https://w3id.org/valuesets
 see_also:
-- https://github.com/EBISPOT/DUO
-- https://www.ga4gh.org/
+- https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+- https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
 contributors:
 - orcid:0000-0002-6601-2165
 - https://github.com/anthropics/claude-code
 status: DRAFT
 rank: 1000
+code_set: http://purl.obolibrary.org/obo/duo.owl
+code_set_version: '2021-02-23'
 permissible_values:
   GRU:
     text: GRU
@@ -790,6 +833,7 @@ permissible_values:
       health/medical/biomedical, fundamental biology, population origins, statistical
       methods development, and social-sciences research.
     meaning: DUO:0000042
+    title: general research use
     aliases:
     - general research use
   HMB:
@@ -797,6 +841,7 @@ permissible_values:
     description: Health/medical/biomedical research only - does not include study
       of population origins or ancestry.
     meaning: DUO:0000006
+    title: health or medical or biomedical research
     aliases:
     - health or medical or biomedical research
   DS:
@@ -804,12 +849,32 @@ permissible_values:
     description: Disease-specific research - use allowed only for research related
       to specified disease(s). Should be coupled with disease ontology term.
     meaning: DUO:0000007
+    title: disease specific research
+    comments:
+    - DUO recommends identifying the disease with MONDO. Other disease vocabularies
+      may require mapping before comparing requests.
     aliases:
     - disease specific research
+  NRES:
+    text: NRES
+    description: This data use permission indicates there is no restriction on use.
+    meaning: DUO:0000004
+    title: no restriction
+    comments:
+    - DUO editors note that access can still be limited to researchers. Record dataset
+      access rights separately.
+  POA:
+    text: POA
+    description: This data use permission indicates that use of the data is limited
+      to the study of population origins or ancestry.
+    meaning: DUO:0000011
+    title: population origins or ancestry research only
   NO_RESTRICTION:
     text: NO_RESTRICTION
     description: No restriction on use of the data.
     meaning: DUO:0000004
+    title: no restriction
+    deprecated: Use data_use_permission NRES.
     aliases:
     - no restriction
 

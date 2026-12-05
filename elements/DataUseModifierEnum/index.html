@@ -326,6 +326,29 @@
   
   
     <li class="md-nav__item">
+      <a href="../../how-to-guides/data-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Describe a data access request
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to-guides/agentic-ide-support/" class="md-nav__link">
         
   
@@ -709,10 +732,12 @@
 <!-- bioportal-link -->
 <p><a href="https://bioportal.bioontology.org/ontologies/VALUESETS?p=classes&amp;conceptid=https%3A%2F%2Fw3id.org%2Fvaluesets%2FDataUseModifierEnum">View in BioPortal</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
+<!-- annotations-table -->
 <table>
 <thead>
 <tr>
 <th>Value</th>
+<th>Title</th>
 <th>Meaning</th>
 <th>Description</th>
 </tr>
@@ -720,38 +745,123 @@
 <tbody>
 <tr>
 <td>NPUNCU</td>
-<td>DUO:0000018</td>
-<td>Not-for-profit use only - use limited to not-for-profit organizations and non...</td>
-</tr>
-<tr>
-<td>NPO</td>
-<td>DUO:0000045</td>
-<td>Use limited to not-for-profit organizations only</td>
+<td>not for profit, non commercial use only</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000018">DUO:0000018</a></td>
+<td>Not-for-profit use only - use limited to not-for-profit organizations and non-commercial use.</td>
 </tr>
 <tr>
 <td>NCU</td>
-<td>DUO:0000046</td>
-<td>Non-commercial use only - data can be used by commercial organizations for re...</td>
+<td>non-commercial use only</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000046">DUO:0000046</a></td>
+<td>Non-commercial use only - data can be used by commercial organizations for research but not commercial purposes.</td>
 </tr>
 <tr>
 <td>IRB</td>
-<td>DUO:0000021</td>
-<td>Ethics approval required - requestor must provide documentation of local IRB/...</td>
+<td>ethics approval required</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000021">DUO:0000021</a></td>
+<td>Ethics approval required - requestor must provide documentation of local IRB/ERB approval.</td>
 </tr>
 <tr>
 <td>NRES</td>
-<td>DUO:0000004</td>
-<td>No restriction on data use</td>
+<td>no restriction</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000004">DUO:0000004</a></td>
+<td>No restriction on data use.</td>
 </tr>
 <tr>
 <td>NMDS</td>
-<td>DUO:0000015</td>
-<td>No general methods research - does not allow methods development</td>
+<td>no general methods research</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000015">DUO:0000015</a></td>
+<td>No general methods research - does not allow methods development.</td>
 </tr>
 <tr>
 <td>RS</td>
-<td>DUO:0000012</td>
-<td>Research-specific restrictions apply</td>
+<td>research specific restrictions</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000012">DUO:0000012</a></td>
+<td>Research-specific restrictions apply.</td>
+</tr>
+<tr>
+<td>PUB</td>
+<td>publication required</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000019">DUO:0000019</a></td>
+<td>This data use modifier indicates that requestor agrees to make results of studies using the data available to the larger scientific community.</td>
+</tr>
+<tr>
+<td>US</td>
+<td>user specific restriction</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000026">DUO:0000026</a></td>
+<td>This data use modifier indicates that use is limited to use by approved users.</td>
+</tr>
+<tr>
+<td>NPOA</td>
+<td>population origins or ancestry research prohibited</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_00000044">DUO:00000044</a></td>
+<td>This data use modifier indicates use for purposes of population, origin, or ancestry research is prohibited.</td>
+</tr>
+<tr>
+<td>COL</td>
+<td>collaboration required</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000020">DUO:0000020</a></td>
+<td>This data use modifier indicates that the requestor must agree to collaboration with the primary study investigator(s).</td>
+</tr>
+<tr>
+<td>TS</td>
+<td>time limit on use</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000025">DUO:0000025</a></td>
+<td>This data use modifier indicates that use is approved for a specific number of months.</td>
+</tr>
+<tr>
+<td>NPU</td>
+<td>not for profit organisation use only</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000045">DUO:0000045</a></td>
+<td>This data use modifier indicates that use of the data is limited to not-for-profit organizations.</td>
+</tr>
+<tr>
+<td>MOR</td>
+<td>publication moratorium</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000024">DUO:0000024</a></td>
+<td>This data use modifier indicates that requestor agrees not to publish results of studies until a specific date.</td>
+</tr>
+<tr>
+<td>GSO</td>
+<td>genetic studies only</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000016">DUO:0000016</a></td>
+<td>This data use modifier indicates that use is limited to genetic studies only (i.e., studies that include genotype research alone or both genotype and phenotype research, but not phenotype research exclusively)</td>
+</tr>
+<tr>
+<td>RTN</td>
+<td>return to database or resource</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000029">DUO:0000029</a></td>
+<td>This data use modifier indicates that the requestor must return derived/enriched data to the database/resource.</td>
+</tr>
+<tr>
+<td>CC</td>
+<td>clinical care use</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000043">DUO:0000043</a></td>
+<td>This data use modifier indicates that use is allowed for clinical use and care.</td>
+</tr>
+<tr>
+<td>IS</td>
+<td>institution specific restriction</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000028">DUO:0000028</a></td>
+<td>This data use modifier indicates that use is limited to use within an approved institution.</td>
+</tr>
+<tr>
+<td>GS</td>
+<td>geographical restriction</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000022">DUO:0000022</a></td>
+<td>This data use modifier indicates that use is limited to within a specific geographic region.</td>
+</tr>
+<tr>
+<td>PS</td>
+<td>project specific restriction</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000027">DUO:0000027</a></td>
+<td>This data use modifier indicates that use is limited to use within an approved project.</td>
+</tr>
+<tr>
+<td>NPO</td>
+<td>not for profit organisation use only</td>
+<td><a href="http://purl.obolibrary.org/obo/DUO_0000045">DUO:0000045</a></td>
+<td>Use limited to not-for-profit organizations only.</td>
 </tr>
 </tbody>
 </table>
@@ -772,8 +882,8 @@
 </table>
 <h2 id="see-also">See Also</h2>
 <ul>
-<li><a href="https://github.com/EBISPOT/DUO">https://github.com/EBISPOT/DUO</a></li>
-<li><a href="https://www.ga4gh.org/">https://www.ga4gh.org/</a></li>
+<li><a href="https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv">https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv</a></li>
+<li><a href="https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl">https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl</a></li>
 </ul>
 <h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
 <h3 id="schema-source">Schema Source</h3>
@@ -791,32 +901,30 @@ description: Additional conditions and modifiers for data use from the GA4GH Dat
 title: Data Use Modifiers
 from_schema: https://w3id.org/valuesets
 see_also:
-- https://github.com/EBISPOT/DUO
-- https://www.ga4gh.org/
+- https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+- https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
 contributors:
 - orcid:0000-0002-6601-2165
 - https://github.com/anthropics/claude-code
 status: DRAFT
 rank: 1000
+code_set: http://purl.obolibrary.org/obo/duo.owl
+code_set_version: '2021-02-23'
 permissible_values:
   NPUNCU:
     text: NPUNCU
     description: Not-for-profit use only - use limited to not-for-profit organizations
       and non-commercial use.
     meaning: DUO:0000018
+    title: not for profit, non commercial use only
     aliases:
     - not for profit, non commercial use only
-  NPO:
-    text: NPO
-    description: Use limited to not-for-profit organizations only.
-    meaning: DUO:0000045
-    aliases:
-    - not for profit organisation use only
   NCU:
     text: NCU
     description: Non-commercial use only - data can be used by commercial organizations
       for research but not commercial purposes.
     meaning: DUO:0000046
+    title: non-commercial use only
     aliases:
     - non-commercial use only
   IRB:
@@ -824,26 +932,129 @@ permissible_values:
     description: Ethics approval required - requestor must provide documentation of
       local IRB/ERB approval.
     meaning: DUO:0000021
+    title: ethics approval required
     aliases:
     - ethics approval required
   NRES:
     text: NRES
     description: No restriction on data use.
     meaning: DUO:0000004
+    title: no restriction
+    deprecated: Move to data_use_permission NRES after reconciling any existing permission.
     aliases:
     - no restriction
   NMDS:
     text: NMDS
     description: No general methods research - does not allow methods development.
     meaning: DUO:0000015
+    title: no general methods research
     aliases:
     - no general methods research
   RS:
     text: RS
     description: Research-specific restrictions apply.
     meaning: DUO:0000012
+    title: research specific restrictions
     aliases:
     - research specific restrictions
+  PUB:
+    text: PUB
+    description: This data use modifier indicates that requestor agrees to make results
+      of studies using the data available to the larger scientific community.
+    meaning: DUO:0000019
+    title: publication required
+  US:
+    text: US
+    description: This data use modifier indicates that use is limited to use by approved
+      users.
+    meaning: DUO:0000026
+    title: user specific restriction
+  NPOA:
+    text: NPOA
+    description: This data use modifier indicates use for purposes of population,
+      origin, or ancestry research is prohibited.
+    meaning: DUO:00000044
+    title: population origins or ancestry research prohibited
+    comments:
+    - The released OWL class IRI ends in DUO_00000044. Its oboInOwl:id annotation
+      and the CSV give DUO:0000044.
+  COL:
+    text: COL
+    description: This data use modifier indicates that the requestor must agree to
+      collaboration with the primary study investigator(s).
+    meaning: DUO:0000020
+    title: collaboration required
+    comments:
+    - Identify the primary investigator(s) for collaboration.
+  TS:
+    text: TS
+    description: This data use modifier indicates that use is approved for a specific
+      number of months.
+    meaning: DUO:0000025
+    title: time limit on use
+    comments:
+    - Specify the approved duration in whole months.
+  NPU:
+    text: NPU
+    description: This data use modifier indicates that use of the data is limited
+      to not-for-profit organizations.
+    meaning: DUO:0000045
+    title: not for profit organisation use only
+  MOR:
+    text: MOR
+    description: This data use modifier indicates that requestor agrees not to publish
+      results of studies until a specific date.
+    meaning: DUO:0000024
+    title: publication moratorium
+    comments:
+    - Supply the publication moratorium end date in ISO 8601 format.
+  GSO:
+    text: GSO
+    description: This data use modifier indicates that use is limited to genetic studies
+      only (i.e., studies that include genotype research alone or both genotype and
+      phenotype research, but not phenotype research exclusively)
+    meaning: DUO:0000016
+    title: genetic studies only
+  RTN:
+    text: RTN
+    description: This data use modifier indicates that the requestor must return derived/enriched
+      data to the database/resource.
+    meaning: DUO:0000029
+    title: return to database or resource
+  CC:
+    text: CC
+    description: This data use modifier indicates that use is allowed for clinical
+      use and care.
+    meaning: DUO:0000043
+    title: clinical care use
+  IS:
+    text: IS
+    description: This data use modifier indicates that use is limited to use within
+      an approved institution.
+    meaning: DUO:0000028
+    title: institution specific restriction
+  GS:
+    text: GS
+    description: This data use modifier indicates that use is limited to within a
+      specific geographic region.
+    meaning: DUO:0000022
+    title: geographical restriction
+    comments:
+    - Specify the region with a geographic ontology term.
+  PS:
+    text: PS
+    description: This data use modifier indicates that use is limited to use within
+      an approved project.
+    meaning: DUO:0000027
+    title: project specific restriction
+  NPO:
+    text: NPO
+    description: Use limited to not-for-profit organizations only.
+    meaning: DUO:0000045
+    title: not for profit organisation use only
+    deprecated: Use data_use_modifier NPU.
+    aliases:
+    - not for profit organisation use only
 
 </code></pre>
 

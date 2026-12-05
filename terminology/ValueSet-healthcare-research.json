@@ -1,0 +1,21 @@
+{
+  "resourceType": "ValueSet",
+  "id": "healthcare-research",
+  "url": "https://linkml.github.io/valuesets/terminology/ValueSet-healthcare-research.json",
+  "version": "0.1.0",
+  "name": "HealthcareResearchPurpose",
+  "title": "Healthcare Research Purposes",
+  "status": "draft",
+  "description": "The healthcare research branch of HL7 v3 PurposeOfUse, including HRESCH itself.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "version": "3.1.0",
+        "filter": [
+          {"property": "concept", "op": "is-a", "value": "HRESCH"}
+        ]
+      }
+    ]
+  }
+}
