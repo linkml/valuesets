@@ -2,7 +2,7 @@
   "resourceType": "ValueSet",
   "id": "healthcare-research",
   "url": "https://linkml.github.io/valuesets/terminology/ValueSet-healthcare-research.json",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "name": "HealthcareResearchPurpose",
   "title": "Healthcare Research Purposes",
   "status": "draft",

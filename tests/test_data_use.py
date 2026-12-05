@@ -3,6 +3,7 @@
 import csv
 import json
 import os
+import re
 from pathlib import Path
 from runpy import run_path
 
@@ -76,6 +77,17 @@ def test_research_purpose_mappings():
         assert SCHEMA.expand_curie(pv.meaning) == f"{SYSTEM}#{code}"
 
 
+def test_meanings_use_declared_prefixes():
+    for enum in SCHEMA.schema.enums.values():
+        for pv in enum.permissible_values.values():
+            prefix, local_id = pv.meaning.split(":")
+            assert prefix in SCHEMA.schema.prefixes
+            if prefix == "DUO":
+                assert re.fullmatch(r"[0-9]{7}|00000044", local_id)
+            else:
+                assert prefix == "ActReason" and local_id == pv.text
+
+
 @pytest.fixture
 def release_dir():
     path = os.getenv("VALUESETS_RELEASE_DIR")
@@ -133,5 +145,6 @@ def test_expand_published_hl7_hierarchy(release_dir):
     assert expanded == snapshot.keys()
     for code in expanded:
         assert snapshot[code].title == concepts[code]["display"]
+        assert snapshot[code].description == concepts[code]["definition"]
         expected_parents = {snapshot[code].is_a} if snapshot[code].is_a else set()
         assert parents[code] & expanded == expected_parents

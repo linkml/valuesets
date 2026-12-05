@@ -30,7 +30,7 @@ Apply the permission spelling change first and preserve other modifiers. To enum
 
 The tagged DUO CSV supplies consent-code shorthands. The OWL supplies class IRIs, English labels, hierarchy and editorial notes. Its ten investigation definitions carry an ICBO 2018 placeholder note. For `NPOA`, the OWL class IRI and OLS end in `DUO_00000044`, while the CSV and OWL ID annotation give `DUO:0000044`. The schema meaning resolves to the OWL class. [DUO release](https://github.com/EBISPOT/DUO/releases/tag/v2021-02-23) · [OLS class](https://www.ebi.ac.uk/ols4/ontologies/duo/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FDUO_00000044)
 
-The FHIR ValueSet selects `concept is-a HRESCH` in ActReason 3.1.0, published in HL7 Terminology 7.0.0 alongside PurposeOfUse. A FHIR Coding for biomedical research carries the system, version and literal code together.
+The FHIR ValueSet selects `concept is-a HRESCH`. Its codes and definitions come from version 3.1.0 of the ActReason code system. HL7 published that system alongside PurposeOfUse in version 7.0.0 of the THO package. A FHIR Coding for biomedical research carries the code system's version.
 
 ```json
 {"system":"http://terminology.hl7.org/CodeSystem/v3-ActReason","version":"3.1.0","code":"BIORCH"}
