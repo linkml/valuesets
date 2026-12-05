@@ -1,8 +1,7 @@
 name: data_use
-title: Data Use Conditions Value Sets
-description: >-
-  Value sets for data use permissions and conditions based on the
-  GA4GH Data Use Ontology (DUO).
+title: Data Use Conditions and Research Purposes
+description: Dataset permissions and conditions from GA4GH DUO, and research purposes from DUO and
+  HL7.
 id: https://w3id.org/valuesets/data/data_use
 imports:
 - linkml:types
@@ -12,6 +11,7 @@ prefixes:
   DUO: http://purl.obolibrary.org/obo/DUO_
   orcid: https://orcid.org/
   valuesets_meta: https://w3id.org/valuesets/meta/
+  ActReason: http://terminology.hl7.org/CodeSystem/v3-ActReason#
 default_prefix: valuesets
 slots:
   data_use_permission:
@@ -20,103 +20,337 @@ slots:
   data_use_modifier:
     description: Additional conditions for data use
     range: DataUseModifierEnum
+  duo_research_purpose:
+    description: Kind of investigation described by a researcher
+    range: DuoResearchPurposeEnum
+  hl7_research_purpose:
+    description: HL7 purpose for performing operations on health information
+    range: Hl7ResearchPurposeEnum
 enums:
   DataUsePermissionEnum:
     title: Data Use Permissions
-    description: >-
-      Primary data use permissions from the GA4GH Data Use Ontology (DUO)
-      indicating what research purposes data can be used for.
+    description: Primary data use permissions from the GA4GH Data Use Ontology (DUO) indicating what
+      research purposes data can be used for.
     status: DRAFT
     contributors:
     - orcid:0000-0002-6601-2165
     - https://github.com/anthropics/claude-code
     see_also:
-    - https://github.com/EBISPOT/DUO
-    - https://www.ga4gh.org/
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
     instantiates:
     - valuesets_meta:ValueSetEnumDefinition
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
     permissible_values:
       GRU:
-        description: >-
-          General research use - allowed for any research purpose including
-          health/medical/biomedical, fundamental biology, population origins,
-          statistical methods development, and social-sciences research.
+        description: General research use - allowed for any research purpose including health/medical/biomedical,
+          fundamental biology, population origins, statistical methods development, and social-sciences
+          research.
         meaning: DUO:0000042
         aliases:
         - general research use
+        title: general research use
       HMB:
-        description: >-
-          Health/medical/biomedical research only - does not include study
-          of population origins or ancestry.
+        description: Health/medical/biomedical research only - does not include study of population
+          origins or ancestry.
         meaning: DUO:0000006
         aliases:
         - health or medical or biomedical research
+        title: health or medical or biomedical research
       DS:
-        description: >-
-          Disease-specific research - use allowed only for research related
-          to specified disease(s). Should be coupled with disease ontology term.
+        description: Disease-specific research - use allowed only for research related to specified
+          disease(s). Should be coupled with disease ontology term.
         meaning: DUO:0000007
         aliases:
         - disease specific research
+        title: disease specific research
+        comments:
+        - DUO recommends identifying the disease with MONDO. Other disease vocabularies may require
+          mapping before comparing requests.
+      NRES:
+        title: no restriction
+        meaning: DUO:0000004
+        description: This data use permission indicates there is no restriction on use.
+        comments:
+        - DUO editors note that access can still be limited to researchers. Record dataset access
+          rights separately.
+      POA:
+        title: population origins or ancestry research only
+        meaning: DUO:0000011
+        description: This data use permission indicates that use of the data is limited to the study
+          of population origins or ancestry.
       NO_RESTRICTION:
         description: No restriction on use of the data.
         meaning: DUO:0000004
         aliases:
         - no restriction
-
+        title: no restriction
+        deprecated: Use data_use_permission NRES.
   DataUseModifierEnum:
     title: Data Use Modifiers
-    description: >-
-      Additional conditions and modifiers for data use from the GA4GH
-      Data Use Ontology (DUO).
+    description: Additional conditions and modifiers for data use from the GA4GH Data Use Ontology
+      (DUO).
     status: DRAFT
     contributors:
     - orcid:0000-0002-6601-2165
     - https://github.com/anthropics/claude-code
     see_also:
-    - https://github.com/EBISPOT/DUO
-    - https://www.ga4gh.org/
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
     instantiates:
     - valuesets_meta:ValueSetEnumDefinition
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
     permissible_values:
       NPUNCU:
-        description: >-
-          Not-for-profit use only - use limited to not-for-profit
-          organizations and non-commercial use.
+        description: Not-for-profit use only - use limited to not-for-profit organizations and non-commercial
+          use.
         meaning: DUO:0000018
         aliases:
         - not for profit, non commercial use only
-      NPO:
-        description: Use limited to not-for-profit organizations only.
-        meaning: DUO:0000045
-        aliases:
-        - not for profit organisation use only
+        title: not for profit, non commercial use only
       NCU:
-        description: >-
-          Non-commercial use only - data can be used by commercial
-          organizations for research but not commercial purposes.
+        description: Non-commercial use only - data can be used by commercial organizations for research
+          but not commercial purposes.
         meaning: DUO:0000046
         aliases:
         - non-commercial use only
+        title: non-commercial use only
       IRB:
-        description: >-
-          Ethics approval required - requestor must provide documentation
-          of local IRB/ERB approval.
+        description: Ethics approval required - requestor must provide documentation of local IRB/ERB
+          approval.
         meaning: DUO:0000021
         aliases:
         - ethics approval required
+        title: ethics approval required
       NRES:
         description: No restriction on data use.
         meaning: DUO:0000004
         aliases:
         - no restriction
+        title: no restriction
+        deprecated: Move to data_use_permission NRES after reconciling any existing permission.
       NMDS:
         description: No general methods research - does not allow methods development.
         meaning: DUO:0000015
         aliases:
         - no general methods research
+        title: no general methods research
       RS:
         description: Research-specific restrictions apply.
         meaning: DUO:0000012
         aliases:
         - research specific restrictions
+        title: research specific restrictions
+      PUB:
+        title: publication required
+        meaning: DUO:0000019
+        description: This data use modifier indicates that requestor agrees to make results of studies
+          using the data available to the larger scientific community.
+      US:
+        title: user specific restriction
+        meaning: DUO:0000026
+        description: This data use modifier indicates that use is limited to use by approved users.
+      NPOA:
+        title: population origins or ancestry research prohibited
+        meaning: DUO:00000044
+        description: This data use modifier indicates use for purposes of population, origin, or ancestry
+          research is prohibited.
+        comments:
+        - The released OWL class IRI ends in DUO_00000044. Its oboInOwl:id annotation and the CSV
+          give DUO:0000044.
+      COL:
+        title: collaboration required
+        meaning: DUO:0000020
+        description: This data use modifier indicates that the requestor must agree to collaboration
+          with the primary study investigator(s).
+        comments:
+        - Identify the primary investigator(s) for collaboration.
+      TS:
+        title: time limit on use
+        meaning: DUO:0000025
+        description: This data use modifier indicates that use is approved for a specific number of
+          months.
+        comments:
+        - Specify the approved duration in whole months.
+      NPU:
+        title: not for profit organisation use only
+        meaning: DUO:0000045
+        description: This data use modifier indicates that use of the data is limited to not-for-profit
+          organizations.
+      MOR:
+        title: publication moratorium
+        meaning: DUO:0000024
+        description: This data use modifier indicates that requestor agrees not to publish results
+          of studies until a specific date.
+        comments:
+        - Supply the publication moratorium end date in ISO 8601 format.
+      GSO:
+        title: genetic studies only
+        meaning: DUO:0000016
+        description: This data use modifier indicates that use is limited to genetic studies only
+          (i.e., studies that include genotype research alone or both genotype and phenotype research,
+          but not phenotype research exclusively)
+      RTN:
+        title: return to database or resource
+        meaning: DUO:0000029
+        description: This data use modifier indicates that the requestor must return derived/enriched
+          data to the database/resource.
+      CC:
+        title: clinical care use
+        meaning: DUO:0000043
+        description: This data use modifier indicates that use is allowed for clinical use and care.
+      IS:
+        title: institution specific restriction
+        meaning: DUO:0000028
+        description: This data use modifier indicates that use is limited to use within an approved
+          institution.
+      GS:
+        title: geographical restriction
+        meaning: DUO:0000022
+        description: This data use modifier indicates that use is limited to within a specific geographic
+          region.
+        comments:
+        - Specify the region with a geographic ontology term.
+      PS:
+        title: project specific restriction
+        meaning: DUO:0000027
+        description: This data use modifier indicates that use is limited to use within an approved
+          project.
+      NPO:
+        description: Use limited to not-for-profit organizations only.
+        meaning: DUO:0000045
+        aliases:
+        - not for profit organisation use only
+        title: not for profit organisation use only
+        deprecated: Use data_use_modifier NPU.
+  DuoResearchPurposeEnum:
+    title: DUO Research Purposes
+    description: DUO classes describing an investigation under OBI:0000066, including biomedical research
+      and its subclasses. The keys are local names derived from the OWL labels.
+    comments:
+    - DUO marks all ten definitions as ICBO 2018 placeholders. They have no consent-code shorthands
+      in the release CSV.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
+    see_also:
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
+    permissible_values:
+      METHOD_DEVELOPMENT:
+        title: method development
+        meaning: DUO:0000031
+        description: An investigation concerning development of methods, algorithms, software or analytical
+          tools.
+      POPULATION_RESEARCH:
+        title: population research
+        meaning: DUO:0000032
+        description: An investigation concerning a specific population group.
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      ANCESTRY_RESEARCH:
+        title: ancestry research
+        meaning: DUO:0000033
+        description: An investigation concerning ancestry or population origins.
+      AGE_CATEGORY_RESEARCH:
+        title: age category research
+        meaning: DUO:0000034
+        description: An investigation concerning specific age categories.
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      GENDER_CATEGORY_RESEARCH:
+        title: gender category research
+        meaning: DUO:0000035
+        description: An investigation concerning specific gender categories.
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      RESEARCH_CONTROL:
+        title: research control
+        meaning: DUO:0000036
+        description: An investigation concerning use of data as reference or control material.
+      BIOMEDICAL_RESEARCH:
+        title: biomedical research
+        meaning: DUO:0000037
+        description: An investigation concerning health, medical, or biomedical research.
+      GENETIC_RESEARCH:
+        title: genetic research
+        meaning: DUO:0000038
+        description: Biomedical research concerning genetics (i.e., the study of genes, genetic variations
+          and heredity).
+        is_a: BIOMEDICAL_RESEARCH
+      DRUG_DEVELOPMENT_RESEARCH:
+        title: drug development research
+        meaning: DUO:0000039
+        description: Biomedical research concerning drug development.
+        is_a: BIOMEDICAL_RESEARCH
+      DISEASE_CATEGORY_RESEARCH:
+        title: disease category research
+        meaning: DUO:0000040
+        description: Biomedical research concerning specific diseases.
+        is_a: BIOMEDICAL_RESEARCH
+  Hl7ResearchPurposeEnum:
+    title: HL7 Healthcare Research Purposes
+    description: The HRESCH branch of HL7 v3 ActReason, including HRESCH itself. This snapshot supplies
+      the codes for LinkML validators and Python enums.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    code_set: http://terminology.hl7.org/CodeSystem/v3-ActReason
+    code_set_version: 3.1.0
+    see_also:
+    - https://linkml.github.io/valuesets/terminology/ValueSet-healthcare-research.json
+    - https://terminology.hl7.org/7.0.0/CodeSystem-v3-ActReason.json
+    - https://terminology.hl7.org/7.0.0/ValueSet-v3-PurposeOfUse.json
+    permissible_values:
+      HRESCH:
+        title: healthcare research
+        meaning: ActReason:HRESCH
+      BIORCH:
+        title: biomedical research
+        meaning: ActReason:BIORCH
+        is_a: HRESCH
+        close_mappings:
+        - DUO:0000037
+        comments:
+        - Both describe biomedical research. HL7 specifically describes operations on information
+          for that purpose.
+      CLINTRCH:
+        title: clinical trial research
+        meaning: ActReason:CLINTRCH
+        is_a: HRESCH
+      CLINTRCHNPC:
+        title: clinical trial research without patient care
+        meaning: ActReason:CLINTRCHNPC
+        is_a: CLINTRCH
+      CLINTRCHPC:
+        title: clinical trial research with patient care
+        meaning: ActReason:CLINTRCHPC
+        is_a: CLINTRCH
+      PRECLINTRCH:
+        title: preclinical trial research
+        meaning: ActReason:PRECLINTRCH
+        is_a: CLINTRCH
+      DSRCH:
+        title: disease specific healthcare research
+        meaning: ActReason:DSRCH
+        is_a: HRESCH
+        close_mappings:
+        - DUO:0000040
+        comments:
+        - Both identify disease-focused research. Disease identity must be recorded separately to
+          evaluate a DS permission.
+      POARCH:
+        title: population origins or ancestry healthcare research
+        meaning: ActReason:POARCH
+        is_a: HRESCH
+        close_mappings:
+        - DUO:0000033
+        comments:
+        - Both cover population origins and ancestry. HL7 specifies a healthcare research context.
+      TRANSRCH:
+        title: translational healthcare research
+        meaning: ActReason:TRANSRCH
+        is_a: HRESCH
