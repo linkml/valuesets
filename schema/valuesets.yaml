@@ -71,6 +71,7 @@ imports:
 - physics/states_of_matter
 - physics/particle_physics
 - environmental_health/exposures
+- environmental_health/respiratory_dosimetry
 - geography/geographic_codes
 - data_science/sentiment_analysis
 - data_science/binary_classification
@@ -28185,6 +28186,106 @@ enums:
         title: exposure to weather
         exact_mappings:
         - NCIT:C170964
+  RespiratoryDosimetryReportingLevelEnum:
+    name: RespiratoryDosimetryReportingLevelEnum
+    definition_uri: https://w3id.org/valuesets/RespiratoryDosimetryReportingLevelEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: Grouping of a reported respiratory deposition or dosimetry measurement.
+    title: Respiratory Dosimetry Reporting Level
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      INDIVIDUAL:
+        text: INDIVIDUAL
+        description: One result for the modeled individual as a whole.
+        title: individual
+      LOBE:
+        text: LOBE
+        description: A separate result for each lung lobe.
+        title: lobe
+      RESPIRATORY_REGION:
+        text: RESPIRATORY_REGION
+        description: A separate result for each region of the respiratory tract.
+        title: respiratory region
+      AIRWAY_GENERATION:
+        text: AIRWAY_GENERATION
+        description: A result grouped by branching generation of the airway tree.
+        title: airway generation
+      INDIVIDUAL_AIRWAY:
+        text: INDIVIDUAL_AIRWAY
+        description: A separate result for each individual airway.
+        title: individual airway
+  InhalationRouteDetailEnum:
+    name: InhalationRouteDetailEnum
+    definition_uri: https://w3id.org/valuesets/InhalationRouteDetailEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: Route by which inhaled air enters the respiratory tract.
+    title: Inhalation Route Detail
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      NASAL:
+        text: NASAL
+        description: Inhaled air enters through the nose only.
+        title: nasal
+      ORAL:
+        text: ORAL
+        description: Inhaled air enters through the mouth only.
+        title: oral
+      ORONASAL:
+        text: ORONASAL
+        description: Inhaled air enters through both the nose and the mouth.
+        title: oronasal
+      ENDOTRACHEAL:
+        text: ENDOTRACHEAL
+        description: Inhaled air enters the trachea through an endotracheal tube.
+        title: endotracheal
+  AirwayPathModelTypeEnum:
+    name: AirwayPathModelTypeEnum
+    definition_uri: https://w3id.org/valuesets/AirwayPathModelTypeEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: How the model represents airway paths when calculating particle deposition.
+    title: Airway Path Model Type
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      SINGLE_PATH:
+        text: SINGLE_PATH
+        description: Represents each airway generation by a typical path for the deposition
+          calculation.
+        title: single-path
+      MULTIPLE_PATH:
+        text: MULTIPLE_PATH
+        description: Calculates deposition separately for every airway in the modeled
+          lung.
+        title: multiple-path
   CountryCodeISO2Enum:
     name: CountryCodeISO2Enum
     definition_uri: https://w3id.org/valuesets/CountryCodeISO2Enum
@@ -87095,6 +87196,27 @@ slots:
     from_schema: https://w3id.org/valuesets/environmental-health/exposures
     slot_uri: valuesets:hhear_exposure_assessed
     range: HHEARExposureAssessedEnum
+  respiratory_dosimetry_reporting_level:
+    name: respiratory_dosimetry_reporting_level
+    definition_uri: https://w3id.org/valuesets/respiratory_dosimetry_reporting_level
+    description: Level at which a respiratory dosimetry measurement is reported.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:respiratory_dosimetry_reporting_level
+    range: RespiratoryDosimetryReportingLevelEnum
+  inhalation_route_detail:
+    name: inhalation_route_detail
+    definition_uri: https://w3id.org/valuesets/inhalation_route_detail
+    description: Breathing route for an exposure recorded as ExposureRouteEnum.INHALATION.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:inhalation_route_detail
+    range: InhalationRouteDetailEnum
+  airway_path_model_type:
+    name: airway_path_model_type
+    definition_uri: https://w3id.org/valuesets/airway_path_model_type
+    description: Method the model uses to represent paths through the airways.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:airway_path_model_type
+    range: AirwayPathModelTypeEnum
   country_code_iso2:
     name: country_code_iso2
     definition_uri: https://w3id.org/valuesets/country_code_iso2
@@ -90061,7 +90183,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-05T03:01:00'
-source_file_size: 4888
-generation_date: '2026-12-05T03:02:22'
+source_file_date: '2026-12-07T23:17:44'
+source_file_size: 4933
+generation_date: '2026-12-07T23:18:56'
 
