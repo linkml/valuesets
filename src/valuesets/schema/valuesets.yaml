@@ -69,6 +69,7 @@ imports:
 - physics/states_of_matter
 - physics/particle_physics
 - environmental_health/exposures
+- environmental_health/respiratory_dosimetry
 - geography/geographic_codes
 - data_science/sentiment_analysis
 - data_science/binary_classification

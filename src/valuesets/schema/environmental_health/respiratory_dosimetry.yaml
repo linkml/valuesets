@@ -1,0 +1,98 @@
+name: respiratory_dosimetry
+id: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+title: Respiratory Particle Dosimetry
+description: >-
+  Descriptive metadata for respiratory particle dosimetry reports from Applied
+  Research Associates' Multiple-Path Particle Dosimetry (MPPD) model v3.04.
+  The permissible value identifiers are locally curated.
+prefixes:
+  valuesets: https://w3id.org/valuesets/
+  valuesets_meta: https://w3id.org/valuesets/meta/
+default_prefix: valuesets
+
+slots:
+  respiratory_dosimetry_reporting_level:
+    description: Level at which a respiratory dosimetry measurement is reported.
+    range: RespiratoryDosimetryReportingLevelEnum
+  inhalation_route_detail:
+    description: Breathing route for an exposure recorded as ExposureRouteEnum.INHALATION.
+    range: InhalationRouteDetailEnum
+  airway_path_model_type:
+    description: Method the model uses to represent paths through the airways.
+    range: AirwayPathModelTypeEnum
+
+enums:
+  RespiratoryDosimetryReportingLevelEnum:
+    title: Respiratory Dosimetry Reporting Level
+    description: Grouping of a reported respiratory deposition or dosimetry measurement.
+    source: https://www.ara.com/mppd/
+    annotations:
+      source_version: MPPD v3.04
+    status: DRAFT
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    permissible_values:
+      INDIVIDUAL:
+        title: individual
+        description: One result for the modeled individual as a whole.
+      LOBE:
+        title: lobe
+        description: A separate result for each lung lobe.
+      RESPIRATORY_REGION:
+        title: respiratory region
+        description: A separate result for each region of the respiratory tract.
+      AIRWAY_GENERATION:
+        title: airway generation
+        description: A result grouped by branching generation of the airway tree.
+      INDIVIDUAL_AIRWAY:
+        title: individual airway
+        description: A separate result for each individual airway.
+
+  InhalationRouteDetailEnum:
+    title: Inhalation Route Detail
+    description: Route by which inhaled air enters the respiratory tract.
+    source: https://www.ara.com/mppd/
+    annotations:
+      source_version: MPPD v3.04
+    status: DRAFT
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    permissible_values:
+      NASAL:
+        title: nasal
+        description: Inhaled air enters through the nose only.
+      ORAL:
+        title: oral
+        description: Inhaled air enters through the mouth only.
+      ORONASAL:
+        title: oronasal
+        description: Inhaled air enters through both the nose and the mouth.
+      ENDOTRACHEAL:
+        title: endotracheal
+        description: Inhaled air enters the trachea through an endotracheal tube.
+
+  AirwayPathModelTypeEnum:
+    title: Airway Path Model Type
+    description: How the model represents airway paths when calculating particle deposition.
+    source: https://www.ara.com/mppd/
+    annotations:
+      source_version: MPPD v3.04
+    status: DRAFT
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    permissible_values:
+      SINGLE_PATH:
+        title: single-path
+        description: Represents each airway generation by a typical path for the deposition calculation.
+      MULTIPLE_PATH:
+        title: multiple-path
+        description: Calculates deposition separately for every airway in the modeled lung.
