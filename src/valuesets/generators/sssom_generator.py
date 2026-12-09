@@ -8,10 +8,12 @@ from LinkML enum definitions with ontology mappings.
 
 import csv
 import logging
+from collections import ChainMap
 from pathlib import Path
-from typing import List, Dict, Optional, Any
+from typing import List, Dict, Mapping, Optional, Any
 from datetime import datetime
 
+import yaml
 from linkml_runtime.utils.schemaview import SchemaView
 from linkml_runtime.linkml_model import EnumDefinition, PermissibleValue
 
@@ -60,6 +62,7 @@ class SSSOMGenerator:
         self.oak_adapter_string = oak_adapter_string
         self._label_cache = {} if cache_labels else None
         self._per_prefix_adapters = {}
+        self._curie_map = SSSOM_PREFIXES.copy()
         self._initialize_oak()
 
     def _initialize_oak(self):
@@ -121,6 +124,30 @@ class SSSOMGenerator:
 
         return label
 
+    @staticmethod
+    def _declared_prefixes(view: SchemaView) -> Dict[str, str]:
+        """Collect imported bindings in LinkML precedence order, ending with the local schema."""
+        return {
+            prefix: str(binding.prefix_reference)
+            for schema in view.all_schema()
+            for prefix, binding in schema.prefixes.items()
+        }
+
+    def _export_curie(self, identifier: str, namespaces: Mapping[str, str]) -> str:
+        """Bind a row's prefix, disambiguating different IRIs in a combined export."""
+        prefix, separator, local_id = identifier.partition(":")
+        if not separator or prefix not in namespaces:
+            return identifier
+
+        base = namespaces[prefix]
+        output_prefix = prefix
+        suffix = 2
+        while output_prefix in self._curie_map and self._curie_map[output_prefix] != base:
+            output_prefix = f"{prefix}_{suffix}"
+            suffix += 1
+        self._curie_map[output_prefix] = base
+        return f"{output_prefix}:{local_id}"
+
     def generate_mappings(self, schema_path: Path) -> List[Dict[str, Any]]:
         """
         Generate SSSOM mappings from a LinkML schema.
@@ -136,6 +163,16 @@ class SSSOMGenerator:
         try:
             sv = SchemaView(str(schema_path))
             schema_id = sv.schema.id or str(schema_path)
+            root_prefixes = self._declared_prefixes(sv)
+            namespaces = {schema_id: root_prefixes}
+            for schema in sv.all_schema():
+                if schema is sv.schema or not schema.enums:
+                    continue
+                # An imported enum can inherit a prefix that another module redefines.
+                location = schema.source_file
+                if "://" not in location:
+                    location = Path(schema_path).parent / location
+                namespaces[schema.id] = ChainMap(self._declared_prefixes(SchemaView(location)), root_prefixes)
 
             # Process each enum
             for enum_name, enum_def in sv.all_enums().items():
@@ -162,7 +199,7 @@ class SSSOMGenerator:
                     pv_mappings = deduplicate_mappings(pv_mappings)
 
                     # Build subject URI
-                    subject_id = f"{enum_uri}.{value_name}"
+                    subject_id = self._export_curie(f"{enum_uri}.{value_name}", namespaces[schema_id])
 
                     # Process each mapping
                     for object_id, predicate, mapping_comment in pv_mappings:
@@ -191,7 +228,7 @@ class SSSOMGenerator:
                             "subject_id": subject_id,
                             "subject_label": pv.title or value_name,
                             "predicate_id": predicate,
-                            "object_id": object_id,
+                            "object_id": self._export_curie(object_id, namespaces[enum_def.from_schema]),
                             "object_label": object_label or "",
                             "mapping_justification": "semapv:ManualMappingCuration",
                             "subject_source": schema_id,
@@ -264,9 +301,12 @@ class SSSOMGenerator:
 
         with open(output_path, 'w', newline='') as f:
             # Write metadata header
-            f.write("#curie_map:\n")
-            for prefix, uri in SSSOM_PREFIXES.items():
-                f.write(f"#  {prefix}: \"{uri}\"\n")
+            used_prefixes = {
+                row[field].partition(":")[0] for row in mappings for field in ("subject_id", "object_id")
+            }
+            curie_map = {p: uri for p, uri in self._curie_map.items() if p in SSSOM_PREFIXES or p in used_prefixes}
+            for line in yaml.safe_dump({"curie_map": curie_map}, sort_keys=False).splitlines():
+                f.write(f"#{line}\n")
             f.write("#\n")
 
             for key, value in meta.items():
