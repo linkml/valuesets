@@ -9,6 +9,7 @@ from LinkML enum definitions with ontology mappings.
 import csv
 import logging
 from collections import ChainMap
+from copy import copy
 from pathlib import Path
 from typing import List, Dict, Mapping, Optional, Any
 from datetime import datetime
@@ -63,6 +64,7 @@ class SSSOMGenerator:
         self._label_cache = {} if cache_labels else None
         self._per_prefix_adapters = {}
         self._curie_map = SSSOM_PREFIXES.copy()
+        self._prefix_for_base = {base: prefix for prefix, base in self._curie_map.items()}
         self._initialize_oak()
 
     def _initialize_oak(self):
@@ -140,12 +142,15 @@ class SSSOMGenerator:
             return identifier
 
         base = namespaces[prefix]
-        output_prefix = prefix
-        suffix = 2
-        while output_prefix in self._curie_map and self._curie_map[output_prefix] != base:
-            output_prefix = f"{prefix}_{suffix}"
-            suffix += 1
-        self._curie_map[output_prefix] = base
+        output_prefix = self._prefix_for_base.get(base)
+        if output_prefix is None:
+            output_prefix = prefix
+            suffix = 2
+            while output_prefix in self._curie_map:
+                output_prefix = f"{prefix}_{suffix}"
+                suffix += 1
+            self._prefix_for_base[base] = output_prefix
+            self._curie_map[output_prefix] = base
         return f"{output_prefix}:{local_id}"
 
     def generate_mappings(self, schema_path: Path) -> List[Dict[str, Any]]:
@@ -165,14 +170,16 @@ class SSSOMGenerator:
             schema_id = sv.schema.id or str(schema_path)
             root_prefixes = self._declared_prefixes(sv)
             namespaces = {schema_id: root_prefixes}
-            for schema in sv.all_schema():
+            for import_name, schema in sv.schema_map.items():
                 if schema is sv.schema or not schema.enums:
                     continue
-                # An imported enum can inherit a prefix that another module redefines.
-                location = schema.source_file
-                if "://" not in location:
-                    location = Path(schema_path).parent / location
-                namespaces[schema.id] = ChainMap(self._declared_prefixes(SchemaView(location)), root_prefixes)
+                # Traverse the already resolved graph from this import key. LinkML
+                # uses the key's directory to resolve the module's relative imports.
+                module = copy(schema)
+                module.name = import_name
+                module_view = SchemaView(module)
+                module_view.schema_map = sv.schema_map
+                namespaces[schema.id] = ChainMap(self._declared_prefixes(module_view), root_prefixes)
 
             # Process each enum
             for enum_name, enum_def in sv.all_enums().items():
