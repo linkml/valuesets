@@ -1,0 +1,1500 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://linkml.github.io/valuesets/elements/ModelingFramework/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>Enum: ModelingFramework - valuesets</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.e53b48f4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/ansi-colours.css">
+    
+      <link rel="stylesheet" href="../../css/jupyter-cells.css">
+    
+      <link rel="stylesheet" href="../../css/pandas-dataframe.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#enum-modelingframework" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="valuesets" class="md-header__button md-logo" aria-label="valuesets" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            valuesets
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Enum: ModelingFramework
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/linkml/valuesets" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="valuesets" class="md-nav__button md-logo" aria-label="valuesets" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    valuesets
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/linkml/valuesets" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.0.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Schema
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Governance
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    How-To Guides
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            How-To Guides
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/data-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Describe a data access request
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/agentic-ide-support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Using Common Value Sets with Agentic IDE Support via Context7 MCP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/dynamic-valuesets-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Dynamic Value Sets and Validation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to-guides/sync-uniprot-species/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    How to Sync UniProt Species Data
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../slot-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Slot Generation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Views
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Views
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../views/genesis-mission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    DOE Genesis Mission
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../views/microbial-ecology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Microbial Ecology
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../views/rare-disease/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Rare Disease
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../views/lab-automation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Lab Automation
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../slides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Slides
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    About
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#permissible-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      Permissible Values
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#slots" class="md-nav__link">
+    <span class="md-ellipsis">
+      Slots
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#identifier-and-mapping-information" class="md-nav__link">
+    <span class="md-ellipsis">
+      Identifier and Mapping Information
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Identifier and Mapping Information">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schema-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schema Source
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linkml-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      LinkML Source
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="enum-modelingframework">Enum: ModelingFramework</h1>
+<p><em>Named modeling frameworks, as shorthand for common combinations of the formalism axes. Each value records its axis values as annotations (paradigm, state_variable_type, time_representation, stochasticity, spatial_representation, entity_resolution); where an axis admits several values they are separated by "|". Use the axis enums directly when a model does not fit a named framework.</em></p>
+<p>URI: <a href="https://w3id.org/valuesets/ModelingFramework">valuesets:ModelingFramework</a></p>
+<!-- bioportal-link -->
+<p><a href="https://bioportal.bioontology.org/ontologies/VALUESETS?p=classes&amp;conceptid=https%3A%2F%2Fw3id.org%2Fvaluesets%2FModelingFramework">View in BioPortal</a></p>
+<h2 id="permissible-values">Permissible Values</h2>
+<!-- annotations-table -->
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Title</th>
+<th>Meaning</th>
+<th>Description</th>
+<th>Entity Resolution</th>
+<th>Paradigm</th>
+<th>Spatial Representation</th>
+<th>State Variable Type</th>
+<th>Stochasticity</th>
+<th>Time Representation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ODE</td>
+<td>Ordinary differential equations</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000675">SBO:0000675</a></td>
+<td>Deterministic continuous model of well-mixed quantities, described by ordinary differential equations. Includes most kinetic models of biochemical networks and physiologically-based pharmacokinetic models.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>COMPARTMENTAL</td>
+<td>CONTINUOUS</td>
+<td>DETERMINISTIC</td>
+</tr>
+<tr>
+<td>DAE</td>
+<td>Differential-algebraic equations</td>
+<td></td>
+<td>Deterministic continuous model combining differential equations with algebraic constraints.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>COMPARTMENTAL</td>
+<td>CONTINUOUS</td>
+<td>DETERMINISTIC</td>
+</tr>
+<tr>
+<td>DDE</td>
+<td>Delay differential equations</td>
+<td></td>
+<td>Deterministic continuous model in which rates depend on the state at earlier times.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>COMPARTMENTAL</td>
+<td>CONTINUOUS</td>
+<td>DETERMINISTIC</td>
+</tr>
+<tr>
+<td>SDE</td>
+<td>Stochastic differential equations</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000676">SBO:0000676</a></td>
+<td>Continuous model of well-mixed quantities with stochastic terms, such as the chemical Langevin equation.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>COMPARTMENTAL</td>
+<td>CONTINUOUS</td>
+<td>STOCHASTIC</td>
+</tr>
+<tr>
+<td>PDE</td>
+<td>Partial differential equations</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000292">SBO:0000292</a></td>
+<td>Continuous model of quantities distributed over space, such as a reaction-diffusion system.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>CONTINUUM</td>
+<td>CONTINUOUS</td>
+<td>DETERMINISTIC</td>
+<td>CONTINUOUS_TIME</td>
+</tr>
+<tr>
+<td>STOCHASTIC_REACTION_NETWORK</td>
+<td>Stochastic reaction network</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000679">SBO:0000679</a></td>
+<td>Discrete stochastic model of molecule counts in a well-mixed volume, governed by the chemical master equation and typically simulated with the Gillespie algorithm or its approximations.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>COMPARTMENTAL</td>
+<td>DISCRETE_COUNT</td>
+<td>STOCHASTIC</td>
+</tr>
+<tr>
+<td>SPATIAL_STOCHASTIC_REACTION_NETWORK</td>
+<td>Spatial stochastic reaction network</td>
+<td></td>
+<td>Discrete stochastic model tracking molecule counts in each subvolume of a spatial mesh (reaction-diffusion master equation).</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>LATTICE</td>
+<td>DISCRETE_COUNT</td>
+<td>STOCHASTIC</td>
+<td>CONTINUOUS_TIME</td>
+</tr>
+<tr>
+<td>PARTICLE_BASED_SPATIAL</td>
+<td>Particle-based spatial simulation</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000678">SBO:0000678</a></td>
+<td>Model tracking individual molecules or particles moving in space, for example by Brownian dynamics.</td>
+<td>INDIVIDUAL_PARTICLE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>OFF_LATTICE</td>
+<td>CONTINUOUS</td>
+<td>STOCHASTIC</td>
+<td>CONTINUOUS_TIME</td>
+</tr>
+<tr>
+<td>BOOLEAN_NETWORK</td>
+<td>Boolean network</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000547">SBO:0000547</a></td>
+<td>Logical model in which each variable is on or off and is updated by a Boolean function of its regulators.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>BOOLEAN</td>
+<td>DETERMINISTIC</td>
+<td>NONDETERMINISTIC</td>
+</tr>
+<tr>
+<td>MULTI_VALUED_LOGICAL_NETWORK</td>
+<td>Multi-valued logical network</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000548">SBO:0000548</a></td>
+<td>Logical model in which variables take one of several discrete levels, as in the Thomas formalism.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>MULTI_VALUED</td>
+<td>DETERMINISTIC</td>
+<td>NONDETERMINISTIC</td>
+</tr>
+<tr>
+<td>STOCHASTIC_LOGICAL_NETWORK</td>
+<td>Stochastic logical network</td>
+<td></td>
+<td>Logical model with transition rates or probabilities attached to the update of each variable, simulated in continuous time as in MaBoSS.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>BOOLEAN</td>
+<td>MULTI_VALUED</td>
+<td>STOCHASTIC</td>
+</tr>
+<tr>
+<td>PETRI_NET</td>
+<td>Petri net</td>
+<td></td>
+<td>Bipartite graph of places and transitions with tokens; includes the discrete, stochastic and continuous Petri net variants.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>DISCRETE_COUNT</td>
+<td>CONTINUOUS</td>
+<td>DETERMINISTIC</td>
+</tr>
+<tr>
+<td>FLUX_BALANCE</td>
+<td>Flux balance (constraint-based) model</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000624">SBO:0000624</a></td>
+<td>Steady-state model of reaction fluxes constrained by stoichiometry and flux bounds, typically optimised for an objective. Genome-scale metabolic models are models of this kind; flux balance analysis is an algorithm applied to them (see SimulationAlgorithm).</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_CONSTRAINT_BASED</td>
+<td>NON_SPATIAL</td>
+<td>COMPARTMENTAL</td>
+<td>CONTINUOUS</td>
+<td>DETERMINISTIC</td>
+</tr>
+<tr>
+<td>AGENT_BASED</td>
+<td>Agent-based model</td>
+<td></td>
+<td>Model of individual agents with internal state and behavioural rules, with or without explicit space.</td>
+<td>INDIVIDUAL_AGENT</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>NON_SPATIAL</td>
+<td>COMPARTMENTAL</td>
+<td>LATTICE</td>
+<td>OFF_LATTICE</td>
+</tr>
+<tr>
+<td>CELLULAR_POTTS</td>
+<td>Cellular Potts model</td>
+<td></td>
+<td>Lattice-based multicellular model in which each cell occupies a set of lattice sites and moves by energy-minimising stochastic updates.</td>
+<td>INDIVIDUAL_AGENT</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>LATTICE</td>
+<td>MIXED</td>
+<td>STOCHASTIC</td>
+<td>DISCRETE_TIME</td>
+</tr>
+<tr>
+<td>CELLULAR_AUTOMATON</td>
+<td>Cellular automaton</td>
+<td></td>
+<td>Lattice of cells, each with a discrete state updated by a rule over its neighbours.</td>
+<td>POPULATION_AGGREGATE</td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>LATTICE</td>
+<td>BOOLEAN</td>
+<td>MULTI_VALUED</td>
+<td>DETERMINISTIC</td>
+</tr>
+<tr>
+<td>STATISTICAL_MODEL</td>
+<td>Statistical or machine-learning model</td>
+<td></td>
+<td>Model learned from data, such as a QSAR regression, a classifier or a neural network.</td>
+<td></td>
+<td>STATISTICAL_LEARNED</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>HYBRID</td>
+<td>Hybrid model</td>
+<td><a href="http://biomodels.net/SBO/SBO_0000681">SBO:0000681</a></td>
+<td>Model combining several of the frameworks above, for example an agent-based model with an intracellular logical network in each agent, or flux balance coupled to ordinary differential equations. Describe each component with its own framework where possible.</td>
+<td></td>
+<td>MECHANISTIC_DYNAMICAL</td>
+<td>MECHANISTIC_CONSTRAINT_BASED</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="slots">Slots</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../modeling_framework/">modeling_framework</a></td>
+<td>A named modeling framework, shorthand for a combination of the formalism axes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="identifier-and-mapping-information">Identifier and Mapping Information</h2>
+<h3 id="schema-source">Schema Source</h3>
+<ul>
+<li>from schema: https://w3id.org/valuesets</li>
+</ul>
+<h2 id="linkml-source">LinkML Source</h2>
+<details>
+
+<pre><code class="language-yaml">name: ModelingFramework
+instantiates:
+- valuesets_meta:ValueSetEnumDefinition
+description: Named modeling frameworks, as shorthand for common combinations of the
+  formalism axes. Each value records its axis values as annotations (paradigm, state_variable_type,
+  time_representation, stochasticity, spatial_representation, entity_resolution);
+  where an axis admits several values they are separated by &quot;|&quot;. Use the axis enums
+  directly when a model does not fit a named framework.
+title: Modeling Framework
+from_schema: https://w3id.org/valuesets
+contributors:
+- orcid:0000-0002-6601-2165
+- https://github.com/anthropics/claude-code
+status: DRAFT
+rank: 1000
+permissible_values:
+  ODE:
+    text: ODE
+    description: Deterministic continuous model of well-mixed quantities, described
+      by ordinary differential equations. Includes most kinetic models of biochemical
+      networks and physiologically-based pharmacokinetic models.
+    meaning: SBO:0000675
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL|COMPARTMENTAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Ordinary differential equations
+    aliases:
+    - deterministic non-spatial continuous framework
+  DAE:
+    text: DAE
+    description: Deterministic continuous model combining differential equations with
+      algebraic constraints.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL|COMPARTMENTAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Differential-algebraic equations
+  DDE:
+    text: DDE
+    description: Deterministic continuous model in which rates depend on the state
+      at earlier times.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL|COMPARTMENTAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Delay differential equations
+  SDE:
+    text: SDE
+    description: Continuous model of well-mixed quantities with stochastic terms,
+      such as the chemical Langevin equation.
+    meaning: SBO:0000676
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL|COMPARTMENTAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Stochastic differential equations
+    aliases:
+    - stochastic non-spatial continuous framework
+  PDE:
+    text: PDE
+    description: Continuous model of quantities distributed over space, such as a
+      reaction-diffusion system.
+    meaning: SBO:0000292
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME|NONE
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: CONTINUUM
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Partial differential equations
+    aliases:
+    - spatial continuous framework
+  STOCHASTIC_REACTION_NETWORK:
+    text: STOCHASTIC_REACTION_NETWORK
+    description: Discrete stochastic model of molecule counts in a well-mixed volume,
+      governed by the chemical master equation and typically simulated with the Gillespie
+      algorithm or its approximations.
+    meaning: SBO:0000679
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: DISCRETE_COUNT
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL|COMPARTMENTAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Stochastic reaction network
+    aliases:
+    - population-based discrete non-spatial simulation
+  SPATIAL_STOCHASTIC_REACTION_NETWORK:
+    text: SPATIAL_STOCHASTIC_REACTION_NETWORK
+    description: Discrete stochastic model tracking molecule counts in each subvolume
+      of a spatial mesh (reaction-diffusion master equation).
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: DISCRETE_COUNT
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: LATTICE
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Spatial stochastic reaction network
+  PARTICLE_BASED_SPATIAL:
+    text: PARTICLE_BASED_SPATIAL
+    description: Model tracking individual molecules or particles moving in space,
+      for example by Brownian dynamics.
+    meaning: SBO:0000678
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME|DISCRETE_TIME
+      stochasticity:
+        tag: stochasticity
+        value: STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: OFF_LATTICE
+      entity_resolution:
+        tag: entity_resolution
+        value: INDIVIDUAL_PARTICLE
+    title: Particle-based spatial simulation
+    aliases:
+    - particle-based discrete spatial simulation
+  BOOLEAN_NETWORK:
+    text: BOOLEAN_NETWORK
+    description: Logical model in which each variable is on or off and is updated
+      by a Boolean function of its regulators.
+    meaning: SBO:0000547
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: BOOLEAN
+      time_representation:
+        tag: time_representation
+        value: DISCRETE_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC|NONDETERMINISTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Boolean network
+    aliases:
+    - boolean logical framework
+  MULTI_VALUED_LOGICAL_NETWORK:
+    text: MULTI_VALUED_LOGICAL_NETWORK
+    description: Logical model in which variables take one of several discrete levels,
+      as in the Thomas formalism.
+    meaning: SBO:0000548
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: MULTI_VALUED
+      time_representation:
+        tag: time_representation
+        value: DISCRETE_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC|NONDETERMINISTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Multi-valued logical network
+    aliases:
+    - multi-valued logical framework
+  STOCHASTIC_LOGICAL_NETWORK:
+    text: STOCHASTIC_LOGICAL_NETWORK
+    description: Logical model with transition rates or probabilities attached to
+      the update of each variable, simulated in continuous time as in MaBoSS.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: BOOLEAN|MULTI_VALUED
+      time_representation:
+        tag: time_representation
+        value: CONTINUOUS_TIME|DISCRETE_TIME
+      stochasticity:
+        tag: stochasticity
+        value: STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Stochastic logical network
+  PETRI_NET:
+    text: PETRI_NET
+    description: Bipartite graph of places and transitions with tokens; includes the
+      discrete, stochastic and continuous Petri net variants.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: DISCRETE_COUNT|CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: DISCRETE_TIME|CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC|NONDETERMINISTIC|STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Petri net
+  FLUX_BALANCE:
+    text: FLUX_BALANCE
+    description: Steady-state model of reaction fluxes constrained by stoichiometry
+      and flux bounds, typically optimised for an objective. Genome-scale metabolic
+      models are models of this kind; flux balance analysis is an algorithm applied
+      to them (see SimulationAlgorithm).
+    meaning: SBO:0000624
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_CONSTRAINT_BASED
+      state_variable_type:
+        tag: state_variable_type
+        value: CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: NONE
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL|COMPARTMENTAL
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Flux balance (constraint-based) model
+    aliases:
+    - flux balance framework
+  AGENT_BASED:
+    text: AGENT_BASED
+    description: Model of individual agents with internal state and behavioural rules,
+      with or without explicit space.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: MIXED|DISCRETE_COUNT|CONTINUOUS
+      time_representation:
+        tag: time_representation
+        value: DISCRETE_TIME|CONTINUOUS_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC|STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: NON_SPATIAL|COMPARTMENTAL|LATTICE|OFF_LATTICE
+      entity_resolution:
+        tag: entity_resolution
+        value: INDIVIDUAL_AGENT
+    title: Agent-based model
+  CELLULAR_POTTS:
+    text: CELLULAR_POTTS
+    description: Lattice-based multicellular model in which each cell occupies a set
+      of lattice sites and moves by energy-minimising stochastic updates.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: MIXED
+      time_representation:
+        tag: time_representation
+        value: DISCRETE_TIME
+      stochasticity:
+        tag: stochasticity
+        value: STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: LATTICE
+      entity_resolution:
+        tag: entity_resolution
+        value: INDIVIDUAL_AGENT
+    title: Cellular Potts model
+  CELLULAR_AUTOMATON:
+    text: CELLULAR_AUTOMATON
+    description: Lattice of cells, each with a discrete state updated by a rule over
+      its neighbours.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL
+      state_variable_type:
+        tag: state_variable_type
+        value: BOOLEAN|MULTI_VALUED
+      time_representation:
+        tag: time_representation
+        value: DISCRETE_TIME
+      stochasticity:
+        tag: stochasticity
+        value: DETERMINISTIC|STOCHASTIC
+      spatial_representation:
+        tag: spatial_representation
+        value: LATTICE
+      entity_resolution:
+        tag: entity_resolution
+        value: POPULATION_AGGREGATE
+    title: Cellular automaton
+    comments:
+    - A cellular automaton site holds a local state updated by a rule shared by all
+      sites, so it is a population-level variable at one location rather than an agent
+      with its own behavioural rules.
+  STATISTICAL_MODEL:
+    text: STATISTICAL_MODEL
+    description: Model learned from data, such as a QSAR regression, a classifier
+      or a neural network.
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: STATISTICAL_LEARNED
+    title: Statistical or machine-learning model
+  HYBRID:
+    text: HYBRID
+    description: Model combining several of the frameworks above, for example an agent-based
+      model with an intracellular logical network in each agent, or flux balance coupled
+      to ordinary differential equations. Describe each component with its own framework
+      where possible.
+    meaning: SBO:0000681
+    annotations:
+      paradigm:
+        tag: paradigm
+        value: MECHANISTIC_DYNAMICAL|MECHANISTIC_CONSTRAINT_BASED
+    title: Hybrid model
+    aliases:
+    - hybrid framework
+
+</code></pre>
+
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.tabs.link"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+    
+  </body>
+</html>

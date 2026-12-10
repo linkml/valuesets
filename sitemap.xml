@@ -477,6 +477,10 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/valuesets/elements/CommonSimulationAlgorithm/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/valuesets/elements/CommunicationProtocolEnum/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -1829,7 +1833,83 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelAnalysisTask/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelBiologicalScale/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelDataCoupling/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelDerivation/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelEncodingFormat/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelEntityResolution/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/valuesets/elements/ModelOrganismGenomeBuild/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelPackagingFormat/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelParameterizationStatus/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelPurpose/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelSpatialRepresentation/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelSpecificationStyle/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelStateVariableType/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelStochasticity/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelSubjectSpecificity/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelTimeRepresentation/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelingFramework/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelingParadigm/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelingSoftware/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/ModelingSoftwareRole/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -2533,6 +2613,10 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/valuesets/elements/SbmlPackage/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/valuesets/elements/SchedulerTypeEnum/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -2622,6 +2706,14 @@
     </url>
     <url>
          <loc>https://linkml.github.io/valuesets/elements/SimpleSpatialDirection/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/SimulationAlgorithm/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/SimulationExperimentFormat/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -3550,6 +3642,10 @@
     </url>
     <url>
          <loc>https://linkml.github.io/valuesets/elements/common_organism_taxa/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/common_simulation_algorithm/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -4733,7 +4829,83 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_analysis_task/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_biological_scale/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_data_coupling/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_derivation/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_encoding_format/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_entity_resolution/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/valuesets/elements/model_organism_genome_build/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_packaging_format/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_parameterization_status/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_purpose/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_spatial_representation/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_specification_style/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_state_variable_type/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_stochasticity/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_subject_specificity/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/model_time_representation/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/modeling_framework/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/modeling_paradigm/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/modeling_software/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/modeling_software_role/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
@@ -5453,6 +5625,10 @@
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/valuesets/elements/sbml_package/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/valuesets/elements/scheduler_type/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
@@ -5538,6 +5714,14 @@
     </url>
     <url>
          <loc>https://linkml.github.io/valuesets/elements/simple_spatial_direction/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/simulation_algorithm/</loc>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/simulation_experiment_format/</loc>
          <lastmod>2026-12-10</lastmod>
     </url>
     <url>
