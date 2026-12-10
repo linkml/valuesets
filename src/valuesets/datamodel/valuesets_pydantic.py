@@ -827,6 +827,62 @@ BiologicalKingdom._metadata = {
     "VIRUSES": {'description': 'Viruses (not a true kingdom)', 'meaning': 'NCBITaxon:10239'},
 }
 
+class DarwinCoreEstablishmentMeans(RichEnum):
+    """
+    Describes whether modern human activity accounts for a taxon's presence. Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning IRI for dwciri:establishmentMeans.
+    """
+    # Enum members
+    NATIVE = "native"
+    NATIVEREINTRODUCED = "nativeReintroduced"
+    INTRODUCED = "introduced"
+    INTRODUCEDASSISTEDCOLONISATION = "introducedAssistedColonisation"
+    VAGRANT = "vagrant"
+    UNCERTAIN = "uncertain"
+    NATIVEENDEMIC = "nativeEndemic"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DarwinCoreEstablishmentMeans._metadata = {
+    "NATIVE": {'description': "The taxon occurs within its natural range, as understood from the area's biogeographic history.", 'meaning': 'dwcem:e001'},
+    "NATIVEREINTRODUCED": {'description': 'People returned the taxon to a part of its natural range where it had died out.', 'meaning': 'dwcem:e002'},
+    "INTRODUCED": {'description': 'Human activity brought the taxon beyond its natural range, deliberately or inadvertently.', 'meaning': 'dwcem:e003'},
+    "INTRODUCEDASSISTEDCOLONISATION": {'description': 'People moved the taxon outside its natural range to establish a self-sustaining wild population.', 'meaning': 'dwcem:e004'},
+    "VAGRANT": {'description': 'The taxon occurs temporarily far beyond the area where it normally lives or migrates.', 'meaning': 'dwcem:e005'},
+    "UNCERTAIN": {'description': "Available evidence leaves the origin of the taxon's presence in the area unresolved.", 'meaning': 'dwcem:e006'},
+    "NATIVEENDEMIC": {'description': "The taxon's entire natural distribution lies within the geographic area in question.", 'meaning': 'dwcem:e007'},
+}
+
+class DarwinCoreDegreeOfEstablishment(RichEnum):
+    """
+    Describes survival, reproduction and spread. Use the case-sensitive string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment. The blackburn_category annotation gives the corresponding invasion-framework category.
+    """
+    # Enum members
+    NATIVE = "native"
+    CAPTIVE = "captive"
+    CULTIVATED = "cultivated"
+    RELEASED = "released"
+    FAILING = "failing"
+    CASUAL = "casual"
+    REPRODUCING = "reproducing"
+    ESTABLISHED = "established"
+    COLONISING = "colonising"
+    INVASIVE = "invasive"
+    WIDESPREADINVASIVE = "widespreadInvasive"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DarwinCoreDegreeOfEstablishment._metadata = {
+    "NATIVE": {'description': 'The individuals remain within their native range.', 'meaning': 'dwcdoe:d001', 'annotations': {'blackburn_category': 'A'}},
+    "CAPTIVE": {'description': 'Individuals are held in captivity or quarantine with measures to prevent escape of individuals or propagules.', 'meaning': 'dwcdoe:d002', 'annotations': {'blackburn_category': 'B1'}},
+    "CULTIVATED": {'description': 'Individuals grow under cultivation, with little or no containment to prevent dispersal.', 'meaning': 'dwcdoe:d003', 'annotations': {'blackburn_category': 'B2'}},
+    "RELEASED": {'description': 'People have released individuals directly into a new environment.', 'meaning': 'dwcdoe:d004', 'annotations': {'blackburn_category': 'B3'}},
+    "FAILING": {'description': 'Released individuals cannot persist for a significant time outside captivity or cultivation.', 'meaning': 'dwcdoe:d005', 'annotations': {'blackburn_category': 'C0'}},
+    "CASUAL": {'description': 'Individuals persist outside captivity or cultivation without reproducing.', 'meaning': 'dwcdoe:d006', 'annotations': {'blackburn_category': 'C1'}},
+    "REPRODUCING": {'description': 'Individuals reproduce outside captivity or cultivation, but reproduction cannot sustain the population.', 'meaning': 'dwcdoe:d007', 'annotations': {'blackburn_category': 'C2'}},
+    "ESTABLISHED": {'description': 'Reproduction sustains the population outside captivity or cultivation at the introduction site.', 'meaning': 'dwcdoe:d008', 'annotations': {'blackburn_category': 'C3'}},
+    "COLONISING": {'description': 'The population sustains itself, and individuals survive a significant distance from the introduction site.', 'meaning': 'dwcdoe:d009', 'annotations': {'blackburn_category': 'D1'}},
+    "INVASIVE": {'description': 'The population sustains itself, and individuals both survive and reproduce far from the introduction site.', 'meaning': 'dwcdoe:d010', 'annotations': {'blackburn_category': 'D2'}},
+    "WIDESPREADINVASIVE": {'description': 'Individuals disperse, survive and reproduce across multiple sites, habitats and regions. Reserve this category for the highest degree of encroachment.', 'meaning': 'dwcdoe:d011', 'annotations': {'blackburn_category': 'E'}},
+}
+
 class CellCyclePhase(RichEnum):
     """
     Major phases of the eukaryotic cell cycle
@@ -2985,14 +3041,40 @@ PublicationType._metadata = {
     "SOFTWARE_PAPER": {'description': 'Software or tools paper', 'meaning': 'FABIO:ResearchPaper'},
     "PROTOCOL": {'description': 'Research protocol or methodology', 'meaning': 'FABIO:Protocol'},
     "PREPRINT": {'description': 'Preprint or unrefereed manuscript', 'meaning': 'FABIO:Preprint'},
-    "POSTPRINT": {'description': 'Accepted manuscript after peer review', 'meaning': 'FABIO:Preprint'},
-    "PUBLISHED_VERSION": {'description': 'Final published version', 'meaning': 'IAO:0000311'},
+    "POSTPRINT": {'description': "The author's manuscript accepted for publication after peer review. COAR abbreviates accepted manuscript as AM.", 'meaning': 'COAR_VERSION:c_ab4af688f83e57aa', 'aliases': ['accepted manuscript']},
+    "PUBLISHED_VERSION": {'description': 'The fixed version of record formally declared published by the publisher.', 'meaning': 'COAR_VERSION:c_970fb48d4fbd8a85', 'aliases': ['version of record']},
     "PATENT": {'description': 'Patent or patent application', 'meaning': 'FABIO:Patent'},
     "STANDARD": {'description': 'Technical standard or specification', 'meaning': 'FABIO:Standard'},
     "BLOG_POST": {'description': 'Academic blog post', 'meaning': 'FABIO:BlogPost'},
     "PRESENTATION": {'description': 'Presentation slides or talk', 'meaning': 'FABIO:Presentation'},
     "LECTURE": {'description': 'Lecture or educational material', 'meaning': 'FABIO:Presentation'},
     "ANNOTATION": {'description': 'Annotation or scholarly note', 'meaning': 'FABIO:Annotation'},
+}
+
+class COARVersionType(RichEnum):
+    """
+    Identifies the version of a resource using the COAR Version Types vocabulary.
+    """
+    # Enum members
+    AM = "AM"
+    AO = "AO"
+    CVOR = "CVoR"
+    EVOR = "EVoR"
+    NA = "NA"
+    P = "P"
+    SMUR = "SMUR"
+    VOR = "VoR"
+
+# Set metadata after class creation to avoid it becoming an enum member
+COARVersionType._metadata = {
+    "AM": {'description': 'A manuscript accepted for publication, for which a second party takes permanent responsibility.', 'meaning': 'COAR_VERSION:c_ab4af688f83e57aa', 'aliases': ['accepted manuscript', 'accepted version', 'postprint version']},
+    "AO": {'description': 'A version the author takes responsibility for and considers ready to submit for formal peer review.', 'meaning': 'COAR_VERSION:c_b1a7d7d4d402bcce', 'aliases': ["author's original", 'draft', 'preprint version']},
+    "CVOR": {'description': 'A version of record corrected for errors introduced by the author, publisher, or during processing.', 'meaning': 'COAR_VERSION:c_e19f295774971610', 'aliases': ['corrected version of record']},
+    "EVOR": {'description': 'A version of record updated or enhanced with supplementary material.', 'meaning': 'COAR_VERSION:c_dc82b40f9837b551', 'aliases': ['enhanced version of record']},
+    "NA": {'description': 'The version type does not apply or is unknown.', 'meaning': 'COAR_VERSION:c_be7fb7dd8ff6fe43', 'aliases': ['not applicable (or unknown)']},
+    "P": {'description': 'A production version between acceptance and publication, such as a copy-edited manuscript or a galley, page, or revised proof.', 'meaning': 'COAR_VERSION:c_fa2ee174bc00049f', 'aliases': ['proof']},
+    "SMUR": {'description': 'A submitted manuscript undergoing formal expert review managed by a publishing entity that will decide whether to accept it.', 'meaning': 'COAR_VERSION:c_71e4c1898caa6e32', 'aliases': ['submitted manuscript under review', 'submitted version']},
+    "VOR": {'description': 'A fixed version formally declared published by the publisher, including a citable, fixed early release.', 'meaning': 'COAR_VERSION:c_970fb48d4fbd8a85', 'aliases': ['version of record', 'publisher version']},
 }
 
 class PeerReviewStatus(RichEnum):
@@ -6868,7 +6950,7 @@ SpecimenCollectionMethodEnum._metadata = {
     "FINE_NEEDLE_ASPIRATE": {'description': 'Sample obtained by fine needle aspiration', 'meaning': 'NCIT:C15361', 'aliases': ['FNA', 'Fine-Needle Aspiration']},
     "CORE_NEEDLE_BIOPSY": {'description': 'Sample obtained by core needle biopsy', 'meaning': 'NCIT:C15190', 'aliases': ['Needle Biopsy']},
     "PUNCH_BIOPSY": {'description': 'Sample obtained by punch biopsy'},
-    "SWAB": {'description': 'Sample collected by swabbing'},
+    "SWAB": {'description': 'Collecting a specimen using a swab', 'meaning': 'OBI:0002600'},
     "VENIPUNCTURE": {'description': 'Blood sample obtained by venipuncture', 'meaning': 'NCIT:C28221', 'aliases': ['Phlebotomy']},
     "LUMBAR_PUNCTURE": {'description': 'CSF sample obtained by lumbar puncture', 'meaning': 'NCIT:C15327', 'aliases': ['spinal tap', 'Lumbar Puncture']},
     "LAVAGE": {'description': 'Sample obtained by lavage (washing)'},
@@ -6903,7 +6985,7 @@ class SpecimenTypeEnum(RichEnum):
 # Set metadata after class creation to avoid it becoming an enum member
 SpecimenTypeEnum._metadata = {
     "TISSUE": {'description': 'Solid tissue specimen', 'meaning': 'NCIT:C12801', 'aliases': ['Tissue']},
-    "BLOOD": {'description': 'Whole blood specimen', 'meaning': 'NCIT:C12434', 'aliases': ['Blood']},
+    "BLOOD": {'description': 'Specimen of whole blood containing both cells and plasma', 'meaning': 'SNOMED:258580003', 'aliases': ['Blood']},
     "PLASMA": {'description': 'Blood plasma specimen', 'meaning': 'NCIT:C13356', 'aliases': ['Plasma']},
     "SERUM": {'description': 'Blood serum specimen', 'meaning': 'NCIT:C13325', 'aliases': ['Serum']},
     "BUFFY_COAT": {'description': 'Leukocyte-enriched blood fraction', 'meaning': 'NCIT:C84507', 'aliases': ['Buffy Coat']},
@@ -6911,8 +6993,8 @@ SpecimenTypeEnum._metadata = {
     "SALIVA": {'description': 'Saliva specimen', 'meaning': 'NCIT:C13275', 'aliases': ['Saliva']},
     "STOOL": {'description': 'Stool/fecal specimen', 'meaning': 'NCIT:C13234', 'aliases': ['Feces', 'fecal']},
     "CSF": {'description': 'Cerebrospinal fluid specimen', 'meaning': 'NCIT:C12692', 'aliases': ['cerebrospinal fluid', 'Cerebrospinal Fluid']},
-    "SWEAT": {'description': 'Sweat specimen'},
-    "MUCUS": {'description': 'Mucus specimen'},
+    "SWEAT": {'description': 'Sweat specimen', 'meaning': 'OBI:0002509'},
+    "MUCUS": {'description': 'Mucus specimen from any anatomical collection site', 'meaning': 'SNOMED:258483004'},
     "BONE_MARROW": {'description': 'Bone marrow specimen', 'meaning': 'NCIT:C12431', 'aliases': ['Bone Marrow']},
     "PRIMARY_TUMOR": {'description': 'Primary tumor tissue specimen', 'meaning': 'NCIT:C8509', 'aliases': ['Primary Neoplasm']},
     "METASTATIC_TUMOR": {'description': 'Metastatic tumor tissue specimen', 'meaning': 'NCIT:C3261', 'aliases': ['Metastatic Neoplasm']},
@@ -7286,6 +7368,8 @@ class DataUsePermissionEnum(RichEnum):
     GRU = "GRU"
     HMB = "HMB"
     DS = "DS"
+    NRES = "NRES"
+    POA = "POA"
     NO_RESTRICTION = "NO_RESTRICTION"
 
 # Set metadata after class creation to avoid it becoming an enum member
@@ -7293,7 +7377,9 @@ DataUsePermissionEnum._metadata = {
     "GRU": {'description': 'General research use - allowed for any research purpose including health/medical/biomedical, fundamental biology, population origins, statistical methods development, and social-sciences research.', 'meaning': 'DUO:0000042', 'aliases': ['general research use']},
     "HMB": {'description': 'Health/medical/biomedical research only - does not include study of population origins or ancestry.', 'meaning': 'DUO:0000006', 'aliases': ['health or medical or biomedical research']},
     "DS": {'description': 'Disease-specific research - use allowed only for research related to specified disease(s). Should be coupled with disease ontology term.', 'meaning': 'DUO:0000007', 'aliases': ['disease specific research']},
-    "NO_RESTRICTION": {'description': 'No restriction on use of the data.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction']},
+    "NRES": {'description': 'This data use permission indicates there is no restriction on use.', 'meaning': 'DUO:0000004'},
+    "POA": {'description': 'This data use permission indicates that use of the data is limited to the study of population origins or ancestry.', 'meaning': 'DUO:0000011'},
+    "NO_RESTRICTION": {'description': 'No restriction on use of the data.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction'], 'deprecated': 'Use data_use_permission NRES.'},
 }
 
 class DataUseModifierEnum(RichEnum):
@@ -7302,22 +7388,106 @@ class DataUseModifierEnum(RichEnum):
     """
     # Enum members
     NPUNCU = "NPUNCU"
-    NPO = "NPO"
     NCU = "NCU"
     IRB = "IRB"
     NRES = "NRES"
     NMDS = "NMDS"
     RS = "RS"
+    PUB = "PUB"
+    US = "US"
+    NPOA = "NPOA"
+    COL = "COL"
+    TS = "TS"
+    NPU = "NPU"
+    MOR = "MOR"
+    GSO = "GSO"
+    RTN = "RTN"
+    CC = "CC"
+    IS = "IS"
+    GS = "GS"
+    PS = "PS"
+    NPO = "NPO"
 
 # Set metadata after class creation to avoid it becoming an enum member
 DataUseModifierEnum._metadata = {
     "NPUNCU": {'description': 'Not-for-profit use only - use limited to not-for-profit organizations and non-commercial use.', 'meaning': 'DUO:0000018', 'aliases': ['not for profit, non commercial use only']},
-    "NPO": {'description': 'Use limited to not-for-profit organizations only.', 'meaning': 'DUO:0000045', 'aliases': ['not for profit organisation use only']},
     "NCU": {'description': 'Non-commercial use only - data can be used by commercial organizations for research but not commercial purposes.', 'meaning': 'DUO:0000046', 'aliases': ['non-commercial use only']},
     "IRB": {'description': 'Ethics approval required - requestor must provide documentation of local IRB/ERB approval.', 'meaning': 'DUO:0000021', 'aliases': ['ethics approval required']},
-    "NRES": {'description': 'No restriction on data use.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction']},
+    "NRES": {'description': 'No restriction on data use.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction'], 'deprecated': 'Move to data_use_permission NRES after reconciling any existing permission.'},
     "NMDS": {'description': 'No general methods research - does not allow methods development.', 'meaning': 'DUO:0000015', 'aliases': ['no general methods research']},
     "RS": {'description': 'Research-specific restrictions apply.', 'meaning': 'DUO:0000012', 'aliases': ['research specific restrictions']},
+    "PUB": {'description': 'This data use modifier indicates that requestor agrees to make results of studies using the data available to the larger scientific community.', 'meaning': 'DUO:0000019'},
+    "US": {'description': 'This data use modifier indicates that use is limited to use by approved users.', 'meaning': 'DUO:0000026'},
+    "NPOA": {'description': 'This data use modifier indicates use for purposes of population, origin, or ancestry research is prohibited.', 'meaning': 'DUO:00000044'},
+    "COL": {'description': 'This data use modifier indicates that the requestor must agree to collaboration with the primary study investigator(s).', 'meaning': 'DUO:0000020'},
+    "TS": {'description': 'This data use modifier indicates that use is approved for a specific number of months.', 'meaning': 'DUO:0000025'},
+    "NPU": {'description': 'This data use modifier indicates that use of the data is limited to not-for-profit organizations.', 'meaning': 'DUO:0000045'},
+    "MOR": {'description': 'This data use modifier indicates that requestor agrees not to publish results of studies until a specific date.', 'meaning': 'DUO:0000024'},
+    "GSO": {'description': 'This data use modifier indicates that use is limited to genetic studies only (i.e., studies that include genotype research alone or both genotype and phenotype research, but not phenotype research exclusively)', 'meaning': 'DUO:0000016'},
+    "RTN": {'description': 'This data use modifier indicates that the requestor must return derived/enriched data to the database/resource.', 'meaning': 'DUO:0000029'},
+    "CC": {'description': 'This data use modifier indicates that use is allowed for clinical use and care.', 'meaning': 'DUO:0000043'},
+    "IS": {'description': 'This data use modifier indicates that use is limited to use within an approved institution.', 'meaning': 'DUO:0000028'},
+    "GS": {'description': 'This data use modifier indicates that use is limited to within a specific geographic region.', 'meaning': 'DUO:0000022'},
+    "PS": {'description': 'This data use modifier indicates that use is limited to use within an approved project.', 'meaning': 'DUO:0000027'},
+    "NPO": {'description': 'Use limited to not-for-profit organizations only.', 'meaning': 'DUO:0000045', 'aliases': ['not for profit organisation use only'], 'deprecated': 'Use data_use_modifier NPU.'},
+}
+
+class DuoResearchPurposeEnum(RichEnum):
+    """
+    DUO classes describing an investigation under OBI:0000066, including biomedical research and its subclasses. The keys are local names derived from the OWL labels.
+    """
+    # Enum members
+    METHOD_DEVELOPMENT = "METHOD_DEVELOPMENT"
+    POPULATION_RESEARCH = "POPULATION_RESEARCH"
+    ANCESTRY_RESEARCH = "ANCESTRY_RESEARCH"
+    AGE_CATEGORY_RESEARCH = "AGE_CATEGORY_RESEARCH"
+    GENDER_CATEGORY_RESEARCH = "GENDER_CATEGORY_RESEARCH"
+    RESEARCH_CONTROL = "RESEARCH_CONTROL"
+    BIOMEDICAL_RESEARCH = "BIOMEDICAL_RESEARCH"
+    GENETIC_RESEARCH = "GENETIC_RESEARCH"
+    DRUG_DEVELOPMENT_RESEARCH = "DRUG_DEVELOPMENT_RESEARCH"
+    DISEASE_CATEGORY_RESEARCH = "DISEASE_CATEGORY_RESEARCH"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DuoResearchPurposeEnum._metadata = {
+    "METHOD_DEVELOPMENT": {'description': 'An investigation concerning development of methods, algorithms, software or analytical tools.', 'meaning': 'DUO:0000031'},
+    "POPULATION_RESEARCH": {'description': 'An investigation concerning a specific population group.', 'meaning': 'DUO:0000032'},
+    "ANCESTRY_RESEARCH": {'description': 'An investigation concerning ancestry or population origins.', 'meaning': 'DUO:0000033'},
+    "AGE_CATEGORY_RESEARCH": {'description': 'An investigation concerning specific age categories.', 'meaning': 'DUO:0000034'},
+    "GENDER_CATEGORY_RESEARCH": {'description': 'An investigation concerning specific gender categories.', 'meaning': 'DUO:0000035'},
+    "RESEARCH_CONTROL": {'description': 'An investigation concerning use of data as reference or control material.', 'meaning': 'DUO:0000036'},
+    "BIOMEDICAL_RESEARCH": {'description': 'An investigation concerning health, medical, or biomedical research.', 'meaning': 'DUO:0000037'},
+    "GENETIC_RESEARCH": {'description': 'Biomedical research concerning genetics (i.e., the study of genes, genetic variations and heredity).', 'meaning': 'DUO:0000038'},
+    "DRUG_DEVELOPMENT_RESEARCH": {'description': 'Biomedical research concerning drug development.', 'meaning': 'DUO:0000039'},
+    "DISEASE_CATEGORY_RESEARCH": {'description': 'Biomedical research concerning specific diseases.', 'meaning': 'DUO:0000040'},
+}
+
+class Hl7ResearchPurposeEnum(RichEnum):
+    """
+    The HRESCH branch of HL7 v3 ActReason, including HRESCH itself. This snapshot supplies the codes for LinkML validators and Python enums.
+    """
+    # Enum members
+    HRESCH = "HRESCH"
+    BIORCH = "BIORCH"
+    CLINTRCH = "CLINTRCH"
+    CLINTRCHNPC = "CLINTRCHNPC"
+    CLINTRCHPC = "CLINTRCHPC"
+    PRECLINTRCH = "PRECLINTRCH"
+    DSRCH = "DSRCH"
+    POARCH = "POARCH"
+    TRANSRCH = "TRANSRCH"
+
+# Set metadata after class creation to avoid it becoming an enum member
+Hl7ResearchPurposeEnum._metadata = {
+    "HRESCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge. Use of the data iincludes basic and applied research such as biomedical, population origin or ancestry, translational research, and disease, discipline, specialty specific healthcare research and clinical trial research.', 'meaning': 'ActReason:HRESCH'},
+    "BIORCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge. Use of the data must be related to specified biomedical basic or applied research. For example, research on rare plants to determine whether biologic properties may be useful for pharmaceutical development. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:BIORCH'},
+    "CLINTRCH": {'description': 'To perform one or more operations on information for conducting scientific investigations in accordance with clinical trial protocols to obtain health care knowledge.', 'meaning': 'ActReason:CLINTRCH'},
+    "CLINTRCHNPC": {'description': 'To perform one or more operations on information for conducting scientific investigations in accordance with clinical trial protocols to obtain health care knowledge without provision of patient care. May be post-coordinated or used with other purposes of use such as disease, discipline, specialty, population origins or ancestry, translational healthcare research. For example, a clinical trial conducted on laboratory specimens collected from a specified patient population.', 'meaning': 'ActReason:CLINTRCHNPC'},
+    "CLINTRCHPC": {'description': 'To perform one or more operations on information for conducting scientific investigations with patient care in accordance with clinical trial protocols to obtain health care knowledge. May be post-coordinated or used with other purposes of use such as disease, discipline, specialty, population origins or ancestry, translational healthcare research. For example, an "off-label" drug used for cancer therapy administer to a specified patient population.', 'meaning': 'ActReason:CLINTRCHPC'},
+    "PRECLINTRCH": {'description': 'To perform one or more operations on information in preparation for conducting scientific investigation to obtain health care knowledge, such as research on animals or review of patient health records, to determine the feasibility of a clinical trial study; assist with protocol design; or in preparation for institutional review board or ethics committee approval process. May be post-coordinated or used with other purposes of use such as disease, discipline, specialty, population origins or ancestry, translational healthcare research.', 'meaning': 'ActReason:PRECLINTRCH'},
+    "DSRCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge. Use of the data must be related to specified conditions, diagnosis, or disease healthcare research. For example, conducting cancer research by testing reaction of tumor cells to certain biologics. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:DSRCH'},
+    "POARCH": {'description': 'To perform one or more operations on information, including genealogical pedigrees, historical records, surveys, family health data, health records, and genetic information, for conducting scientific investigations to obtain health care knowledge. Use of the data must be related to population origins and/or ancestry healthcare research. For example, gathering genetic specimens from a specific population in order to determine the ancestry and population origins of that group. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:POARCH'},
+    "TRANSRCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge related to evidence based medicine during the course of providing healthcare treatment. Sometimes referred to as "bench to bedside", which is the iterative feedback loop between healthcare research and clinical trials with input from information collected in the course of routine provision of healthcare. For example, by extending a patient encounter to conduct a survey related to a research topic such as attitudes about use of a wellness device that a patient agreed to use. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:TRANSRCH'},
 }
 
 class MimeType(RichEnum):
@@ -8344,6 +8514,58 @@ HHEARExposureAssessedEnum._metadata = {
     "TOBACCO_SMOKE_EXPOSURE": {'description': 'Exposure to primary or secondhand tobacco smoke', 'meaning': 'ECTO:6000029'},
     "VOLATILE_ORGANIC_COMPOUND": {'description': 'Organic compounds with high vapor pressure', 'meaning': 'ECTO:9001621', 'aliases': ['VOC']},
     "WEATHER": {'description': 'Atmospheric conditions and weather-related exposures', 'meaning': 'ECTO:1000020'},
+}
+
+class RespiratoryDosimetryReportingLevelEnum(RichEnum):
+    """
+    Grouping of a reported respiratory deposition or dosimetry measurement.
+    """
+    # Enum members
+    INDIVIDUAL = "INDIVIDUAL"
+    LOBE = "LOBE"
+    RESPIRATORY_REGION = "RESPIRATORY_REGION"
+    AIRWAY_GENERATION = "AIRWAY_GENERATION"
+    INDIVIDUAL_AIRWAY = "INDIVIDUAL_AIRWAY"
+
+# Set metadata after class creation to avoid it becoming an enum member
+RespiratoryDosimetryReportingLevelEnum._metadata = {
+    "INDIVIDUAL": {'description': 'One result for the modeled individual as a whole.'},
+    "LOBE": {'description': 'A separate result for each lung lobe.'},
+    "RESPIRATORY_REGION": {'description': 'A separate result for each region of the respiratory tract.'},
+    "AIRWAY_GENERATION": {'description': 'A result grouped by branching generation of the airway tree.'},
+    "INDIVIDUAL_AIRWAY": {'description': 'A separate result for each individual airway.'},
+}
+
+class InhalationRouteDetailEnum(RichEnum):
+    """
+    Route by which inhaled air enters the respiratory tract.
+    """
+    # Enum members
+    NASAL = "NASAL"
+    ORAL = "ORAL"
+    ORONASAL = "ORONASAL"
+    ENDOTRACHEAL = "ENDOTRACHEAL"
+
+# Set metadata after class creation to avoid it becoming an enum member
+InhalationRouteDetailEnum._metadata = {
+    "NASAL": {'description': 'Inhaled air enters through the nose only.'},
+    "ORAL": {'description': 'Inhaled air enters through the mouth only.'},
+    "ORONASAL": {'description': 'Inhaled air enters through both the nose and the mouth.'},
+    "ENDOTRACHEAL": {'description': 'Inhaled air enters the trachea through an endotracheal tube.'},
+}
+
+class AirwayPathModelTypeEnum(RichEnum):
+    """
+    How the model represents airway paths when calculating particle deposition.
+    """
+    # Enum members
+    SINGLE_PATH = "SINGLE_PATH"
+    MULTIPLE_PATH = "MULTIPLE_PATH"
+
+# Set metadata after class creation to avoid it becoming an enum member
+AirwayPathModelTypeEnum._metadata = {
+    "SINGLE_PATH": {'description': 'Represents each airway generation by a typical path for the deposition calculation.'},
+    "MULTIPLE_PATH": {'description': 'Calculates deposition separately for every airway in the modeled lung.'},
 }
 
 class CountryCodeISO2Enum(RichEnum):
@@ -9837,6 +10059,54 @@ HydrogeologyWellType._metadata = {
     "EXTRACTION_WELL": {'description': 'A well used to remove contaminated groundwater as part of remediation activities'},
     "RECHARGE_WELL": {'description': 'A well used to artificially replenish groundwater by injecting treated water into an aquifer'},
     "GEOTHERMAL_WELL": {'description': 'A well drilled to access geothermal resources for energy production or direct use'},
+}
+
+class CanadianSoilDrainageClass(RichEnum):
+    """
+    Rate at which a soil profile loses water relative to its supply. The Soil Name Table uses different codes for these classes than Soil Landscapes of Canada version 1.0.
+    """
+    # Enum members
+    VR = "VR"
+    R = "R"
+    W = "W"
+    MW = "MW"
+    I = "I"
+    P = "P"
+    VP = "VP"
+    _ = "-"
+
+# Set metadata after class creation to avoid it becoming an enum member
+CanadianSoilDrainageClass._metadata = {
+    "VR": {'description': 'Water drains very rapidly relative to supply. The control section usually stores less than 2.5 cm of available water.'},
+    "R": {'description': 'Water drains rapidly. The control section typically stores 2.5 to 4 cm of available water.'},
+    "W": {'description': 'Water drains readily. The control section typically stores 4 to 5 cm of available water.'},
+    "MW": {'description': 'Restricted permeability, a shallow water table or a low gradient slows drainage. Typical water storage is 5 to 6 cm.'},
+    "I": {'description': 'Slow water removal keeps the profile wet for a significant part of the growing season.'},
+    "P": {'description': 'The profile stays wet through much of the unfrozen period, often with inputs from groundwater or subsurface flow.'},
+    "VP": {'description': 'The water table stays at or on the surface for most of the unfrozen period.'},
+    "_": {'description': 'The material, such as rock or ice, has no applicable soil drainage class.'},
+}
+
+class CanadianSoilWaterTableClass(RichEnum):
+    """
+    Presence and timing of a water table at a depth of 100 cm in the soil profile. A present water table can have an unspecified period. The table also assigns separate codes to an absent water table and an inapplicable field.
+    """
+    # Enum members
+    YB = "YB"
+    YG = "YG"
+    YN = "YN"
+    YU = "YU"
+    NO = "NO"
+    _ = "-"
+
+# Set metadata after class creation to avoid it becoming an enum member
+CanadianSoilWaterTableClass._metadata = {
+    "YB": {'description': 'The water table is present year-round.'},
+    "YG": {'description': 'The water table is present during the growing season.'},
+    "YN": {'description': 'The water table is present outside the growing season.'},
+    "YU": {'description': 'A water table is present, with its period of occurrence unspecified.'},
+    "NO": {'description': 'A water table is absent at this depth throughout the year.'},
+    "_": {'description': 'The water table field does not apply to this record.'},
 }
 
 class RemoteSensingPlatformType(RichEnum):
