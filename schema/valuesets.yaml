@@ -9432,11 +9432,12 @@ enums:
         - accepted manuscript
       PUBLISHED_VERSION:
         text: PUBLISHED_VERSION
-        description: Final published version
-        meaning: IAO:0000311
-        title: publication
-        exact_mappings:
-        - FABIO:PublishedVersion
+        description: The fixed version of record formally declared published by the
+          publisher.
+        meaning: COAR_VERSION:c_970fb48d4fbd8a85
+        title: VoR
+        aliases:
+        - version of record
       PATENT:
         text: PATENT
         description: Patent or patent application
@@ -9465,6 +9466,91 @@ enums:
         text: ANNOTATION
         description: Annotation or scholarly note
         meaning: FABIO:Annotation
+  COARVersionType:
+    name: COARVersionType
+    definition_uri: https://w3id.org/valuesets/COARVersionType
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Identifies the version of a resource using the COAR Version Types
+      vocabulary.
+    title: COAR Version Types
+    from_schema: https://w3id.org/valuesets/academic/research
+    source: https://vocabularies.coar-repositories.org/version_types/1.1/
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/openai/codex
+    status: DRAFT
+    code_set: http://purl.org/coar/version/scheme
+    code_set_version: '1.1'
+    permissible_values:
+      AM:
+        text: AM
+        description: A manuscript accepted for publication, for which a second party
+          takes permanent responsibility.
+        meaning: COAR_VERSION:c_ab4af688f83e57aa
+        title: AM
+        aliases:
+        - accepted manuscript
+        - accepted version
+        - postprint version
+      AO:
+        text: AO
+        description: A version the author takes responsibility for and considers ready
+          to submit for formal peer review.
+        meaning: COAR_VERSION:c_b1a7d7d4d402bcce
+        title: AO
+        aliases:
+        - author's original
+        - draft
+        - preprint version
+      CVoR:
+        text: CVoR
+        description: A version of record corrected for errors introduced by the author,
+          publisher, or during processing.
+        meaning: COAR_VERSION:c_e19f295774971610
+        title: CVoR
+        aliases:
+        - corrected version of record
+      EVoR:
+        text: EVoR
+        description: A version of record updated or enhanced with supplementary material.
+        meaning: COAR_VERSION:c_dc82b40f9837b551
+        title: EVoR
+        aliases:
+        - enhanced version of record
+      NA:
+        text: NA
+        description: The version type does not apply or is unknown.
+        meaning: COAR_VERSION:c_be7fb7dd8ff6fe43
+        title: NA
+        aliases:
+        - not applicable (or unknown)
+      P:
+        text: P
+        description: A production version between acceptance and publication, such
+          as a copy-edited manuscript or a galley, page, or revised proof.
+        meaning: COAR_VERSION:c_fa2ee174bc00049f
+        title: P
+        aliases:
+        - proof
+      SMUR:
+        text: SMUR
+        description: A submitted manuscript undergoing formal expert review managed
+          by a publishing entity that will decide whether to accept it.
+        meaning: COAR_VERSION:c_71e4c1898caa6e32
+        title: SMUR
+        aliases:
+        - submitted manuscript under review
+        - submitted version
+      VoR:
+        text: VoR
+        description: A fixed version formally declared published by the publisher,
+          including a citable, fixed early release.
+        meaning: COAR_VERSION:c_970fb48d4fbd8a85
+        title: VoR
+        aliases:
+        - version of record
+        - publisher version
   PeerReviewStatus:
     name: PeerReviewStatus
     definition_uri: https://w3id.org/valuesets/PeerReviewStatus
@@ -86046,6 +86132,14 @@ slots:
     from_schema: https://w3id.org/valuesets/academic/research
     slot_uri: valuesets:publication
     range: PublicationType
+  coar_version:
+    name: coar_version
+    definition_uri: https://w3id.org/valuesets/coar_version
+    description: Identifies the version of a resource using the COAR Version Types
+      vocabulary
+    from_schema: https://w3id.org/valuesets/academic/research
+    slot_uri: valuesets:coar_version
+    range: COARVersionType
   peer_review_status:
     name: peer_review_status
     definition_uri: https://w3id.org/valuesets/peer_review_status
@@ -90199,7 +90293,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-10T00:19:19'
+source_file_date: '2026-12-10T01:42:28'
 source_file_size: 4933
-generation_date: '2026-12-10T00:21:08'
+generation_date: '2026-12-10T01:43:56'
 
