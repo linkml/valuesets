@@ -827,6 +827,62 @@ BiologicalKingdom._metadata = {
     "VIRUSES": {'description': 'Viruses (not a true kingdom)', 'meaning': 'NCBITaxon:10239'},
 }
 
+class DarwinCoreEstablishmentMeans(RichEnum):
+    """
+    Describes whether modern human activity accounts for a taxon's presence. Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning IRI for dwciri:establishmentMeans.
+    """
+    # Enum members
+    NATIVE = "native"
+    NATIVEREINTRODUCED = "nativeReintroduced"
+    INTRODUCED = "introduced"
+    INTRODUCEDASSISTEDCOLONISATION = "introducedAssistedColonisation"
+    VAGRANT = "vagrant"
+    UNCERTAIN = "uncertain"
+    NATIVEENDEMIC = "nativeEndemic"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DarwinCoreEstablishmentMeans._metadata = {
+    "NATIVE": {'description': "The taxon occurs within its natural range, as understood from the area's biogeographic history.", 'meaning': 'dwcem:e001'},
+    "NATIVEREINTRODUCED": {'description': 'People returned the taxon to a part of its natural range where it had died out.', 'meaning': 'dwcem:e002'},
+    "INTRODUCED": {'description': 'Human activity brought the taxon beyond its natural range, deliberately or inadvertently.', 'meaning': 'dwcem:e003'},
+    "INTRODUCEDASSISTEDCOLONISATION": {'description': 'People moved the taxon outside its natural range to establish a self-sustaining wild population.', 'meaning': 'dwcem:e004'},
+    "VAGRANT": {'description': 'The taxon occurs temporarily far beyond the area where it normally lives or migrates.', 'meaning': 'dwcem:e005'},
+    "UNCERTAIN": {'description': "Available evidence leaves the origin of the taxon's presence in the area unresolved.", 'meaning': 'dwcem:e006'},
+    "NATIVEENDEMIC": {'description': "The taxon's entire natural distribution lies within the geographic area in question.", 'meaning': 'dwcem:e007'},
+}
+
+class DarwinCoreDegreeOfEstablishment(RichEnum):
+    """
+    Describes survival, reproduction and spread. Use the case-sensitive string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment. The blackburn_category annotation gives the corresponding invasion-framework category.
+    """
+    # Enum members
+    NATIVE = "native"
+    CAPTIVE = "captive"
+    CULTIVATED = "cultivated"
+    RELEASED = "released"
+    FAILING = "failing"
+    CASUAL = "casual"
+    REPRODUCING = "reproducing"
+    ESTABLISHED = "established"
+    COLONISING = "colonising"
+    INVASIVE = "invasive"
+    WIDESPREADINVASIVE = "widespreadInvasive"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DarwinCoreDegreeOfEstablishment._metadata = {
+    "NATIVE": {'description': 'The individuals remain within their native range.', 'meaning': 'dwcdoe:d001', 'annotations': {'blackburn_category': 'A'}},
+    "CAPTIVE": {'description': 'Individuals are held in captivity or quarantine with measures to prevent escape of individuals or propagules.', 'meaning': 'dwcdoe:d002', 'annotations': {'blackburn_category': 'B1'}},
+    "CULTIVATED": {'description': 'Individuals grow under cultivation, with little or no containment to prevent dispersal.', 'meaning': 'dwcdoe:d003', 'annotations': {'blackburn_category': 'B2'}},
+    "RELEASED": {'description': 'People have released individuals directly into a new environment.', 'meaning': 'dwcdoe:d004', 'annotations': {'blackburn_category': 'B3'}},
+    "FAILING": {'description': 'Released individuals cannot persist for a significant time outside captivity or cultivation.', 'meaning': 'dwcdoe:d005', 'annotations': {'blackburn_category': 'C0'}},
+    "CASUAL": {'description': 'Individuals persist outside captivity or cultivation without reproducing.', 'meaning': 'dwcdoe:d006', 'annotations': {'blackburn_category': 'C1'}},
+    "REPRODUCING": {'description': 'Individuals reproduce outside captivity or cultivation, but reproduction cannot sustain the population.', 'meaning': 'dwcdoe:d007', 'annotations': {'blackburn_category': 'C2'}},
+    "ESTABLISHED": {'description': 'Reproduction sustains the population outside captivity or cultivation at the introduction site.', 'meaning': 'dwcdoe:d008', 'annotations': {'blackburn_category': 'C3'}},
+    "COLONISING": {'description': 'The population sustains itself, and individuals survive a significant distance from the introduction site.', 'meaning': 'dwcdoe:d009', 'annotations': {'blackburn_category': 'D1'}},
+    "INVASIVE": {'description': 'The population sustains itself, and individuals both survive and reproduce far from the introduction site.', 'meaning': 'dwcdoe:d010', 'annotations': {'blackburn_category': 'D2'}},
+    "WIDESPREADINVASIVE": {'description': 'Individuals disperse, survive and reproduce across multiple sites, habitats and regions. Reserve this category for the highest degree of encroachment.', 'meaning': 'dwcdoe:d011', 'annotations': {'blackburn_category': 'E'}},
+}
+
 class CellCyclePhase(RichEnum):
     """
     Major phases of the eukaryotic cell cycle
@@ -2985,14 +3041,40 @@ PublicationType._metadata = {
     "SOFTWARE_PAPER": {'description': 'Software or tools paper', 'meaning': 'FABIO:ResearchPaper'},
     "PROTOCOL": {'description': 'Research protocol or methodology', 'meaning': 'FABIO:Protocol'},
     "PREPRINT": {'description': 'Preprint or unrefereed manuscript', 'meaning': 'FABIO:Preprint'},
-    "POSTPRINT": {'description': 'Accepted manuscript after peer review', 'meaning': 'FABIO:Preprint'},
-    "PUBLISHED_VERSION": {'description': 'Final published version', 'meaning': 'IAO:0000311'},
+    "POSTPRINT": {'description': "The author's manuscript accepted for publication after peer review. COAR abbreviates accepted manuscript as AM.", 'meaning': 'COAR_VERSION:c_ab4af688f83e57aa', 'aliases': ['accepted manuscript']},
+    "PUBLISHED_VERSION": {'description': 'The fixed version of record formally declared published by the publisher.', 'meaning': 'COAR_VERSION:c_970fb48d4fbd8a85', 'aliases': ['version of record']},
     "PATENT": {'description': 'Patent or patent application', 'meaning': 'FABIO:Patent'},
     "STANDARD": {'description': 'Technical standard or specification', 'meaning': 'FABIO:Standard'},
     "BLOG_POST": {'description': 'Academic blog post', 'meaning': 'FABIO:BlogPost'},
     "PRESENTATION": {'description': 'Presentation slides or talk', 'meaning': 'FABIO:Presentation'},
     "LECTURE": {'description': 'Lecture or educational material', 'meaning': 'FABIO:Presentation'},
     "ANNOTATION": {'description': 'Annotation or scholarly note', 'meaning': 'FABIO:Annotation'},
+}
+
+class COARVersionType(RichEnum):
+    """
+    Identifies the version of a resource using the COAR Version Types vocabulary.
+    """
+    # Enum members
+    AM = "AM"
+    AO = "AO"
+    CVOR = "CVoR"
+    EVOR = "EVoR"
+    NA = "NA"
+    P = "P"
+    SMUR = "SMUR"
+    VOR = "VoR"
+
+# Set metadata after class creation to avoid it becoming an enum member
+COARVersionType._metadata = {
+    "AM": {'description': 'A manuscript accepted for publication, for which a second party takes permanent responsibility.', 'meaning': 'COAR_VERSION:c_ab4af688f83e57aa', 'aliases': ['accepted manuscript', 'accepted version', 'postprint version']},
+    "AO": {'description': 'A version the author takes responsibility for and considers ready to submit for formal peer review.', 'meaning': 'COAR_VERSION:c_b1a7d7d4d402bcce', 'aliases': ["author's original", 'draft', 'preprint version']},
+    "CVOR": {'description': 'A version of record corrected for errors introduced by the author, publisher, or during processing.', 'meaning': 'COAR_VERSION:c_e19f295774971610', 'aliases': ['corrected version of record']},
+    "EVOR": {'description': 'A version of record updated or enhanced with supplementary material.', 'meaning': 'COAR_VERSION:c_dc82b40f9837b551', 'aliases': ['enhanced version of record']},
+    "NA": {'description': 'The version type does not apply or is unknown.', 'meaning': 'COAR_VERSION:c_be7fb7dd8ff6fe43', 'aliases': ['not applicable (or unknown)']},
+    "P": {'description': 'A production version between acceptance and publication, such as a copy-edited manuscript or a galley, page, or revised proof.', 'meaning': 'COAR_VERSION:c_fa2ee174bc00049f', 'aliases': ['proof']},
+    "SMUR": {'description': 'A submitted manuscript undergoing formal expert review managed by a publishing entity that will decide whether to accept it.', 'meaning': 'COAR_VERSION:c_71e4c1898caa6e32', 'aliases': ['submitted manuscript under review', 'submitted version']},
+    "VOR": {'description': 'A fixed version formally declared published by the publisher, including a citable, fixed early release.', 'meaning': 'COAR_VERSION:c_970fb48d4fbd8a85', 'aliases': ['version of record', 'publisher version']},
 }
 
 class PeerReviewStatus(RichEnum):
@@ -6868,7 +6950,7 @@ SpecimenCollectionMethodEnum._metadata = {
     "FINE_NEEDLE_ASPIRATE": {'description': 'Sample obtained by fine needle aspiration', 'meaning': 'NCIT:C15361', 'aliases': ['FNA', 'Fine-Needle Aspiration']},
     "CORE_NEEDLE_BIOPSY": {'description': 'Sample obtained by core needle biopsy', 'meaning': 'NCIT:C15190', 'aliases': ['Needle Biopsy']},
     "PUNCH_BIOPSY": {'description': 'Sample obtained by punch biopsy'},
-    "SWAB": {'description': 'Sample collected by swabbing'},
+    "SWAB": {'description': 'Collecting a specimen using a swab', 'meaning': 'OBI:0002600'},
     "VENIPUNCTURE": {'description': 'Blood sample obtained by venipuncture', 'meaning': 'NCIT:C28221', 'aliases': ['Phlebotomy']},
     "LUMBAR_PUNCTURE": {'description': 'CSF sample obtained by lumbar puncture', 'meaning': 'NCIT:C15327', 'aliases': ['spinal tap', 'Lumbar Puncture']},
     "LAVAGE": {'description': 'Sample obtained by lavage (washing)'},
@@ -6903,7 +6985,7 @@ class SpecimenTypeEnum(RichEnum):
 # Set metadata after class creation to avoid it becoming an enum member
 SpecimenTypeEnum._metadata = {
     "TISSUE": {'description': 'Solid tissue specimen', 'meaning': 'NCIT:C12801', 'aliases': ['Tissue']},
-    "BLOOD": {'description': 'Whole blood specimen', 'meaning': 'NCIT:C12434', 'aliases': ['Blood']},
+    "BLOOD": {'description': 'Specimen of whole blood containing both cells and plasma', 'meaning': 'SNOMED:258580003', 'aliases': ['Blood']},
     "PLASMA": {'description': 'Blood plasma specimen', 'meaning': 'NCIT:C13356', 'aliases': ['Plasma']},
     "SERUM": {'description': 'Blood serum specimen', 'meaning': 'NCIT:C13325', 'aliases': ['Serum']},
     "BUFFY_COAT": {'description': 'Leukocyte-enriched blood fraction', 'meaning': 'NCIT:C84507', 'aliases': ['Buffy Coat']},
@@ -6911,8 +6993,8 @@ SpecimenTypeEnum._metadata = {
     "SALIVA": {'description': 'Saliva specimen', 'meaning': 'NCIT:C13275', 'aliases': ['Saliva']},
     "STOOL": {'description': 'Stool/fecal specimen', 'meaning': 'NCIT:C13234', 'aliases': ['Feces', 'fecal']},
     "CSF": {'description': 'Cerebrospinal fluid specimen', 'meaning': 'NCIT:C12692', 'aliases': ['cerebrospinal fluid', 'Cerebrospinal Fluid']},
-    "SWEAT": {'description': 'Sweat specimen'},
-    "MUCUS": {'description': 'Mucus specimen'},
+    "SWEAT": {'description': 'Sweat specimen', 'meaning': 'OBI:0002509'},
+    "MUCUS": {'description': 'Mucus specimen from any anatomical collection site', 'meaning': 'SNOMED:258483004'},
     "BONE_MARROW": {'description': 'Bone marrow specimen', 'meaning': 'NCIT:C12431', 'aliases': ['Bone Marrow']},
     "PRIMARY_TUMOR": {'description': 'Primary tumor tissue specimen', 'meaning': 'NCIT:C8509', 'aliases': ['Primary Neoplasm']},
     "METASTATIC_TUMOR": {'description': 'Metastatic tumor tissue specimen', 'meaning': 'NCIT:C3261', 'aliases': ['Metastatic Neoplasm']},
@@ -7286,6 +7368,8 @@ class DataUsePermissionEnum(RichEnum):
     GRU = "GRU"
     HMB = "HMB"
     DS = "DS"
+    NRES = "NRES"
+    POA = "POA"
     NO_RESTRICTION = "NO_RESTRICTION"
 
 # Set metadata after class creation to avoid it becoming an enum member
@@ -7293,7 +7377,9 @@ DataUsePermissionEnum._metadata = {
     "GRU": {'description': 'General research use - allowed for any research purpose including health/medical/biomedical, fundamental biology, population origins, statistical methods development, and social-sciences research.', 'meaning': 'DUO:0000042', 'aliases': ['general research use']},
     "HMB": {'description': 'Health/medical/biomedical research only - does not include study of population origins or ancestry.', 'meaning': 'DUO:0000006', 'aliases': ['health or medical or biomedical research']},
     "DS": {'description': 'Disease-specific research - use allowed only for research related to specified disease(s). Should be coupled with disease ontology term.', 'meaning': 'DUO:0000007', 'aliases': ['disease specific research']},
-    "NO_RESTRICTION": {'description': 'No restriction on use of the data.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction']},
+    "NRES": {'description': 'This data use permission indicates there is no restriction on use.', 'meaning': 'DUO:0000004'},
+    "POA": {'description': 'This data use permission indicates that use of the data is limited to the study of population origins or ancestry.', 'meaning': 'DUO:0000011'},
+    "NO_RESTRICTION": {'description': 'No restriction on use of the data.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction'], 'deprecated': 'Use data_use_permission NRES.'},
 }
 
 class DataUseModifierEnum(RichEnum):
@@ -7302,22 +7388,106 @@ class DataUseModifierEnum(RichEnum):
     """
     # Enum members
     NPUNCU = "NPUNCU"
-    NPO = "NPO"
     NCU = "NCU"
     IRB = "IRB"
     NRES = "NRES"
     NMDS = "NMDS"
     RS = "RS"
+    PUB = "PUB"
+    US = "US"
+    NPOA = "NPOA"
+    COL = "COL"
+    TS = "TS"
+    NPU = "NPU"
+    MOR = "MOR"
+    GSO = "GSO"
+    RTN = "RTN"
+    CC = "CC"
+    IS = "IS"
+    GS = "GS"
+    PS = "PS"
+    NPO = "NPO"
 
 # Set metadata after class creation to avoid it becoming an enum member
 DataUseModifierEnum._metadata = {
     "NPUNCU": {'description': 'Not-for-profit use only - use limited to not-for-profit organizations and non-commercial use.', 'meaning': 'DUO:0000018', 'aliases': ['not for profit, non commercial use only']},
-    "NPO": {'description': 'Use limited to not-for-profit organizations only.', 'meaning': 'DUO:0000045', 'aliases': ['not for profit organisation use only']},
     "NCU": {'description': 'Non-commercial use only - data can be used by commercial organizations for research but not commercial purposes.', 'meaning': 'DUO:0000046', 'aliases': ['non-commercial use only']},
     "IRB": {'description': 'Ethics approval required - requestor must provide documentation of local IRB/ERB approval.', 'meaning': 'DUO:0000021', 'aliases': ['ethics approval required']},
-    "NRES": {'description': 'No restriction on data use.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction']},
+    "NRES": {'description': 'No restriction on data use.', 'meaning': 'DUO:0000004', 'aliases': ['no restriction'], 'deprecated': 'Move to data_use_permission NRES after reconciling any existing permission.'},
     "NMDS": {'description': 'No general methods research - does not allow methods development.', 'meaning': 'DUO:0000015', 'aliases': ['no general methods research']},
     "RS": {'description': 'Research-specific restrictions apply.', 'meaning': 'DUO:0000012', 'aliases': ['research specific restrictions']},
+    "PUB": {'description': 'This data use modifier indicates that requestor agrees to make results of studies using the data available to the larger scientific community.', 'meaning': 'DUO:0000019'},
+    "US": {'description': 'This data use modifier indicates that use is limited to use by approved users.', 'meaning': 'DUO:0000026'},
+    "NPOA": {'description': 'This data use modifier indicates use for purposes of population, origin, or ancestry research is prohibited.', 'meaning': 'DUO:00000044'},
+    "COL": {'description': 'This data use modifier indicates that the requestor must agree to collaboration with the primary study investigator(s).', 'meaning': 'DUO:0000020'},
+    "TS": {'description': 'This data use modifier indicates that use is approved for a specific number of months.', 'meaning': 'DUO:0000025'},
+    "NPU": {'description': 'This data use modifier indicates that use of the data is limited to not-for-profit organizations.', 'meaning': 'DUO:0000045'},
+    "MOR": {'description': 'This data use modifier indicates that requestor agrees not to publish results of studies until a specific date.', 'meaning': 'DUO:0000024'},
+    "GSO": {'description': 'This data use modifier indicates that use is limited to genetic studies only (i.e., studies that include genotype research alone or both genotype and phenotype research, but not phenotype research exclusively)', 'meaning': 'DUO:0000016'},
+    "RTN": {'description': 'This data use modifier indicates that the requestor must return derived/enriched data to the database/resource.', 'meaning': 'DUO:0000029'},
+    "CC": {'description': 'This data use modifier indicates that use is allowed for clinical use and care.', 'meaning': 'DUO:0000043'},
+    "IS": {'description': 'This data use modifier indicates that use is limited to use within an approved institution.', 'meaning': 'DUO:0000028'},
+    "GS": {'description': 'This data use modifier indicates that use is limited to within a specific geographic region.', 'meaning': 'DUO:0000022'},
+    "PS": {'description': 'This data use modifier indicates that use is limited to use within an approved project.', 'meaning': 'DUO:0000027'},
+    "NPO": {'description': 'Use limited to not-for-profit organizations only.', 'meaning': 'DUO:0000045', 'aliases': ['not for profit organisation use only'], 'deprecated': 'Use data_use_modifier NPU.'},
+}
+
+class DuoResearchPurposeEnum(RichEnum):
+    """
+    DUO classes describing an investigation under OBI:0000066, including biomedical research and its subclasses. The keys are local names derived from the OWL labels.
+    """
+    # Enum members
+    METHOD_DEVELOPMENT = "METHOD_DEVELOPMENT"
+    POPULATION_RESEARCH = "POPULATION_RESEARCH"
+    ANCESTRY_RESEARCH = "ANCESTRY_RESEARCH"
+    AGE_CATEGORY_RESEARCH = "AGE_CATEGORY_RESEARCH"
+    GENDER_CATEGORY_RESEARCH = "GENDER_CATEGORY_RESEARCH"
+    RESEARCH_CONTROL = "RESEARCH_CONTROL"
+    BIOMEDICAL_RESEARCH = "BIOMEDICAL_RESEARCH"
+    GENETIC_RESEARCH = "GENETIC_RESEARCH"
+    DRUG_DEVELOPMENT_RESEARCH = "DRUG_DEVELOPMENT_RESEARCH"
+    DISEASE_CATEGORY_RESEARCH = "DISEASE_CATEGORY_RESEARCH"
+
+# Set metadata after class creation to avoid it becoming an enum member
+DuoResearchPurposeEnum._metadata = {
+    "METHOD_DEVELOPMENT": {'description': 'An investigation concerning development of methods, algorithms, software or analytical tools.', 'meaning': 'DUO:0000031'},
+    "POPULATION_RESEARCH": {'description': 'An investigation concerning a specific population group.', 'meaning': 'DUO:0000032'},
+    "ANCESTRY_RESEARCH": {'description': 'An investigation concerning ancestry or population origins.', 'meaning': 'DUO:0000033'},
+    "AGE_CATEGORY_RESEARCH": {'description': 'An investigation concerning specific age categories.', 'meaning': 'DUO:0000034'},
+    "GENDER_CATEGORY_RESEARCH": {'description': 'An investigation concerning specific gender categories.', 'meaning': 'DUO:0000035'},
+    "RESEARCH_CONTROL": {'description': 'An investigation concerning use of data as reference or control material.', 'meaning': 'DUO:0000036'},
+    "BIOMEDICAL_RESEARCH": {'description': 'An investigation concerning health, medical, or biomedical research.', 'meaning': 'DUO:0000037'},
+    "GENETIC_RESEARCH": {'description': 'Biomedical research concerning genetics (i.e., the study of genes, genetic variations and heredity).', 'meaning': 'DUO:0000038'},
+    "DRUG_DEVELOPMENT_RESEARCH": {'description': 'Biomedical research concerning drug development.', 'meaning': 'DUO:0000039'},
+    "DISEASE_CATEGORY_RESEARCH": {'description': 'Biomedical research concerning specific diseases.', 'meaning': 'DUO:0000040'},
+}
+
+class Hl7ResearchPurposeEnum(RichEnum):
+    """
+    The HRESCH branch of HL7 v3 ActReason, including HRESCH itself. This snapshot supplies the codes for LinkML validators and Python enums.
+    """
+    # Enum members
+    HRESCH = "HRESCH"
+    BIORCH = "BIORCH"
+    CLINTRCH = "CLINTRCH"
+    CLINTRCHNPC = "CLINTRCHNPC"
+    CLINTRCHPC = "CLINTRCHPC"
+    PRECLINTRCH = "PRECLINTRCH"
+    DSRCH = "DSRCH"
+    POARCH = "POARCH"
+    TRANSRCH = "TRANSRCH"
+
+# Set metadata after class creation to avoid it becoming an enum member
+Hl7ResearchPurposeEnum._metadata = {
+    "HRESCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge. Use of the data iincludes basic and applied research such as biomedical, population origin or ancestry, translational research, and disease, discipline, specialty specific healthcare research and clinical trial research.', 'meaning': 'ActReason:HRESCH'},
+    "BIORCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge. Use of the data must be related to specified biomedical basic or applied research. For example, research on rare plants to determine whether biologic properties may be useful for pharmaceutical development. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:BIORCH'},
+    "CLINTRCH": {'description': 'To perform one or more operations on information for conducting scientific investigations in accordance with clinical trial protocols to obtain health care knowledge.', 'meaning': 'ActReason:CLINTRCH'},
+    "CLINTRCHNPC": {'description': 'To perform one or more operations on information for conducting scientific investigations in accordance with clinical trial protocols to obtain health care knowledge without provision of patient care. May be post-coordinated or used with other purposes of use such as disease, discipline, specialty, population origins or ancestry, translational healthcare research. For example, a clinical trial conducted on laboratory specimens collected from a specified patient population.', 'meaning': 'ActReason:CLINTRCHNPC'},
+    "CLINTRCHPC": {'description': 'To perform one or more operations on information for conducting scientific investigations with patient care in accordance with clinical trial protocols to obtain health care knowledge. May be post-coordinated or used with other purposes of use such as disease, discipline, specialty, population origins or ancestry, translational healthcare research. For example, an "off-label" drug used for cancer therapy administer to a specified patient population.', 'meaning': 'ActReason:CLINTRCHPC'},
+    "PRECLINTRCH": {'description': 'To perform one or more operations on information in preparation for conducting scientific investigation to obtain health care knowledge, such as research on animals or review of patient health records, to determine the feasibility of a clinical trial study; assist with protocol design; or in preparation for institutional review board or ethics committee approval process. May be post-coordinated or used with other purposes of use such as disease, discipline, specialty, population origins or ancestry, translational healthcare research.', 'meaning': 'ActReason:PRECLINTRCH'},
+    "DSRCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge. Use of the data must be related to specified conditions, diagnosis, or disease healthcare research. For example, conducting cancer research by testing reaction of tumor cells to certain biologics. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:DSRCH'},
+    "POARCH": {'description': 'To perform one or more operations on information, including genealogical pedigrees, historical records, surveys, family health data, health records, and genetic information, for conducting scientific investigations to obtain health care knowledge. Use of the data must be related to population origins and/or ancestry healthcare research. For example, gathering genetic specimens from a specific population in order to determine the ancestry and population origins of that group. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:POARCH'},
+    "TRANSRCH": {'description': 'To perform one or more operations on information for conducting scientific investigations to obtain health care knowledge related to evidence based medicine during the course of providing healthcare treatment. Sometimes referred to as "bench to bedside", which is the iterative feedback loop between healthcare research and clinical trials with input from information collected in the course of routine provision of healthcare. For example, by extending a patient encounter to conduct a survey related to a research topic such as attitudes about use of a wellness device that a patient agreed to use. May be used in combination with clinical trial and other healthcare research purposes of use.', 'meaning': 'ActReason:TRANSRCH'},
 }
 
 class MimeType(RichEnum):
@@ -8344,6 +8514,58 @@ HHEARExposureAssessedEnum._metadata = {
     "TOBACCO_SMOKE_EXPOSURE": {'description': 'Exposure to primary or secondhand tobacco smoke', 'meaning': 'ECTO:6000029'},
     "VOLATILE_ORGANIC_COMPOUND": {'description': 'Organic compounds with high vapor pressure', 'meaning': 'ECTO:9001621', 'aliases': ['VOC']},
     "WEATHER": {'description': 'Atmospheric conditions and weather-related exposures', 'meaning': 'ECTO:1000020'},
+}
+
+class RespiratoryDosimetryReportingLevelEnum(RichEnum):
+    """
+    Grouping of a reported respiratory deposition or dosimetry measurement.
+    """
+    # Enum members
+    INDIVIDUAL = "INDIVIDUAL"
+    LOBE = "LOBE"
+    RESPIRATORY_REGION = "RESPIRATORY_REGION"
+    AIRWAY_GENERATION = "AIRWAY_GENERATION"
+    INDIVIDUAL_AIRWAY = "INDIVIDUAL_AIRWAY"
+
+# Set metadata after class creation to avoid it becoming an enum member
+RespiratoryDosimetryReportingLevelEnum._metadata = {
+    "INDIVIDUAL": {'description': 'One result for the modeled individual as a whole.'},
+    "LOBE": {'description': 'A separate result for each lung lobe.'},
+    "RESPIRATORY_REGION": {'description': 'A separate result for each region of the respiratory tract.'},
+    "AIRWAY_GENERATION": {'description': 'A result grouped by branching generation of the airway tree.'},
+    "INDIVIDUAL_AIRWAY": {'description': 'A separate result for each individual airway.'},
+}
+
+class InhalationRouteDetailEnum(RichEnum):
+    """
+    Route by which inhaled air enters the respiratory tract.
+    """
+    # Enum members
+    NASAL = "NASAL"
+    ORAL = "ORAL"
+    ORONASAL = "ORONASAL"
+    ENDOTRACHEAL = "ENDOTRACHEAL"
+
+# Set metadata after class creation to avoid it becoming an enum member
+InhalationRouteDetailEnum._metadata = {
+    "NASAL": {'description': 'Inhaled air enters through the nose only.'},
+    "ORAL": {'description': 'Inhaled air enters through the mouth only.'},
+    "ORONASAL": {'description': 'Inhaled air enters through both the nose and the mouth.'},
+    "ENDOTRACHEAL": {'description': 'Inhaled air enters the trachea through an endotracheal tube.'},
+}
+
+class AirwayPathModelTypeEnum(RichEnum):
+    """
+    How the model represents airway paths when calculating particle deposition.
+    """
+    # Enum members
+    SINGLE_PATH = "SINGLE_PATH"
+    MULTIPLE_PATH = "MULTIPLE_PATH"
+
+# Set metadata after class creation to avoid it becoming an enum member
+AirwayPathModelTypeEnum._metadata = {
+    "SINGLE_PATH": {'description': 'Represents each airway generation by a typical path for the deposition calculation.'},
+    "MULTIPLE_PATH": {'description': 'Calculates deposition separately for every airway in the modeled lung.'},
 }
 
 class CountryCodeISO2Enum(RichEnum):
@@ -9837,6 +10059,54 @@ HydrogeologyWellType._metadata = {
     "EXTRACTION_WELL": {'description': 'A well used to remove contaminated groundwater as part of remediation activities'},
     "RECHARGE_WELL": {'description': 'A well used to artificially replenish groundwater by injecting treated water into an aquifer'},
     "GEOTHERMAL_WELL": {'description': 'A well drilled to access geothermal resources for energy production or direct use'},
+}
+
+class CanadianSoilDrainageClass(RichEnum):
+    """
+    Rate at which a soil profile loses water relative to its supply. The Soil Name Table uses different codes for these classes than Soil Landscapes of Canada version 1.0.
+    """
+    # Enum members
+    VR = "VR"
+    R = "R"
+    W = "W"
+    MW = "MW"
+    I = "I"
+    P = "P"
+    VP = "VP"
+    _ = "-"
+
+# Set metadata after class creation to avoid it becoming an enum member
+CanadianSoilDrainageClass._metadata = {
+    "VR": {'description': 'Water drains very rapidly relative to supply. The control section usually stores less than 2.5 cm of available water.'},
+    "R": {'description': 'Water drains rapidly. The control section typically stores 2.5 to 4 cm of available water.'},
+    "W": {'description': 'Water drains readily. The control section typically stores 4 to 5 cm of available water.'},
+    "MW": {'description': 'Restricted permeability, a shallow water table or a low gradient slows drainage. Typical water storage is 5 to 6 cm.'},
+    "I": {'description': 'Slow water removal keeps the profile wet for a significant part of the growing season.'},
+    "P": {'description': 'The profile stays wet through much of the unfrozen period, often with inputs from groundwater or subsurface flow.'},
+    "VP": {'description': 'The water table stays at or on the surface for most of the unfrozen period.'},
+    "_": {'description': 'The material, such as rock or ice, has no applicable soil drainage class.'},
+}
+
+class CanadianSoilWaterTableClass(RichEnum):
+    """
+    Presence and timing of a water table at a depth of 100 cm in the soil profile. A present water table can have an unspecified period. The table also assigns separate codes to an absent water table and an inapplicable field.
+    """
+    # Enum members
+    YB = "YB"
+    YG = "YG"
+    YN = "YN"
+    YU = "YU"
+    NO = "NO"
+    _ = "-"
+
+# Set metadata after class creation to avoid it becoming an enum member
+CanadianSoilWaterTableClass._metadata = {
+    "YB": {'description': 'The water table is present year-round.'},
+    "YG": {'description': 'The water table is present during the growing season.'},
+    "YN": {'description': 'The water table is present outside the growing season.'},
+    "YU": {'description': 'A water table is present, with its period of occurrence unspecified.'},
+    "NO": {'description': 'A water table is absent at this depth throughout the year.'},
+    "_": {'description': 'The water table field does not apply to this record.'},
 }
 
 class RemoteSensingPlatformType(RichEnum):
@@ -19037,6 +19307,618 @@ ProcessSimulator._metadata = {
     "SUPERPRO_DESIGNER": {'description': 'SuperPro Designer batch and bioprocess simulator (Intelligen)'},
     "IDAES": {'description': 'IDAES open-source equation-oriented process systems engineering platform (US DOE)'},
     "CAPE_OPEN": {'description': 'A CAPE-OPEN compliant simulator or unit (interoperability standard, simulator unspecified)'},
+}
+
+class ModelingParadigm(RichEnum):
+    """
+    The top-level kind of computational model: a mechanistic model whose state evolves according to rules or equations, a mechanistic model that only bounds the admissible states, or a statistical model learned from data.
+    """
+    # Enum members
+    MECHANISTIC_DYNAMICAL = "MECHANISTIC_DYNAMICAL"
+    MECHANISTIC_CONSTRAINT_BASED = "MECHANISTIC_CONSTRAINT_BASED"
+    STATISTICAL_LEARNED = "STATISTICAL_LEARNED"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelingParadigm._metadata = {
+    "MECHANISTIC_DYNAMICAL": {'description': 'A mechanistic model whose state changes according to explicit rules or equations (differential equations, reaction kinetics, logical update rules, agent rules).'},
+    "MECHANISTIC_CONSTRAINT_BASED": {'description': 'A mechanistic model that captures bounds on the possible behaviour of a system, typically at steady state, which may be further reduced by an objective function. Includes genome-scale metabolic models.'},
+    "STATISTICAL_LEARNED": {'description': 'A model whose input-output mapping is learned from data rather than derived from mechanism, such as QSAR and machine-learning models.'},
+    "OTHER": {'description': 'A paradigm not covered by the other values'},
+}
+
+class ModelStateVariableType(RichEnum):
+    """
+    The type of values that the state variables of a model can take.
+    """
+    # Enum members
+    CONTINUOUS = "CONTINUOUS"
+    DISCRETE_COUNT = "DISCRETE_COUNT"
+    BOOLEAN = "BOOLEAN"
+    MULTI_VALUED = "MULTI_VALUED"
+    FUZZY = "FUZZY"
+    MIXED = "MIXED"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelStateVariableType._metadata = {
+    "CONTINUOUS": {'description': 'State variables are real-valued quantities such as concentrations, amounts or fluxes.'},
+    "DISCRETE_COUNT": {'description': 'State variables are integer counts, such as numbers of molecules.'},
+    "BOOLEAN": {'description': 'State variables take one of two values (on/off, active/inactive).'},
+    "MULTI_VALUED": {'description': 'State variables take one of a small, defined number of ordered levels.'},
+    "FUZZY": {'description': 'State variables take intermediate or undetermined logical values.'},
+    "MIXED": {'description': 'Different state variables are of different types, as in a hybrid model with both continuous and discrete variables.'},
+}
+
+class ModelTimeRepresentation(RichEnum):
+    """
+    How a model represents time.
+    """
+    # Enum members
+    CONTINUOUS_TIME = "CONTINUOUS_TIME"
+    DISCRETE_TIME = "DISCRETE_TIME"
+    NONE = "NONE"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelTimeRepresentation._metadata = {
+    "CONTINUOUS_TIME": {'description': 'Time is a real-valued variable; the state changes continuously or at events placed anywhere on the time line.'},
+    "DISCRETE_TIME": {'description': 'Time advances in discrete steps or updates, as in a logical network or a cellular automaton.'},
+    "NONE": {'description': 'The model has no explicit time; it describes a steady state, an equilibrium, or a static input-output mapping.'},
+}
+
+class ModelStochasticity(RichEnum):
+    """
+    Whether a model's behaviour from a given state is fully determined, branches without assigned probabilities, or branches with assigned probabilities.
+    """
+    # Enum members
+    DETERMINISTIC = "DETERMINISTIC"
+    NONDETERMINISTIC = "NONDETERMINISTIC"
+    STOCHASTIC = "STOCHASTIC"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelStochasticity._metadata = {
+    "DETERMINISTIC": {'description': 'The same initial state always produces the same behaviour.'},
+    "NONDETERMINISTIC": {'description': 'A state can have several possible successors, with no probabilities attached, as in the asynchronous updating of a logical network. The analysis concerns which behaviours are possible.'},
+    "STOCHASTIC": {'description': 'A state can have several possible successors, each with an assigned probability or rate, as in a stochastic reaction network or a stochastic differential equation.'},
+}
+
+class ModelSpatialRepresentation(RichEnum):
+    """
+    How a model represents space.
+    """
+    # Enum members
+    NON_SPATIAL = "NON_SPATIAL"
+    COMPARTMENTAL = "COMPARTMENTAL"
+    CONTINUUM = "CONTINUUM"
+    LATTICE = "LATTICE"
+    OFF_LATTICE = "OFF_LATTICE"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelSpatialRepresentation._metadata = {
+    "NON_SPATIAL": {'description': 'The system is treated as a single well-mixed volume, or space is irrelevant.'},
+    "COMPARTMENTAL": {'description': 'The system is divided into several well-mixed compartments (organelles, organs, tissues) with exchange between them, but no geometry inside each compartment.'},
+    "CONTINUUM": {'description': 'Quantities are fields defined over continuous space, typically described by partial differential equations.'},
+    "LATTICE": {'description': 'Space is a discrete grid, as in cellular automata and cellular Potts models.'},
+    "OFF_LATTICE": {'description': 'Entities have positions in continuous space without a grid, as in centre-based cell models and particle-based molecular simulation.'},
+}
+
+class ModelEntityResolution(RichEnum):
+    """
+    What a single model variable or agent stands for: an aggregate quantity for a population of identical entities, or an individual entity. This is the axis that distinguishes an agent-based model from a population model independently of how space is represented.
+    """
+    # Enum members
+    POPULATION_AGGREGATE = "POPULATION_AGGREGATE"
+    INDIVIDUAL_PARTICLE = "INDIVIDUAL_PARTICLE"
+    INDIVIDUAL_AGENT = "INDIVIDUAL_AGENT"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelEntityResolution._metadata = {
+    "POPULATION_AGGREGATE": {'description': 'A variable is the amount, concentration or activity of a whole population of entities of one type (a molecular species, a cell type).'},
+    "INDIVIDUAL_PARTICLE": {'description': 'Each simulated element is an individual molecule or particle with little internal state.'},
+    "INDIVIDUAL_AGENT": {'description': 'Each simulated element is an individual agent (a cell, an organism, a vesicle) with its own internal state and behavioural rules.'},
+}
+
+class ModelSpecificationStyle(RichEnum):
+    """
+    How a model is authored, independently of the formalism it is simulated in. A rule-based model, for example, can be expanded into ordinary differential equations or simulated stochastically without network generation.
+    """
+    # Enum members
+    REACTION_NETWORK = "REACTION_NETWORK"
+    RULE_BASED = "RULE_BASED"
+    EXPLICIT_EQUATIONS = "EXPLICIT_EQUATIONS"
+    LOGICAL_RULES = "LOGICAL_RULES"
+    AGENT_RULES = "AGENT_RULES"
+    LEARNED_FUNCTION = "LEARNED_FUNCTION"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelSpecificationStyle._metadata = {
+    "REACTION_NETWORK": {'description': 'An explicit list of species and reactions with rate laws or stoichiometry.'},
+    "RULE_BASED": {'description': 'Rules over molecular sites and states from which the set of species and reactions is generated or simulated implicitly.'},
+    "EXPLICIT_EQUATIONS": {'description': 'Mathematical equations written directly, rather than generated from reactions.'},
+    "LOGICAL_RULES": {'description': 'An update rule (a logical function of regulators) for each variable.'},
+    "AGENT_RULES": {'description': 'Behavioural rules for individual agents and their interactions.'},
+    "LEARNED_FUNCTION": {'description': 'A function fitted to data, such as a regression model or neural network.'},
+    "OTHER": {'description': 'A specification style not covered by the other values'},
+}
+
+class ModelingFramework(RichEnum):
+    """
+    Named modeling frameworks, as shorthand for common combinations of the formalism axes. Each value records its axis values as annotations (paradigm, state_variable_type, time_representation, stochasticity, spatial_representation, entity_resolution); where an axis admits several values they are separated by "|". Use the axis enums directly when a model does not fit a named framework.
+    """
+    # Enum members
+    ODE = "ODE"
+    DAE = "DAE"
+    DDE = "DDE"
+    SDE = "SDE"
+    PDE = "PDE"
+    STOCHASTIC_REACTION_NETWORK = "STOCHASTIC_REACTION_NETWORK"
+    SPATIAL_STOCHASTIC_REACTION_NETWORK = "SPATIAL_STOCHASTIC_REACTION_NETWORK"
+    PARTICLE_BASED_SPATIAL = "PARTICLE_BASED_SPATIAL"
+    BOOLEAN_NETWORK = "BOOLEAN_NETWORK"
+    MULTI_VALUED_LOGICAL_NETWORK = "MULTI_VALUED_LOGICAL_NETWORK"
+    STOCHASTIC_LOGICAL_NETWORK = "STOCHASTIC_LOGICAL_NETWORK"
+    PETRI_NET = "PETRI_NET"
+    FLUX_BALANCE = "FLUX_BALANCE"
+    AGENT_BASED = "AGENT_BASED"
+    CELLULAR_POTTS = "CELLULAR_POTTS"
+    CELLULAR_AUTOMATON = "CELLULAR_AUTOMATON"
+    STATISTICAL_MODEL = "STATISTICAL_MODEL"
+    HYBRID = "HYBRID"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelingFramework._metadata = {
+    "ODE": {'description': 'Deterministic continuous model of well-mixed quantities, described by ordinary differential equations. Includes most kinetic models of biochemical networks and physiologically-based pharmacokinetic models.', 'meaning': 'SBO:0000675', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'CONTINUOUS', 'time_representation': 'CONTINUOUS_TIME', 'stochasticity': 'DETERMINISTIC', 'spatial_representation': 'NON_SPATIAL|COMPARTMENTAL', 'entity_resolution': 'POPULATION_AGGREGATE'}, 'aliases': ['deterministic non-spatial continuous framework']},
+    "DAE": {'description': 'Deterministic continuous model combining differential equations with algebraic constraints.', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'CONTINUOUS', 'time_representation': 'CONTINUOUS_TIME', 'stochasticity': 'DETERMINISTIC', 'spatial_representation': 'NON_SPATIAL|COMPARTMENTAL', 'entity_resolution': 'POPULATION_AGGREGATE'}},
+    "DDE": {'description': 'Deterministic continuous model in which rates depend on the state at earlier times.', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'CONTINUOUS', 'time_representation': 'CONTINUOUS_TIME', 'stochasticity': 'DETERMINISTIC', 'spatial_representation': 'NON_SPATIAL|COMPARTMENTAL', 'entity_resolution': 'POPULATION_AGGREGATE'}},
+    "SDE": {'description': 'Continuous model of well-mixed quantities with stochastic terms, such as the chemical Langevin equation.', 'meaning': 'SBO:0000676', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'CONTINUOUS', 'time_representation': 'CONTINUOUS_TIME', 'stochasticity': 'STOCHASTIC', 'spatial_representation': 'NON_SPATIAL|COMPARTMENTAL', 'entity_resolution': 'POPULATION_AGGREGATE'}, 'aliases': ['stochastic non-spatial continuous framework']},
+    "PDE": {'description': 'Continuous model of quantities distributed over space, such as a reaction-diffusion system.', 'meaning': 'SBO:0000292', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'CONTINUOUS', 'time_representation': 'CONTINUOUS_TIME|NONE', 'stochasticity': 'DETERMINISTIC', 'spatial_representation': 'CONTINUUM', 'entity_resolution': 'POPULATION_AGGREGATE'}, 'aliases': ['spatial continuous framework']},
+    "STOCHASTIC_REACTION_NETWORK": {'description': 'Discrete stochastic model of molecule counts in a well-mixed volume, governed by the chemical master equation and typically simulated with the Gillespie algorithm or its approximations.', 'meaning': 'SBO:0000679', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'DISCRETE_COUNT', 'time_representation': 'CONTINUOUS_TIME', 'stochasticity': 'STOCHASTIC', 'spatial_representation': 'NON_SPATIAL|COMPARTMENTAL', 'entity_resolution': 'POPULATION_AGGREGATE'}, 'aliases': ['population-based discrete non-spatial simulation']},
+    "SPATIAL_STOCHASTIC_REACTION_NETWORK": {'description': 'Discrete stochastic model tracking molecule counts in each subvolume of a spatial mesh (reaction-diffusion master equation).', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'DISCRETE_COUNT', 'time_representation': 'CONTINUOUS_TIME', 'stochasticity': 'STOCHASTIC', 'spatial_representation': 'LATTICE', 'entity_resolution': 'POPULATION_AGGREGATE'}},
+    "PARTICLE_BASED_SPATIAL": {'description': 'Model tracking individual molecules or particles moving in space, for example by Brownian dynamics.', 'meaning': 'SBO:0000678', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'CONTINUOUS', 'time_representation': 'CONTINUOUS_TIME|DISCRETE_TIME', 'stochasticity': 'STOCHASTIC', 'spatial_representation': 'OFF_LATTICE', 'entity_resolution': 'INDIVIDUAL_PARTICLE'}, 'aliases': ['particle-based discrete spatial simulation']},
+    "BOOLEAN_NETWORK": {'description': 'Logical model in which each variable is on or off and is updated by a Boolean function of its regulators.', 'meaning': 'SBO:0000547', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'BOOLEAN', 'time_representation': 'DISCRETE_TIME', 'stochasticity': 'DETERMINISTIC|NONDETERMINISTIC', 'spatial_representation': 'NON_SPATIAL', 'entity_resolution': 'POPULATION_AGGREGATE'}, 'aliases': ['boolean logical framework']},
+    "MULTI_VALUED_LOGICAL_NETWORK": {'description': 'Logical model in which variables take one of several discrete levels, as in the Thomas formalism.', 'meaning': 'SBO:0000548', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'MULTI_VALUED', 'time_representation': 'DISCRETE_TIME', 'stochasticity': 'DETERMINISTIC|NONDETERMINISTIC', 'spatial_representation': 'NON_SPATIAL', 'entity_resolution': 'POPULATION_AGGREGATE'}, 'aliases': ['multi-valued logical framework']},
+    "STOCHASTIC_LOGICAL_NETWORK": {'description': 'Logical model with transition rates or probabilities attached to the update of each variable, simulated in continuous time as in MaBoSS.', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'BOOLEAN|MULTI_VALUED', 'time_representation': 'CONTINUOUS_TIME|DISCRETE_TIME', 'stochasticity': 'STOCHASTIC', 'spatial_representation': 'NON_SPATIAL', 'entity_resolution': 'POPULATION_AGGREGATE'}},
+    "PETRI_NET": {'description': 'Bipartite graph of places and transitions with tokens; includes the discrete, stochastic and continuous Petri net variants.', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'DISCRETE_COUNT|CONTINUOUS', 'time_representation': 'DISCRETE_TIME|CONTINUOUS_TIME', 'stochasticity': 'DETERMINISTIC|NONDETERMINISTIC|STOCHASTIC', 'spatial_representation': 'NON_SPATIAL', 'entity_resolution': 'POPULATION_AGGREGATE'}},
+    "FLUX_BALANCE": {'description': 'Steady-state model of reaction fluxes constrained by stoichiometry and flux bounds, typically optimised for an objective. Genome-scale metabolic models are models of this kind; flux balance analysis is an algorithm applied to them (see SimulationAlgorithm).', 'meaning': 'SBO:0000624', 'annotations': {'paradigm': 'MECHANISTIC_CONSTRAINT_BASED', 'state_variable_type': 'CONTINUOUS', 'time_representation': 'NONE', 'stochasticity': 'DETERMINISTIC', 'spatial_representation': 'NON_SPATIAL|COMPARTMENTAL', 'entity_resolution': 'POPULATION_AGGREGATE'}, 'aliases': ['flux balance framework']},
+    "AGENT_BASED": {'description': 'Model of individual agents with internal state and behavioural rules, with or without explicit space.', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'MIXED|DISCRETE_COUNT|CONTINUOUS', 'time_representation': 'DISCRETE_TIME|CONTINUOUS_TIME', 'stochasticity': 'DETERMINISTIC|STOCHASTIC', 'spatial_representation': 'NON_SPATIAL|COMPARTMENTAL|LATTICE|OFF_LATTICE', 'entity_resolution': 'INDIVIDUAL_AGENT'}},
+    "CELLULAR_POTTS": {'description': 'Lattice-based multicellular model in which each cell occupies a set of lattice sites and moves by energy-minimising stochastic updates.', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'MIXED', 'time_representation': 'DISCRETE_TIME', 'stochasticity': 'STOCHASTIC', 'spatial_representation': 'LATTICE', 'entity_resolution': 'INDIVIDUAL_AGENT'}},
+    "CELLULAR_AUTOMATON": {'description': 'Lattice of cells, each with a discrete state updated by a rule over its neighbours.', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL', 'state_variable_type': 'BOOLEAN|MULTI_VALUED', 'time_representation': 'DISCRETE_TIME', 'stochasticity': 'DETERMINISTIC|STOCHASTIC', 'spatial_representation': 'LATTICE', 'entity_resolution': 'POPULATION_AGGREGATE'}},
+    "STATISTICAL_MODEL": {'description': 'Model learned from data, such as a QSAR regression, a classifier or a neural network.', 'annotations': {'paradigm': 'STATISTICAL_LEARNED'}},
+    "HYBRID": {'description': 'Model combining several of the frameworks above, for example an agent-based model with an intracellular logical network in each agent, or flux balance coupled to ordinary differential equations. Describe each component with its own framework where possible.', 'meaning': 'SBO:0000681', 'annotations': {'paradigm': 'MECHANISTIC_DYNAMICAL|MECHANISTIC_CONSTRAINT_BASED'}, 'aliases': ['hybrid framework']},
+}
+
+class ModelBiologicalScale(RichEnum):
+    """
+    A level of biological organisation represented explicitly in a model. A multiscale model takes several values.
+    """
+    # Enum members
+    MOLECULAR = "MOLECULAR"
+    SUBCELLULAR = "SUBCELLULAR"
+    CELLULAR = "CELLULAR"
+    TISSUE = "TISSUE"
+    ORGAN = "ORGAN"
+    ORGANISM = "ORGANISM"
+    POPULATION = "POPULATION"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelBiologicalScale._metadata = {
+    "MOLECULAR": {'description': 'Individual molecules, molecular structures, or molecular interactions.'},
+    "SUBCELLULAR": {'description': 'Pathways, networks, organelles or compartments within a cell, such as a signalling cascade or a metabolic network.'},
+    "CELLULAR": {'description': 'Whole cells and their behaviours (growth, division, death, migration).'},
+    "TISSUE": {'description': 'Multicellular tissues and their organisation.'},
+    "ORGAN": {'description': 'Organs or organ systems.'},
+    "ORGANISM": {'description': 'The whole organism, including whole-body physiology and pharmacokinetics.'},
+    "POPULATION": {'description': 'Populations of organisms, as in epidemiological or ecological models.'},
+}
+
+class ModelPurpose(RichEnum):
+    """
+    What a model is built to do.
+    """
+    # Enum members
+    MECHANISTIC_EXPLANATION = "MECHANISTIC_EXPLANATION"
+    HYPOTHESIS_TESTING = "HYPOTHESIS_TESTING"
+    QUANTITATIVE_PREDICTION = "QUANTITATIVE_PREDICTION"
+    DESIGN = "DESIGN"
+    RISK_ASSESSMENT = "RISK_ASSESSMENT"
+    KNOWLEDGE_INTEGRATION = "KNOWLEDGE_INTEGRATION"
+    EDUCATION = "EDUCATION"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelPurpose._metadata = {
+    "MECHANISTIC_EXPLANATION": {'description': 'To explain how an observed behaviour arises from known mechanisms.'},
+    "HYPOTHESIS_TESTING": {'description': 'To test whether a hypothesised mechanism can produce an observed behaviour.'},
+    "QUANTITATIVE_PREDICTION": {'description': 'To predict quantitative outcomes of new conditions or perturbations.'},
+    "DESIGN": {'description': 'To design an intervention, experiment, strain or circuit, as in metabolic engineering or synthetic biology.'},
+    "RISK_ASSESSMENT": {'description': 'To estimate hazard, exposure or risk, as in toxicology and regulatory science.'},
+    "KNOWLEDGE_INTEGRATION": {'description': 'To integrate curated knowledge into a consistent, checkable form, for example to test whether a pathway description is complete.'},
+    "EDUCATION": {'description': 'To teach or illustrate a mechanism.'},
+    "OTHER": {'description': 'A purpose not covered by the other values'},
+}
+
+class ModelSubjectSpecificity(RichEnum):
+    """
+    Whose biology a model represents.
+    """
+    # Enum members
+    GENERIC = "GENERIC"
+    CONTEXT_SPECIFIC = "CONTEXT_SPECIFIC"
+    POPULATION_TYPICAL = "POPULATION_TYPICAL"
+    VIRTUAL_POPULATION = "VIRTUAL_POPULATION"
+    INDIVIDUAL_SPECIFIC = "INDIVIDUAL_SPECIFIC"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelSubjectSpecificity._metadata = {
+    "GENERIC": {'description': 'A generic mechanism not tied to a particular organism, cell type or individual.'},
+    "CONTEXT_SPECIFIC": {'description': 'A particular organism, strain, cell type or tissue, such as a cell-type-specific metabolic model.'},
+    "POPULATION_TYPICAL": {'description': 'A typical or average member of a population.'},
+    "VIRTUAL_POPULATION": {'description': 'A set of parameterisations representing the variability of a population (a virtual cohort).'},
+    "INDIVIDUAL_SPECIFIC": {'description': 'A particular individual patient, organism or culture.'},
+}
+
+class ModelDataCoupling(RichEnum):
+    """
+    How a model is coupled to data from the system it represents over time.
+    """
+    # Enum members
+    STATIC = "STATIC"
+    PERIODICALLY_RECALIBRATED = "PERIODICALLY_RECALIBRATED"
+    CONTINUOUSLY_ASSIMILATED = "CONTINUOUSLY_ASSIMILATED"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelDataCoupling._metadata = {
+    "STATIC": {'description': 'The model is built or calibrated once and then used without updating.'},
+    "PERIODICALLY_RECALIBRATED": {'description': 'The model is recalibrated against new data at intervals.'},
+    "CONTINUOUSLY_ASSIMILATED": {'description': "The model's state or parameters are updated as data from the represented system arrive, as in a digital twin."},
+}
+
+class ModelParameterizationStatus(RichEnum):
+    """
+    How the parameters of a model were obtained.
+    """
+    # Enum members
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+    STRUCTURE_ONLY = "STRUCTURE_ONLY"
+    SAMPLED_UNCALIBRATED = "SAMPLED_UNCALIBRATED"
+    LITERATURE_VALUES = "LITERATURE_VALUES"
+    FITTED_POINT_ESTIMATE = "FITTED_POINT_ESTIMATE"
+    POSTERIOR_DISTRIBUTION = "POSTERIOR_DISTRIBUTION"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelParameterizationStatus._metadata = {
+    "NOT_APPLICABLE": {'description': 'The formalism has no numerical parameters, as in a Boolean network.'},
+    "STRUCTURE_ONLY": {'description': 'The structure is specified but parameters are not, so only behaviour that holds for any parameter values can be analysed.'},
+    "SAMPLED_UNCALIBRATED": {'description': 'Parameters are sampled from broad ranges to study behaviour across parameter space, without calibration to data.'},
+    "LITERATURE_VALUES": {'description': 'Parameters are taken from published measurements or earlier models.'},
+    "FITTED_POINT_ESTIMATE": {'description': 'Parameters are fitted to data as a single best estimate.'},
+    "POSTERIOR_DISTRIBUTION": {'description': 'Parameters are represented as a probability distribution inferred from data, as in Bayesian kinetic model inference.'},
+}
+
+class ModelDerivation(RichEnum):
+    """
+    Where the structure of a model came from.
+    """
+    # Enum members
+    HAND_AUTHORED = "HAND_AUTHORED"
+    GENERATED_FROM_KNOWLEDGE_BASE = "GENERATED_FROM_KNOWLEDGE_BASE"
+    RECONSTRUCTED_FROM_GENOME = "RECONSTRUCTED_FROM_GENOME"
+    INFERRED_FROM_DATA = "INFERRED_FROM_DATA"
+    REDUCED_FROM_MODEL = "REDUCED_FROM_MODEL"
+    COMPOSED_FROM_MODELS = "COMPOSED_FROM_MODELS"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelDerivation._metadata = {
+    "HAND_AUTHORED": {'description': 'Written by a modeller from the literature and expert knowledge.'},
+    "GENERATED_FROM_KNOWLEDGE_BASE": {'description': 'Generated mechanically from a curated knowledge resource, such as a pathway database, a signed-interaction resource, or a causal activity model, by a fixed translation rule.'},
+    "RECONSTRUCTED_FROM_GENOME": {'description': 'Reconstructed from genome annotation, as for draft genome-scale metabolic models.'},
+    "INFERRED_FROM_DATA": {'description': 'Structure inferred from experimental data, as in network inference.'},
+    "REDUCED_FROM_MODEL": {'description': 'Obtained by reducing, extracting from or approximating another model.'},
+    "COMPOSED_FROM_MODELS": {'description': 'Assembled by combining existing models.'},
+    "OTHER": {'description': 'A derivation not covered by the other values'},
+}
+
+class ModelEncodingFormat(RichEnum):
+    """
+    Formats in which a computational model itself is encoded.
+    """
+    # Enum members
+    SBML = "SBML"
+    CELLML = "CELLML"
+    NEUROML = "NEUROML"
+    BNGL = "BNGL"
+    KAPPA = "KAPPA"
+    PYSB = "PYSB"
+    ANTIMONY = "ANTIMONY"
+    VCML = "VCML"
+    BOOLNET = "BOOLNET"
+    AEON = "AEON"
+    GINML = "GINML"
+    MABOSS = "MABOSS"
+    COBRA_JSON = "COBRA_JSON"
+    COBRA_MAT = "COBRA_MAT"
+    SMOLDYN = "SMOLDYN"
+    MORPHEUSML = "MORPHEUSML"
+    PHYSICELL_XML = "PHYSICELL_XML"
+    CC3D = "CC3D"
+    MULTICELLDS = "MULTICELLDS"
+    MAUD_TOML = "MAUD_TOML"
+    GENERAL_PURPOSE_CODE = "GENERAL_PURPOSE_CODE"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelEncodingFormat._metadata = {
+    "SBML": {'description': 'Systems Biology Markup Language, the standard XML format for models of biological processes. Use SbmlPackage to record packages such as qual (logical models) or fbc (constraint-based models).', 'meaning': 'EDAM:format_2585'},
+    "CELLML": {'description': 'XML format for mathematical models, widely used for physiology.', 'meaning': 'EDAM:format_3240'},
+    "NEUROML": {'description': 'XML format for models of neurons and neuronal networks.', 'meaning': 'EDAM:format_3971'},
+    "BNGL": {'description': 'Text format for rule-based models of biochemical systems.', 'meaning': 'EDAM:format_3972'},
+    "KAPPA": {'description': 'Rule-based modeling language for site-graph rewriting, used by KaSim.'},
+    "PYSB": {'description': 'Rule-based models written as Python programs with the PySB library.'},
+    "ANTIMONY": {'description': 'Human-readable text language for reaction-network models that compiles to SBML.'},
+    "VCML": {'description': 'Native XML format of the Virtual Cell environment.'},
+    "BOOLNET": {'description': 'Text format listing one logical update rule per variable, used by BoolNet, PyBoolNet and biodivine-aeon.'},
+    "AEON": {'description': 'Text format for logical models with partially specified rules, used by biodivine-aeon.'},
+    "GINML": {'description': 'XML format of GINsim for logical regulatory graphs (zipped as zginml).'},
+    "MABOSS": {'description': 'Paired network (bnd) and configuration (cfg) files for MaBoSS stochastic logical models.'},
+    "COBRA_JSON": {'description': 'JSON serialisation of constraint-based models used by COBRApy and the BiGG database.'},
+    "COBRA_MAT": {'description': 'MATLAB MAT-file structure used by the COBRA Toolbox for constraint-based models.'},
+    "SMOLDYN": {'description': 'Text configuration format of the Smoldyn particle-based simulator.'},
+    "MORPHEUSML": {'description': 'XML format of the Morpheus multicellular modeling environment.'},
+    "PHYSICELL_XML": {'description': 'XML settings and rules files of the PhysiCell agent-based framework.'},
+    "CC3D": {'description': 'Project files (CC3DML and Python steppables) of CompuCell3D.'},
+    "MULTICELLDS": {'description': 'XML data standard for multicellular simulation configurations and outputs.'},
+    "MAUD_TOML": {'description': 'TOML files describing a kinetic model, priors and measurements for Maud.'},
+    "GENERAL_PURPOSE_CODE": {'description': 'A model written directly in a general-purpose programming language (Python, MATLAB, Julia, R, C++) without a model exchange format.'},
+    "OTHER": {'description': 'A model encoding format not covered by the other values'},
+}
+
+class SbmlPackage(RichEnum):
+    """
+    SBML Level 3 packages. A model using several packages takes several values; CORE stands for SBML Level 3 Core used with no package.
+    """
+    # Enum members
+    CORE = "CORE"
+    QUAL = "QUAL"
+    FBC = "FBC"
+    COMP = "COMP"
+    MULTI = "MULTI"
+    SPATIAL = "SPATIAL"
+    DISTRIB = "DISTRIB"
+    GROUPS = "GROUPS"
+    LAYOUT = "LAYOUT"
+    RENDER = "RENDER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+SbmlPackage._metadata = {
+    "CORE": {'description': 'SBML Level 3 Core, for reaction-network and equation-based models.'},
+    "QUAL": {'description': 'Qualitative models, for logical (Boolean and multi-valued) networks.'},
+    "FBC": {'description': 'Flux balance constraints, for constraint-based models and gene-product associations.'},
+    "COMP": {'description': 'Hierarchical model composition.'},
+    "MULTI": {'description': 'Multistate and multicomponent species, for rule-based models.'},
+    "SPATIAL": {'description': 'Spatial processes and geometry.'},
+    "DISTRIB": {'description': 'Statistical distributions for parameters and values.'},
+    "GROUPS": {'description': 'Grouping of model elements.'},
+    "LAYOUT": {'description': 'Diagram layout of model elements.'},
+    "RENDER": {'description': 'Rendering style for diagram layouts.'},
+}
+
+class SimulationExperimentFormat(RichEnum):
+    """
+    Formats describing what is done with a model: the simulations, parameter changes, estimation problems and outputs of an experiment.
+    """
+    # Enum members
+    SED_ML = "SED_ML"
+    PETAB = "PETAB"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+SimulationExperimentFormat._metadata = {
+    "SED_ML": {'description': 'Simulation Experiment Description Markup Language.', 'meaning': 'EDAM:format_3685'},
+    "PETAB": {'description': 'Tabular format for specifying parameter estimation problems for kinetic models.', 'meaning': 'EDAM:format_4015'},
+    "OTHER": {'description': 'A simulation experiment format not covered by the other values'},
+}
+
+class ModelPackagingFormat(RichEnum):
+    """
+    Formats that bundle a model with its experiments, data and metadata.
+    """
+    # Enum members
+    COMBINE_OMEX = "COMBINE_OMEX"
+    RO_CRATE = "RO_CRATE"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelPackagingFormat._metadata = {
+    "COMBINE_OMEX": {'description': 'Zip archive with a manifest bundling models, SED-ML files, data and metadata.', 'meaning': 'EDAM:format_3686', 'aliases': ['COMBINE OMEX']},
+    "RO_CRATE": {'description': 'Research Object Crate packaging of files with JSON-LD metadata.'},
+    "OTHER": {'description': 'A packaging format not covered by the other values'},
+}
+
+class ModelAnalysisTask(RichEnum):
+    """
+    What is done with a computational model, independently of the algorithm used.
+    """
+    # Enum members
+    TIME_COURSE = "TIME_COURSE"
+    STEADY_STATE = "STEADY_STATE"
+    ATTRACTOR_ANALYSIS = "ATTRACTOR_ANALYSIS"
+    PARAMETER_SCAN = "PARAMETER_SCAN"
+    SENSITIVITY_ANALYSIS = "SENSITIVITY_ANALYSIS"
+    PARAMETER_ESTIMATION = "PARAMETER_ESTIMATION"
+    IDENTIFIABILITY_ANALYSIS = "IDENTIFIABILITY_ANALYSIS"
+    UNCERTAINTY_QUANTIFICATION = "UNCERTAINTY_QUANTIFICATION"
+    BIFURCATION_ANALYSIS = "BIFURCATION_ANALYSIS"
+    FLUX_OPTIMIZATION = "FLUX_OPTIMIZATION"
+    FLUX_RANGE_ANALYSIS = "FLUX_RANGE_ANALYSIS"
+    PERTURBATION_SCREEN = "PERTURBATION_SCREEN"
+    MODEL_CHECKING = "MODEL_CHECKING"
+    MODEL_REDUCTION = "MODEL_REDUCTION"
+    MODEL_COMPARISON = "MODEL_COMPARISON"
+    OTHER = "OTHER"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelAnalysisTask._metadata = {
+    "TIME_COURSE": {'description': 'Simulate the state of the model over time from given initial conditions.'},
+    "STEADY_STATE": {'description': 'Find steady states or equilibria of the model.'},
+    "ATTRACTOR_ANALYSIS": {'description': 'Identify the long-term behaviours of a discrete model (fixed points, cyclic attractors, trap spaces).'},
+    "PARAMETER_SCAN": {'description': 'Repeat a simulation over a range or grid of parameter values.'},
+    "SENSITIVITY_ANALYSIS": {'description': 'Quantify how outputs depend on parameters or inputs.'},
+    "PARAMETER_ESTIMATION": {'description': 'Infer parameter values, or their distribution, from data.'},
+    "IDENTIFIABILITY_ANALYSIS": {'description': 'Determine which parameters can be determined from the available data.'},
+    "UNCERTAINTY_QUANTIFICATION": {'description': 'Propagate uncertainty in parameters or inputs to outputs.'},
+    "BIFURCATION_ANALYSIS": {'description': 'Find parameter values at which the qualitative behaviour changes.'},
+    "FLUX_OPTIMIZATION": {'description': 'Find a flux distribution optimal for an objective under constraints.'},
+    "FLUX_RANGE_ANALYSIS": {'description': 'Determine the feasible range of each flux under constraints.'},
+    "PERTURBATION_SCREEN": {'description': 'Simulate systematic perturbations such as gene knockouts, knockdowns, constitutive activation or drug treatment.'},
+    "MODEL_CHECKING": {'description': 'Verify formally whether the model satisfies a stated property.'},
+    "MODEL_REDUCTION": {'description': 'Derive a smaller model that preserves selected behaviour.'},
+    "MODEL_COMPARISON": {'description': 'Compare a model with another model or with a reference description.'},
+    "OTHER": {'description': 'An analysis task not covered by the other values'},
+}
+
+class CommonSimulationAlgorithm(RichEnum):
+    """
+    Frequently used simulation and analysis algorithms, each mapped to its KiSAO term. The annotation "framework" names the ModelingFramework values the algorithm applies to ("|"-separated).
+    """
+    # Enum members
+    CVODE = "CVODE"
+    CVODES = "CVODES"
+    LSODA = "LSODA"
+    IDA = "IDA"
+    EULER_FORWARD = "EULER_FORWARD"
+    RUNGE_KUTTA_4 = "RUNGE_KUTTA_4"
+    GILLESPIE_DIRECT = "GILLESPIE_DIRECT"
+    GIBSON_BRUCK_NEXT_REACTION = "GIBSON_BRUCK_NEXT_REACTION"
+    TAU_LEAPING = "TAU_LEAPING"
+    NETWORK_FREE_SIMULATION = "NETWORK_FREE_SIMULATION"
+    SYNCHRONOUS_LOGICAL_UPDATE = "SYNCHRONOUS_LOGICAL_UPDATE"
+    ASYNCHRONOUS_LOGICAL_UPDATE = "ASYNCHRONOUS_LOGICAL_UPDATE"
+    PROBABILISTIC_LOGICAL_UPDATE = "PROBABILISTIC_LOGICAL_UPDATE"
+    LOGICAL_STABLE_STATE_SEARCH = "LOGICAL_STABLE_STATE_SEARCH"
+    LOGICAL_TRAP_SPACE_IDENTIFICATION = "LOGICAL_TRAP_SPACE_IDENTIFICATION"
+    BOOLEAN_KINETIC_MONTE_CARLO = "BOOLEAN_KINETIC_MONTE_CARLO"
+    MULTI_STATE_AGENT_BASED_SIMULATION = "MULTI_STATE_AGENT_BASED_SIMULATION"
+    FLUX_BALANCE_ANALYSIS = "FLUX_BALANCE_ANALYSIS"
+    PARSIMONIOUS_FLUX_BALANCE_ANALYSIS = "PARSIMONIOUS_FLUX_BALANCE_ANALYSIS"
+    FLUX_VARIABILITY_ANALYSIS = "FLUX_VARIABILITY_ANALYSIS"
+    MOMA = "MOMA"
+    ROOM = "ROOM"
+    DYNAMIC_FLUX_BALANCE_ANALYSIS = "DYNAMIC_FLUX_BALANCE_ANALYSIS"
+
+# Set metadata after class creation to avoid it becoming an enum member
+CommonSimulationAlgorithm._metadata = {
+    "CVODE": {'description': 'Variable-order, variable-step ODE solver from SUNDIALS (BDF or Adams-Moulton).', 'meaning': 'KISAO:0000019', 'annotations': {'framework': 'ODE'}},
+    "CVODES": {'description': 'CVODE extended with forward and adjoint sensitivity analysis.', 'meaning': 'KISAO:0000496', 'annotations': {'framework': 'ODE'}},
+    "LSODA": {'description': 'Livermore ODE solver with automatic switching between stiff and non-stiff methods.', 'meaning': 'KISAO:0000088', 'annotations': {'framework': 'ODE'}},
+    "IDA": {'description': 'Variable-order, variable-step DAE solver from SUNDIALS.', 'meaning': 'KISAO:0000283', 'annotations': {'framework': 'DAE|ODE'}},
+    "EULER_FORWARD": {'description': 'Explicit fixed-step forward Euler method.', 'meaning': 'KISAO:0000030', 'annotations': {'framework': 'ODE'}, 'aliases': ['Euler forward method']},
+    "RUNGE_KUTTA_4": {'description': 'Explicit fourth-order Runge-Kutta method.', 'meaning': 'KISAO:0000032', 'annotations': {'framework': 'ODE'}, 'aliases': ['explicit fourth-order Runge-Kutta method']},
+    "GILLESPIE_DIRECT": {'description': 'Exact stochastic simulation algorithm, direct method.', 'meaning': 'KISAO:0000029', 'annotations': {'framework': 'STOCHASTIC_REACTION_NETWORK'}, 'aliases': ['Gillespie direct algorithm']},
+    "GIBSON_BRUCK_NEXT_REACTION": {'description': 'Exact stochastic simulation algorithm using the next reaction method.', 'meaning': 'KISAO:0000027', 'annotations': {'framework': 'STOCHASTIC_REACTION_NETWORK'}, 'aliases': ['Gibson-Bruck next reaction algorithm']},
+    "TAU_LEAPING": {'description': 'Approximate accelerated stochastic simulation firing several reactions per step.', 'meaning': 'KISAO:0000039', 'annotations': {'framework': 'STOCHASTIC_REACTION_NETWORK'}, 'aliases': ['tau-leaping method']},
+    "NETWORK_FREE_SIMULATION": {'description': 'Stochastic simulation of rule-based models without generating the reaction network (NFsim).', 'meaning': 'KISAO:0000263', 'annotations': {'framework': 'STOCHASTIC_REACTION_NETWORK'}, 'aliases': ['NFSim agent-based simulation method']},
+    "SYNCHRONOUS_LOGICAL_UPDATE": {'description': 'Logical model simulation in which all variables are updated at each step.', 'meaning': 'KISAO:0000449', 'annotations': {'framework': 'BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK'}, 'aliases': ['synchronous logical model simulation method']},
+    "ASYNCHRONOUS_LOGICAL_UPDATE": {'description': 'Logical model simulation in which one variable is updated at a time, giving branching behaviour.', 'meaning': 'KISAO:0000450', 'annotations': {'framework': 'BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK'}, 'aliases': ['asynchronous logical model simulation method']},
+    "PROBABILISTIC_LOGICAL_UPDATE": {'description': 'Logical model simulation with probabilities attached to the updates.', 'meaning': 'KISAO:0000573', 'annotations': {'framework': 'BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK|STOCHASTIC_LOGICAL_NETWORK'}, 'aliases': ['probabilistic logical model simulation method']},
+    "LOGICAL_STABLE_STATE_SEARCH": {'description': 'Identification of the stable states (fixed points) of a logical model.', 'meaning': 'KISAO:0000660', 'annotations': {'framework': 'BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK'}, 'aliases': ['logical model stable state search method']},
+    "LOGICAL_TRAP_SPACE_IDENTIFICATION": {'description': 'Identification of the trap spaces of a logical model.', 'meaning': 'KISAO:0000661', 'annotations': {'framework': 'BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK'}, 'aliases': ['logical model trap space identification method']},
+    "BOOLEAN_KINETIC_MONTE_CARLO": {'description': 'Continuous-time stochastic simulation of logical models, as implemented in MaBoSS.', 'meaning': 'KISAO:0000581', 'annotations': {'framework': 'STOCHASTIC_LOGICAL_NETWORK'}, 'aliases': ['BKMC']},
+    "MULTI_STATE_AGENT_BASED_SIMULATION": {'description': 'Agent-based simulation of molecules with multiple states, as used for rule-based models.', 'meaning': 'KISAO:0000017', 'annotations': {'framework': 'STOCHASTIC_REACTION_NETWORK|AGENT_BASED'}, 'aliases': ['multi-state agent-based simulation method']},
+    "FLUX_BALANCE_ANALYSIS": {'description': 'Optimisation of an objective over the steady-state flux space.', 'meaning': 'KISAO:0000437', 'annotations': {'framework': 'FLUX_BALANCE'}, 'aliases': ['flux balance analysis']},
+    "PARSIMONIOUS_FLUX_BALANCE_ANALYSIS": {'description': 'Flux balance analysis that also minimises total flux.', 'meaning': 'KISAO:0000620', 'annotations': {'framework': 'FLUX_BALANCE'}, 'aliases': ['parsimonius flux balance analysis', 'parsimonious flux balance analysis']},
+    "FLUX_VARIABILITY_ANALYSIS": {'description': 'Determination of the minimum and maximum of each flux at (near-)optimal objective.', 'meaning': 'KISAO:0000526', 'annotations': {'framework': 'FLUX_BALANCE'}, 'aliases': ['flux variability analysis']},
+    "MOMA": {'description': 'Minimisation of metabolic adjustment (quadratic form) for predicting knockout flux distributions.', 'meaning': 'KISAO:0000576', 'annotations': {'framework': 'FLUX_BALANCE'}, 'aliases': ['quadratic MOMA']},
+    "ROOM": {'description': 'Regulatory on/off minimisation of flux changes for predicting knockout flux distributions.', 'meaning': 'KISAO:0000580', 'annotations': {'framework': 'FLUX_BALANCE'}},
+    "DYNAMIC_FLUX_BALANCE_ANALYSIS": {'description': 'Flux balance analysis coupled to time-varying extracellular concentrations (static optimisation approach).', 'meaning': 'KISAO:0000500', 'annotations': {'framework': 'FLUX_BALANCE|HYBRID'}, 'aliases': ['SOA-DFBA']},
+}
+
+class ModelingSoftwareRole(RichEnum):
+    """
+    The role a piece of software plays in a modeling workflow. One tool can play several roles.
+    """
+    # Enum members
+    SIMULATOR = "SIMULATOR"
+    ANALYSIS_TOOLKIT = "ANALYSIS_TOOLKIT"
+    PARAMETER_INFERENCE = "PARAMETER_INFERENCE"
+    FORMAT_TRANSLATOR = "FORMAT_TRANSLATOR"
+    MODELING_ENVIRONMENT = "MODELING_ENVIRONMENT"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelingSoftwareRole._metadata = {
+    "SIMULATOR": {'description': 'Runs a model forward or solves for its states (simulation engine).'},
+    "ANALYSIS_TOOLKIT": {'description': 'Analyses model structure or behaviour without (only) forward simulation, such as attractor enumeration or flux analysis.'},
+    "PARAMETER_INFERENCE": {'description': 'Estimates model parameters, or their distribution, from data.'},
+    "FORMAT_TRANSLATOR": {'description': 'Converts models between formats or formalisms.'},
+    "MODELING_ENVIRONMENT": {'description': 'Provides an integrated environment for building, editing and running models.'},
+}
+
+class ModelingSoftware(RichEnum):
+    """
+    Widely used software for computational models in biology.
+    """
+    # Enum members
+    TELLURIUM = "TELLURIUM"
+    LIBROADRUNNER = "LIBROADRUNNER"
+    COPASI = "COPASI"
+    VCELL = "VCELL"
+    AMICI = "AMICI"
+    GILLESPY2 = "GILLESPY2"
+    BIONETGEN = "BIONETGEN"
+    PYSB = "PYSB"
+    KASIM = "KASIM"
+    COBRAPY = "COBRAPY"
+    COBRA_TOOLBOX = "COBRA_TOOLBOX"
+    MABOSS = "MABOSS"
+    GINSIM = "GINSIM"
+    BIOLQM = "BIOLQM"
+    BOOLNET = "BOOLNET"
+    BIODIVINE_AEON = "BIODIVINE_AEON"
+    PYBOOLNET = "PYBOOLNET"
+    CASQ = "CASQ"
+    COMPUCELL3D = "COMPUCELL3D"
+    MORPHEUS = "MORPHEUS"
+    PHYSICELL = "PHYSICELL"
+    CHASTE = "CHASTE"
+    NETLOGO = "NETLOGO"
+    MESA = "MESA"
+    SMOLDYN = "SMOLDYN"
+    MCELL = "MCELL"
+    MAUD = "MAUD"
+    PYPESTO = "PYPESTO"
+    DATA2DYNAMICS = "DATA2DYNAMICS"
+
+# Set metadata after class creation to avoid it becoming an enum member
+ModelingSoftware._metadata = {
+    "TELLURIUM": {'description': 'Python environment for reaction-network models, built on libRoadRunner and Antimony.', 'annotations': {'biosimulators_id': 'tellurium', 'roles': 'SIMULATOR|MODELING_ENVIRONMENT', 'frameworks': 'ODE|STOCHASTIC_REACTION_NETWORK', 'formats': 'SBML|ANTIMONY', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "LIBROADRUNNER": {'description': 'High-performance SBML simulation engine for ODE and stochastic simulation.', 'annotations': {'roles': 'SIMULATOR', 'frameworks': 'ODE|STOCHASTIC_REACTION_NETWORK', 'formats': 'SBML'}},
+    "COPASI": {'description': 'Environment for simulation and analysis of biochemical networks.', 'annotations': {'biosimulators_id': 'copasi', 'roles': 'SIMULATOR|ANALYSIS_TOOLKIT|PARAMETER_INFERENCE|MODELING_ENVIRONMENT', 'frameworks': 'ODE|STOCHASTIC_REACTION_NETWORK|SDE|HYBRID', 'formats': 'SBML', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "VCELL": {'description': 'Environment for non-spatial and spatial, deterministic and stochastic cell models.', 'annotations': {'biosimulators_id': 'vcell', 'roles': 'SIMULATOR|MODELING_ENVIRONMENT', 'frameworks': 'ODE|PDE|PARTICLE_BASED_SPATIAL|HYBRID', 'formats': 'SBML|VCML', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "AMICI": {'description': 'ODE simulation with forward and adjoint sensitivities, for parameter estimation workflows.', 'annotations': {'biosimulators_id': 'amici', 'roles': 'SIMULATOR', 'frameworks': 'ODE', 'formats': 'SBML', 'experiment_formats': 'PETAB|SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "GILLESPY2": {'description': 'Python package for stochastic and deterministic simulation of reaction networks.', 'annotations': {'biosimulators_id': 'gillespy2', 'roles': 'SIMULATOR', 'frameworks': 'ODE|STOCHASTIC_REACTION_NETWORK', 'formats': 'SBML', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "BIONETGEN": {'description': 'Rule-based modeling with network generation, ODE and stochastic simulation.', 'annotations': {'biosimulators_id': 'bionetgen', 'roles': 'SIMULATOR|MODELING_ENVIRONMENT', 'frameworks': 'ODE|STOCHASTIC_REACTION_NETWORK', 'formats': 'BNGL', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "PYSB": {'description': 'Python framework for rule-based models, with export to BNGL, Kappa and SBML.', 'annotations': {'biosimulators_id': 'pysb', 'roles': 'MODELING_ENVIRONMENT|FORMAT_TRANSLATOR|SIMULATOR', 'frameworks': 'ODE|STOCHASTIC_REACTION_NETWORK', 'formats': 'PYSB|BNGL|KAPPA|SBML'}},
+    "KASIM": {'description': 'Stochastic simulator for Kappa rule-based models.', 'annotations': {'biosimulators_id': 'kasim', 'roles': 'SIMULATOR', 'frameworks': 'STOCHASTIC_REACTION_NETWORK', 'formats': 'KAPPA'}},
+    "COBRAPY": {'description': 'Python package for constraint-based reconstruction and analysis.', 'annotations': {'biosimulators_id': 'cobrapy', 'roles': 'ANALYSIS_TOOLKIT', 'frameworks': 'FLUX_BALANCE', 'formats': 'SBML|COBRA_JSON|COBRA_MAT', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "COBRA_TOOLBOX": {'description': 'MATLAB toolbox for constraint-based reconstruction and analysis.', 'annotations': {'biosimulators_id': 'cobratoolbox', 'roles': 'ANALYSIS_TOOLKIT', 'frameworks': 'FLUX_BALANCE|HYBRID', 'formats': 'SBML|COBRA_MAT'}},
+    "MABOSS": {'description': 'Continuous-time stochastic simulator for logical models.', 'annotations': {'biosimulators_id': 'maboss', 'roles': 'SIMULATOR', 'frameworks': 'STOCHASTIC_LOGICAL_NETWORK', 'formats': 'MABOSS|SBML'}},
+    "GINSIM": {'description': 'Environment for building and analysing logical regulatory graphs.', 'annotations': {'biosimulators_id': 'ginsim', 'roles': 'MODELING_ENVIRONMENT|ANALYSIS_TOOLKIT|SIMULATOR', 'frameworks': 'BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK', 'formats': 'GINML|SBML', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "BIOLQM": {'description': 'Java toolkit for logical model formats and transformations used by GINsim.', 'annotations': {'roles': 'FORMAT_TRANSLATOR|ANALYSIS_TOOLKIT', 'frameworks': 'BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK', 'formats': 'SBML|GINML|BOOLNET'}},
+    "BOOLNET": {'description': 'R package for generating, simulating and analysing Boolean networks.', 'annotations': {'biosimulators_id': 'boolnet', 'roles': 'SIMULATOR|ANALYSIS_TOOLKIT', 'frameworks': 'BOOLEAN_NETWORK', 'formats': 'BOOLNET|SBML', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "BIODIVINE_AEON": {'description': 'Symbolic attractor and parameter analysis of asynchronous Boolean networks.', 'annotations': {'roles': 'ANALYSIS_TOOLKIT', 'frameworks': 'BOOLEAN_NETWORK', 'formats': 'AEON|BOOLNET|SBML'}},
+    "PYBOOLNET": {'description': 'Python package for Boolean network analysis, including trap spaces and model checking.', 'annotations': {'roles': 'ANALYSIS_TOOLKIT', 'frameworks': 'BOOLEAN_NETWORK', 'formats': 'BOOLNET'}},
+    "CASQ": {'description': 'Converts process-description maps (CellDesigner, SBGN) into SBML-qual logical models.', 'annotations': {'roles': 'FORMAT_TRANSLATOR', 'frameworks': 'BOOLEAN_NETWORK', 'formats': 'SBML'}},
+    "COMPUCELL3D": {'description': 'Multicellular modeling environment based on the cellular Potts model.', 'annotations': {'roles': 'SIMULATOR|MODELING_ENVIRONMENT', 'frameworks': 'CELLULAR_POTTS|PDE|HYBRID', 'formats': 'CC3D'}},
+    "MORPHEUS": {'description': 'Multicellular modeling environment combining cellular Potts, ODE and PDE models.', 'annotations': {'biosimulators_id': 'morpheus', 'roles': 'SIMULATOR|MODELING_ENVIRONMENT', 'frameworks': 'CELLULAR_POTTS|ODE|SDE|PDE|STOCHASTIC_REACTION_NETWORK|HYBRID', 'formats': 'MORPHEUSML|SBML'}},
+    "PHYSICELL": {'description': 'Off-lattice, centre-based agent-based framework for multicellular systems.', 'annotations': {'roles': 'SIMULATOR', 'frameworks': 'AGENT_BASED|PDE|HYBRID', 'formats': 'PHYSICELL_XML|MULTICELLDS'}},
+    "CHASTE": {'description': 'C++ library for cardiac, multicellular and tissue simulations.', 'annotations': {'roles': 'SIMULATOR', 'frameworks': 'AGENT_BASED|PDE|ODE|HYBRID', 'formats': 'GENERAL_PURPOSE_CODE|CELLML'}},
+    "NETLOGO": {'description': 'General-purpose agent-based modeling environment.', 'annotations': {'roles': 'MODELING_ENVIRONMENT|SIMULATOR', 'frameworks': 'AGENT_BASED|CELLULAR_AUTOMATON', 'formats': 'GENERAL_PURPOSE_CODE'}},
+    "MESA": {'description': 'Python framework for agent-based modeling.', 'annotations': {'roles': 'MODELING_ENVIRONMENT|SIMULATOR', 'frameworks': 'AGENT_BASED', 'formats': 'GENERAL_PURPOSE_CODE'}},
+    "SMOLDYN": {'description': 'Particle-based spatial stochastic simulator.', 'annotations': {'biosimulators_id': 'smoldyn', 'roles': 'SIMULATOR', 'frameworks': 'PARTICLE_BASED_SPATIAL', 'formats': 'SMOLDYN', 'experiment_formats': 'SED_ML', 'packaging_formats': 'COMBINE_OMEX'}},
+    "MCELL": {'description': 'Monte Carlo simulator of molecules diffusing and reacting in realistic 3D geometry.', 'annotations': {'biosimulators_id': 'mcell', 'roles': 'SIMULATOR', 'frameworks': 'PARTICLE_BASED_SPATIAL', 'formats': 'BNGL|GENERAL_PURPOSE_CODE'}},
+    "MAUD": {'description': 'Bayesian inference of kinetic model parameters from steady-state measurements, using Stan.', 'annotations': {'roles': 'PARAMETER_INFERENCE', 'frameworks': 'ODE', 'formats': 'MAUD_TOML'}},
+    "PYPESTO": {'description': 'Python toolbox for parameter estimation, profiling and sampling.', 'annotations': {'roles': 'PARAMETER_INFERENCE', 'frameworks': 'ODE', 'formats': 'SBML', 'experiment_formats': 'PETAB'}},
+    "DATA2DYNAMICS": {'description': 'MATLAB framework for parameter estimation and identifiability analysis of ODE models.', 'annotations': {'roles': 'PARAMETER_INFERENCE', 'frameworks': 'ODE', 'formats': 'SBML|GENERAL_PURPOSE_CODE', 'experiment_formats': 'PETAB'}},
 }
 
 class ChemicalIdentifierScheme(RichEnum):

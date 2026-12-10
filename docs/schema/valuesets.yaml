@@ -16,6 +16,7 @@ imports:
 - investigation
 - bio/go_evidence
 - bio/taxonomy
+- bio/darwin_core_establishment
 - bio/cell_cycle
 - bio/genome_features
 - bio/bio_entities
@@ -70,6 +71,7 @@ imports:
 - physics/states_of_matter
 - physics/particle_physics
 - environmental_health/exposures
+- environmental_health/respiratory_dosimetry
 - geography/geographic_codes
 - data_science/sentiment_analysis
 - data_science/binary_classification
@@ -80,6 +82,7 @@ imports:
 - spatial/spatial_qualifiers
 - earth_science/subsurface
 - earth_science/hydrogeology
+- earth_science/canadian_soil_water
 - earth_science/remote_sensing
 - earth_science/water_resources
 - materials_science/crystal_structures
@@ -135,6 +138,11 @@ imports:
 - process_engineering/process_industries
 - process_engineering/thermodynamics
 - process_engineering/process_modeling
+- computational_modeling/model_formalism
+- computational_modeling/model_context
+- computational_modeling/model_formats
+- computational_modeling/simulation_methods
+- computational_modeling/modeling_software
 - chemistry/identifiers
 - business/currencies
 - units/measurements
@@ -2537,6 +2545,196 @@ enums:
         text: VIRUSES
         description: Viruses (not a true kingdom)
         meaning: NCBITaxon:10239
+  DarwinCoreEstablishmentMeans:
+    name: DarwinCoreEstablishmentMeans
+    definition_uri: https://w3id.org/valuesets/DarwinCoreEstablishmentMeans
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Describes whether modern human activity accounts for a taxon's presence.
+      Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning
+      IRI for dwciri:establishmentMeans.
+    title: Darwin Core Establishment Means
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    source: http://rs.tdwg.org/dwc/doc/em/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/em/
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    enum_uri: dwcem:e
+    permissible_values:
+      native:
+        text: native
+        description: The taxon occurs within its natural range, as understood from
+          the area's biogeographic history.
+        meaning: dwcem:e001
+        title: native (indigenous)
+      nativeReintroduced:
+        text: nativeReintroduced
+        description: People returned the taxon to a part of its natural range where
+          it had died out.
+        meaning: dwcem:e002
+        title: 'native: reintroduced'
+      introduced:
+        text: introduced
+        description: Human activity brought the taxon beyond its natural range, deliberately
+          or inadvertently.
+        meaning: dwcem:e003
+        title: introduced (alien, exotic, non-native, nonindigenous)
+      introducedAssistedColonisation:
+        text: introducedAssistedColonisation
+        description: People moved the taxon outside its natural range to establish
+          a self-sustaining wild population.
+        meaning: dwcem:e004
+        title: 'introduced: assisted colonisation'
+      vagrant:
+        text: vagrant
+        description: The taxon occurs temporarily far beyond the area where it normally
+          lives or migrates.
+        meaning: dwcem:e005
+        title: vagrant (casual)
+      uncertain:
+        text: uncertain
+        description: Available evidence leaves the origin of the taxon's presence
+          in the area unresolved.
+        meaning: dwcem:e006
+        title: uncertain (unknown, cryptogenic)
+      nativeEndemic:
+        text: nativeEndemic
+        description: The taxon's entire natural distribution lies within the geographic
+          area in question.
+        meaning: dwcem:e007
+        title: 'native: endemic'
+  DarwinCoreDegreeOfEstablishment:
+    name: DarwinCoreDegreeOfEstablishment
+    definition_uri: https://w3id.org/valuesets/DarwinCoreDegreeOfEstablishment
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Describes survival, reproduction and spread. Use the case-sensitive
+      string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment.
+      The blackburn_category annotation gives the corresponding invasion-framework
+      category.
+    title: Darwin Core Degree of Establishment
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    source: http://rs.tdwg.org/dwc/doc/doe/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/doe/
+    - https://doi.org/10.1016/j.tree.2011.03.023
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    enum_uri: dwcdoe:d
+    permissible_values:
+      native:
+        text: native
+        description: The individuals remain within their native range.
+        meaning: dwcdoe:d001
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: A
+        title: native (category A)
+      captive:
+        text: captive
+        description: Individuals are held in captivity or quarantine with measures
+          to prevent escape of individuals or propagules.
+        meaning: dwcdoe:d002
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B1
+        title: captive (category B1)
+      cultivated:
+        text: cultivated
+        description: Individuals grow under cultivation, with little or no containment
+          to prevent dispersal.
+        meaning: dwcdoe:d003
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B2
+        title: cultivated (category B2)
+      released:
+        text: released
+        description: People have released individuals directly into a new environment.
+        meaning: dwcdoe:d004
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B3
+        title: released (category B3)
+      failing:
+        text: failing
+        description: Released individuals cannot persist for a significant time outside
+          captivity or cultivation.
+        meaning: dwcdoe:d005
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C0
+        title: failing (category C0)
+      casual:
+        text: casual
+        description: Individuals persist outside captivity or cultivation without
+          reproducing.
+        meaning: dwcdoe:d006
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C1
+        title: casual (category C1)
+      reproducing:
+        text: reproducing
+        description: Individuals reproduce outside captivity or cultivation, but reproduction
+          cannot sustain the population.
+        meaning: dwcdoe:d007
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C2
+        title: reproducing (category C2)
+      established:
+        text: established
+        description: Reproduction sustains the population outside captivity or cultivation
+          at the introduction site.
+        meaning: dwcdoe:d008
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C3
+        title: established (category C3)
+      colonising:
+        text: colonising
+        description: The population sustains itself, and individuals survive a significant
+          distance from the introduction site.
+        meaning: dwcdoe:d009
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: D1
+        title: colonising (category D1)
+      invasive:
+        text: invasive
+        description: The population sustains itself, and individuals both survive
+          and reproduce far from the introduction site.
+        meaning: dwcdoe:d010
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: D2
+        title: invasive (category D2)
+      widespreadInvasive:
+        text: widespreadInvasive
+        description: Individuals disperse, survive and reproduce across multiple sites,
+          habitats and regions. Reserve this category for the highest degree of encroachment.
+        meaning: dwcdoe:d011
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: E
+        title: widespread invasive (category E)
   CellCyclePhase:
     name: CellCyclePhase
     definition_uri: https://w3id.org/valuesets/CellCyclePhase
@@ -9231,15 +9429,20 @@ enums:
         meaning: FABIO:Preprint
       POSTPRINT:
         text: POSTPRINT
-        description: Accepted manuscript after peer review
-        meaning: FABIO:Preprint
+        description: The author's manuscript accepted for publication after peer review.
+          COAR abbreviates accepted manuscript as AM.
+        meaning: COAR_VERSION:c_ab4af688f83e57aa
+        title: AM
+        aliases:
+        - accepted manuscript
       PUBLISHED_VERSION:
         text: PUBLISHED_VERSION
-        description: Final published version
-        meaning: IAO:0000311
-        title: publication
-        exact_mappings:
-        - FABIO:PublishedVersion
+        description: The fixed version of record formally declared published by the
+          publisher.
+        meaning: COAR_VERSION:c_970fb48d4fbd8a85
+        title: VoR
+        aliases:
+        - version of record
       PATENT:
         text: PATENT
         description: Patent or patent application
@@ -9268,6 +9471,91 @@ enums:
         text: ANNOTATION
         description: Annotation or scholarly note
         meaning: FABIO:Annotation
+  COARVersionType:
+    name: COARVersionType
+    definition_uri: https://w3id.org/valuesets/COARVersionType
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Identifies the version of a resource using the COAR Version Types
+      vocabulary.
+    title: COAR Version Types
+    from_schema: https://w3id.org/valuesets/academic/research
+    source: https://vocabularies.coar-repositories.org/version_types/1.1/
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/openai/codex
+    status: DRAFT
+    code_set: http://purl.org/coar/version/scheme
+    code_set_version: '1.1'
+    permissible_values:
+      AM:
+        text: AM
+        description: A manuscript accepted for publication, for which a second party
+          takes permanent responsibility.
+        meaning: COAR_VERSION:c_ab4af688f83e57aa
+        title: AM
+        aliases:
+        - accepted manuscript
+        - accepted version
+        - postprint version
+      AO:
+        text: AO
+        description: A version the author takes responsibility for and considers ready
+          to submit for formal peer review.
+        meaning: COAR_VERSION:c_b1a7d7d4d402bcce
+        title: AO
+        aliases:
+        - author's original
+        - draft
+        - preprint version
+      CVoR:
+        text: CVoR
+        description: A version of record corrected for errors introduced by the author,
+          publisher, or during processing.
+        meaning: COAR_VERSION:c_e19f295774971610
+        title: CVoR
+        aliases:
+        - corrected version of record
+      EVoR:
+        text: EVoR
+        description: A version of record updated or enhanced with supplementary material.
+        meaning: COAR_VERSION:c_dc82b40f9837b551
+        title: EVoR
+        aliases:
+        - enhanced version of record
+      NA:
+        text: NA
+        description: The version type does not apply or is unknown.
+        meaning: COAR_VERSION:c_be7fb7dd8ff6fe43
+        title: NA
+        aliases:
+        - not applicable (or unknown)
+      P:
+        text: P
+        description: A production version between acceptance and publication, such
+          as a copy-edited manuscript or a galley, page, or revised proof.
+        meaning: COAR_VERSION:c_fa2ee174bc00049f
+        title: P
+        aliases:
+        - proof
+      SMUR:
+        text: SMUR
+        description: A submitted manuscript undergoing formal expert review managed
+          by a publishing entity that will decide whether to accept it.
+        meaning: COAR_VERSION:c_71e4c1898caa6e32
+        title: SMUR
+        aliases:
+        - submitted manuscript under review
+        - submitted version
+      VoR:
+        text: VoR
+        description: A fixed version formally declared published by the publisher,
+          including a citable, fixed early release.
+        meaning: COAR_VERSION:c_970fb48d4fbd8a85
+        title: VoR
+        aliases:
+        - version of record
+        - publisher version
   PeerReviewStatus:
     name: PeerReviewStatus
     definition_uri: https://w3id.org/valuesets/PeerReviewStatus
@@ -23987,7 +24275,9 @@ enums:
         description: Sample obtained by punch biopsy
       SWAB:
         text: SWAB
-        description: Sample collected by swabbing
+        description: Collecting a specimen using a swab
+        meaning: OBI:0002600
+        title: collecting specimen with swab
       VENIPUNCTURE:
         text: VENIPUNCTURE
         description: Blood sample obtained by venipuncture
@@ -24011,6 +24301,9 @@ enums:
     - valuesets_meta:ValueSetEnumDefinition
     description: Types of biological specimens used in research
     title: Biological Specimen Types
+    comments:
+    - Some mappings identify the specimen itself, while others identify the material
+      sampled.
     from_schema: https://w3id.org/valuesets/bio/specimen_processing
     see_also:
     - https://nf-osi.github.io/nf-metadata-dictionary/
@@ -24027,10 +24320,13 @@ enums:
         - Tissue
       BLOOD:
         text: BLOOD
-        description: Whole blood specimen
-        meaning: NCIT:C12434
+        description: Specimen of whole blood containing both cells and plasma
+        meaning: SNOMED:258580003
+        title: Whole blood specimen
         aliases:
         - Blood
+        broad_mappings:
+        - OBI:0000655
       PLASMA:
         text: PLASMA
         description: Blood plasma specimen
@@ -24078,9 +24374,13 @@ enums:
       SWEAT:
         text: SWEAT
         description: Sweat specimen
+        meaning: OBI:0002509
+        title: sweat specimen
       MUCUS:
         text: MUCUS
-        description: Mucus specimen
+        description: Mucus specimen from any anatomical collection site
+        meaning: SNOMED:258483004
+        title: Mucus specimen
       BONE_MARROW:
         text: BONE_MARROW
         description: Bone marrow specimen
@@ -24774,12 +25074,14 @@ enums:
     title: Data Use Permissions
     from_schema: https://w3id.org/valuesets/data/data_use
     see_also:
-    - https://github.com/EBISPOT/DUO
-    - https://www.ga4gh.org/
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
     contributors:
     - orcid:0000-0002-6601-2165
     - https://github.com/anthropics/claude-code
     status: DRAFT
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
     permissible_values:
       GRU:
         text: GRU
@@ -24787,6 +25089,7 @@ enums:
           health/medical/biomedical, fundamental biology, population origins, statistical
           methods development, and social-sciences research.
         meaning: DUO:0000042
+        title: general research use
         aliases:
         - general research use
       HMB:
@@ -24794,6 +25097,7 @@ enums:
         description: Health/medical/biomedical research only - does not include study
           of population origins or ancestry.
         meaning: DUO:0000006
+        title: health or medical or biomedical research
         aliases:
         - health or medical or biomedical research
       DS:
@@ -24801,12 +25105,33 @@ enums:
         description: Disease-specific research - use allowed only for research related
           to specified disease(s). Should be coupled with disease ontology term.
         meaning: DUO:0000007
+        title: disease specific research
+        comments:
+        - DUO recommends identifying the disease with MONDO. Other disease vocabularies
+          may require mapping before comparing requests.
         aliases:
         - disease specific research
+      NRES:
+        text: NRES
+        description: This data use permission indicates there is no restriction on
+          use.
+        meaning: DUO:0000004
+        title: no restriction
+        comments:
+        - DUO editors note that access can still be limited to researchers. Record
+          dataset access rights separately.
+      POA:
+        text: POA
+        description: This data use permission indicates that use of the data is limited
+          to the study of population origins or ancestry.
+        meaning: DUO:0000011
+        title: population origins or ancestry research only
       NO_RESTRICTION:
         text: NO_RESTRICTION
         description: No restriction on use of the data.
         meaning: DUO:0000004
+        title: no restriction
+        deprecated: Use data_use_permission NRES.
         aliases:
         - no restriction
   DataUseModifierEnum:
@@ -24819,31 +25144,29 @@ enums:
     title: Data Use Modifiers
     from_schema: https://w3id.org/valuesets/data/data_use
     see_also:
-    - https://github.com/EBISPOT/DUO
-    - https://www.ga4gh.org/
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
     contributors:
     - orcid:0000-0002-6601-2165
     - https://github.com/anthropics/claude-code
     status: DRAFT
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
     permissible_values:
       NPUNCU:
         text: NPUNCU
         description: Not-for-profit use only - use limited to not-for-profit organizations
           and non-commercial use.
         meaning: DUO:0000018
+        title: not for profit, non commercial use only
         aliases:
         - not for profit, non commercial use only
-      NPO:
-        text: NPO
-        description: Use limited to not-for-profit organizations only.
-        meaning: DUO:0000045
-        aliases:
-        - not for profit organisation use only
       NCU:
         text: NCU
         description: Non-commercial use only - data can be used by commercial organizations
           for research but not commercial purposes.
         meaning: DUO:0000046
+        title: non-commercial use only
         aliases:
         - non-commercial use only
       IRB:
@@ -24851,26 +25174,347 @@ enums:
         description: Ethics approval required - requestor must provide documentation
           of local IRB/ERB approval.
         meaning: DUO:0000021
+        title: ethics approval required
         aliases:
         - ethics approval required
       NRES:
         text: NRES
         description: No restriction on data use.
         meaning: DUO:0000004
+        title: no restriction
+        deprecated: Move to data_use_permission NRES after reconciling any existing
+          permission.
         aliases:
         - no restriction
       NMDS:
         text: NMDS
         description: No general methods research - does not allow methods development.
         meaning: DUO:0000015
+        title: no general methods research
         aliases:
         - no general methods research
       RS:
         text: RS
         description: Research-specific restrictions apply.
         meaning: DUO:0000012
+        title: research specific restrictions
         aliases:
         - research specific restrictions
+      PUB:
+        text: PUB
+        description: This data use modifier indicates that requestor agrees to make
+          results of studies using the data available to the larger scientific community.
+        meaning: DUO:0000019
+        title: publication required
+      US:
+        text: US
+        description: This data use modifier indicates that use is limited to use by
+          approved users.
+        meaning: DUO:0000026
+        title: user specific restriction
+      NPOA:
+        text: NPOA
+        description: This data use modifier indicates use for purposes of population,
+          origin, or ancestry research is prohibited.
+        meaning: DUO:00000044
+        title: population origins or ancestry research prohibited
+        comments:
+        - The released OWL class IRI ends in DUO_00000044. Its oboInOwl:id annotation
+          and the CSV give DUO:0000044.
+      COL:
+        text: COL
+        description: This data use modifier indicates that the requestor must agree
+          to collaboration with the primary study investigator(s).
+        meaning: DUO:0000020
+        title: collaboration required
+        comments:
+        - Identify the primary investigator(s) for collaboration.
+      TS:
+        text: TS
+        description: This data use modifier indicates that use is approved for a specific
+          number of months.
+        meaning: DUO:0000025
+        title: time limit on use
+        comments:
+        - Specify the approved duration in whole months.
+      NPU:
+        text: NPU
+        description: This data use modifier indicates that use of the data is limited
+          to not-for-profit organizations.
+        meaning: DUO:0000045
+        title: not for profit organisation use only
+      MOR:
+        text: MOR
+        description: This data use modifier indicates that requestor agrees not to
+          publish results of studies until a specific date.
+        meaning: DUO:0000024
+        title: publication moratorium
+        comments:
+        - Supply the publication moratorium end date in ISO 8601 format.
+      GSO:
+        text: GSO
+        description: This data use modifier indicates that use is limited to genetic
+          studies only (i.e., studies that include genotype research alone or both
+          genotype and phenotype research, but not phenotype research exclusively)
+        meaning: DUO:0000016
+        title: genetic studies only
+      RTN:
+        text: RTN
+        description: This data use modifier indicates that the requestor must return
+          derived/enriched data to the database/resource.
+        meaning: DUO:0000029
+        title: return to database or resource
+      CC:
+        text: CC
+        description: This data use modifier indicates that use is allowed for clinical
+          use and care.
+        meaning: DUO:0000043
+        title: clinical care use
+      IS:
+        text: IS
+        description: This data use modifier indicates that use is limited to use within
+          an approved institution.
+        meaning: DUO:0000028
+        title: institution specific restriction
+      GS:
+        text: GS
+        description: This data use modifier indicates that use is limited to within
+          a specific geographic region.
+        meaning: DUO:0000022
+        title: geographical restriction
+        comments:
+        - Specify the region with a geographic ontology term.
+      PS:
+        text: PS
+        description: This data use modifier indicates that use is limited to use within
+          an approved project.
+        meaning: DUO:0000027
+        title: project specific restriction
+      NPO:
+        text: NPO
+        description: Use limited to not-for-profit organizations only.
+        meaning: DUO:0000045
+        title: not for profit organisation use only
+        deprecated: Use data_use_modifier NPU.
+        aliases:
+        - not for profit organisation use only
+  DuoResearchPurposeEnum:
+    name: DuoResearchPurposeEnum
+    definition_uri: https://w3id.org/valuesets/DuoResearchPurposeEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: DUO classes describing an investigation under OBI:0000066, including
+      biomedical research and its subclasses. The keys are local names derived from
+      the OWL labels.
+    title: DUO Research Purposes
+    comments:
+    - DUO marks all ten definitions as ICBO 2018 placeholders. They have no consent-code
+      shorthands in the release CSV.
+    from_schema: https://w3id.org/valuesets/data/data_use
+    see_also:
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
+    status: DRAFT
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
+    permissible_values:
+      METHOD_DEVELOPMENT:
+        text: METHOD_DEVELOPMENT
+        description: An investigation concerning development of methods, algorithms,
+          software or analytical tools.
+        meaning: DUO:0000031
+        title: method development
+      POPULATION_RESEARCH:
+        text: POPULATION_RESEARCH
+        description: An investigation concerning a specific population group.
+        meaning: DUO:0000032
+        title: population research
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      ANCESTRY_RESEARCH:
+        text: ANCESTRY_RESEARCH
+        description: An investigation concerning ancestry or population origins.
+        meaning: DUO:0000033
+        title: ancestry research
+      AGE_CATEGORY_RESEARCH:
+        text: AGE_CATEGORY_RESEARCH
+        description: An investigation concerning specific age categories.
+        meaning: DUO:0000034
+        title: age category research
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      GENDER_CATEGORY_RESEARCH:
+        text: GENDER_CATEGORY_RESEARCH
+        description: An investigation concerning specific gender categories.
+        meaning: DUO:0000035
+        title: gender category research
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      RESEARCH_CONTROL:
+        text: RESEARCH_CONTROL
+        description: An investigation concerning use of data as reference or control
+          material.
+        meaning: DUO:0000036
+        title: research control
+      BIOMEDICAL_RESEARCH:
+        text: BIOMEDICAL_RESEARCH
+        description: An investigation concerning health, medical, or biomedical research.
+        meaning: DUO:0000037
+        title: biomedical research
+      GENETIC_RESEARCH:
+        text: GENETIC_RESEARCH
+        description: Biomedical research concerning genetics (i.e., the study of genes,
+          genetic variations and heredity).
+        meaning: DUO:0000038
+        is_a: BIOMEDICAL_RESEARCH
+        title: genetic research
+      DRUG_DEVELOPMENT_RESEARCH:
+        text: DRUG_DEVELOPMENT_RESEARCH
+        description: Biomedical research concerning drug development.
+        meaning: DUO:0000039
+        is_a: BIOMEDICAL_RESEARCH
+        title: drug development research
+      DISEASE_CATEGORY_RESEARCH:
+        text: DISEASE_CATEGORY_RESEARCH
+        description: Biomedical research concerning specific diseases.
+        meaning: DUO:0000040
+        is_a: BIOMEDICAL_RESEARCH
+        title: disease category research
+  Hl7ResearchPurposeEnum:
+    name: Hl7ResearchPurposeEnum
+    definition_uri: https://w3id.org/valuesets/Hl7ResearchPurposeEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: The HRESCH branch of HL7 v3 ActReason, including HRESCH itself. This
+      snapshot supplies the codes for LinkML validators and Python enums.
+    title: HL7 Healthcare Research Purposes
+    from_schema: https://w3id.org/valuesets/data/data_use
+    see_also:
+    - https://linkml.github.io/valuesets/terminology/ValueSet-healthcare-research.json
+    - https://terminology.hl7.org/7.0.0/CodeSystem-v3-ActReason.json
+    - https://terminology.hl7.org/7.0.0/ValueSet-v3-PurposeOfUse.json
+    status: DRAFT
+    code_set: http://terminology.hl7.org/CodeSystem/v3-ActReason
+    code_set_version: 3.1.0
+    permissible_values:
+      HRESCH:
+        text: HRESCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge. Use of the data
+          iincludes basic and applied research such as biomedical, population origin
+          or ancestry, translational research, and disease, discipline, specialty
+          specific healthcare research and clinical trial research.
+        meaning: ActReason:HRESCH
+        title: healthcare research
+      BIORCH:
+        text: BIORCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge. Use of the data
+          must be related to specified biomedical basic or applied research. For example,
+          research on rare plants to determine whether biologic properties may be
+          useful for pharmaceutical development. May be used in combination with clinical
+          trial and other healthcare research purposes of use.
+        meaning: ActReason:BIORCH
+        is_a: HRESCH
+        title: biomedical research
+        comments:
+        - Both describe biomedical research. HL7 specifically describes operations
+          on information for that purpose.
+        close_mappings:
+        - DUO:0000037
+      CLINTRCH:
+        text: CLINTRCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations in accordance with clinical trial protocols to
+          obtain health care knowledge.
+        meaning: ActReason:CLINTRCH
+        is_a: HRESCH
+        title: clinical trial research
+      CLINTRCHNPC:
+        text: CLINTRCHNPC
+        description: To perform one or more operations on information for conducting
+          scientific investigations in accordance with clinical trial protocols to
+          obtain health care knowledge without provision of patient care. May be post-coordinated
+          or used with other purposes of use such as disease, discipline, specialty,
+          population origins or ancestry, translational healthcare research. For example,
+          a clinical trial conducted on laboratory specimens collected from a specified
+          patient population.
+        meaning: ActReason:CLINTRCHNPC
+        is_a: CLINTRCH
+        title: clinical trial research without patient care
+      CLINTRCHPC:
+        text: CLINTRCHPC
+        description: To perform one or more operations on information for conducting
+          scientific investigations with patient care in accordance with clinical
+          trial protocols to obtain health care knowledge. May be post-coordinated
+          or used with other purposes of use such as disease, discipline, specialty,
+          population origins or ancestry, translational healthcare research. For example,
+          an "off-label" drug used for cancer therapy administer to a specified patient
+          population.
+        meaning: ActReason:CLINTRCHPC
+        is_a: CLINTRCH
+        title: clinical trial research with patient care
+      PRECLINTRCH:
+        text: PRECLINTRCH
+        description: To perform one or more operations on information in preparation
+          for conducting scientific investigation to obtain health care knowledge,
+          such as research on animals or review of patient health records, to determine
+          the feasibility of a clinical trial study; assist with protocol design;
+          or in preparation for institutional review board or ethics committee approval
+          process. May be post-coordinated or used with other purposes of use such
+          as disease, discipline, specialty, population origins or ancestry, translational
+          healthcare research.
+        meaning: ActReason:PRECLINTRCH
+        is_a: CLINTRCH
+        title: preclinical trial research
+      DSRCH:
+        text: DSRCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge. Use of the data
+          must be related to specified conditions, diagnosis, or disease healthcare
+          research. For example, conducting cancer research by testing reaction of
+          tumor cells to certain biologics. May be used in combination with clinical
+          trial and other healthcare research purposes of use.
+        meaning: ActReason:DSRCH
+        is_a: HRESCH
+        title: disease specific healthcare research
+        comments:
+        - Both identify disease-focused research. Disease identity must be recorded
+          separately to evaluate a DS permission.
+        close_mappings:
+        - DUO:0000040
+      POARCH:
+        text: POARCH
+        description: To perform one or more operations on information, including genealogical
+          pedigrees, historical records, surveys, family health data, health records,
+          and genetic information, for conducting scientific investigations to obtain
+          health care knowledge. Use of the data must be related to population origins
+          and/or ancestry healthcare research. For example, gathering genetic specimens
+          from a specific population in order to determine the ancestry and population
+          origins of that group. May be used in combination with clinical trial and
+          other healthcare research purposes of use.
+        meaning: ActReason:POARCH
+        is_a: HRESCH
+        title: population origins or ancestry healthcare research
+        comments:
+        - Both cover population origins and ancestry. HL7 specifies a healthcare research
+          context.
+        close_mappings:
+        - DUO:0000033
+      TRANSRCH:
+        text: TRANSRCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge related to evidence
+          based medicine during the course of providing healthcare treatment. Sometimes
+          referred to as "bench to bedside", which is the iterative feedback loop
+          between healthcare research and clinical trials with input from information
+          collected in the course of routine provision of healthcare. For example,
+          by extending a patient encounter to conduct a survey related to a research
+          topic such as attitudes about use of a wellness device that a patient agreed
+          to use. May be used in combination with clinical trial and other healthcare
+          research purposes of use.
+        meaning: ActReason:TRANSRCH
+        is_a: HRESCH
+        title: translational healthcare research
   MimeType:
     name: MimeType
     definition_uri: https://w3id.org/valuesets/MimeType
@@ -27649,6 +28293,106 @@ enums:
         title: exposure to weather
         exact_mappings:
         - NCIT:C170964
+  RespiratoryDosimetryReportingLevelEnum:
+    name: RespiratoryDosimetryReportingLevelEnum
+    definition_uri: https://w3id.org/valuesets/RespiratoryDosimetryReportingLevelEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: Grouping of a reported respiratory deposition or dosimetry measurement.
+    title: Respiratory Dosimetry Reporting Level
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      INDIVIDUAL:
+        text: INDIVIDUAL
+        description: One result for the modeled individual as a whole.
+        title: individual
+      LOBE:
+        text: LOBE
+        description: A separate result for each lung lobe.
+        title: lobe
+      RESPIRATORY_REGION:
+        text: RESPIRATORY_REGION
+        description: A separate result for each region of the respiratory tract.
+        title: respiratory region
+      AIRWAY_GENERATION:
+        text: AIRWAY_GENERATION
+        description: A result grouped by branching generation of the airway tree.
+        title: airway generation
+      INDIVIDUAL_AIRWAY:
+        text: INDIVIDUAL_AIRWAY
+        description: A separate result for each individual airway.
+        title: individual airway
+  InhalationRouteDetailEnum:
+    name: InhalationRouteDetailEnum
+    definition_uri: https://w3id.org/valuesets/InhalationRouteDetailEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: Route by which inhaled air enters the respiratory tract.
+    title: Inhalation Route Detail
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      NASAL:
+        text: NASAL
+        description: Inhaled air enters through the nose only.
+        title: nasal
+      ORAL:
+        text: ORAL
+        description: Inhaled air enters through the mouth only.
+        title: oral
+      ORONASAL:
+        text: ORONASAL
+        description: Inhaled air enters through both the nose and the mouth.
+        title: oronasal
+      ENDOTRACHEAL:
+        text: ENDOTRACHEAL
+        description: Inhaled air enters the trachea through an endotracheal tube.
+        title: endotracheal
+  AirwayPathModelTypeEnum:
+    name: AirwayPathModelTypeEnum
+    definition_uri: https://w3id.org/valuesets/AirwayPathModelTypeEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: How the model represents airway paths when calculating particle deposition.
+    title: Airway Path Model Type
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      SINGLE_PATH:
+        text: SINGLE_PATH
+        description: Represents each airway generation by a typical path for the deposition
+          calculation.
+        title: single-path
+      MULTIPLE_PATH:
+        text: MULTIPLE_PATH
+        description: Calculates deposition separately for every airway in the modeled
+          lung.
+        title: multiple-path
   CountryCodeISO2Enum:
     name: CountryCodeISO2Enum
     definition_uri: https://w3id.org/valuesets/CountryCodeISO2Enum
@@ -31133,6 +31877,116 @@ enums:
           or direct use
         broad_mappings:
         - ENVO:01000002
+  CanadianSoilDrainageClass:
+    name: CanadianSoilDrainageClass
+    definition_uri: https://w3id.org/valuesets/CanadianSoilDrainageClass
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    annotations:
+      source_field:
+        tag: source_field
+        value: DRAINAGE
+      source_version:
+        tag: source_version
+        value: Soil Name Table v2 (2013-06-25)
+    description: Rate at which a soil profile loses water relative to its supply.
+      The Soil Name Table uses different codes for these classes than Soil Landscapes
+      of Canada version 1.0.
+    title: Canadian Soil Drainage Class
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    source: https://sis.agr.gc.ca/cansis/nsdb/soil/v2/snt/drainage.html
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      VR:
+        text: VR
+        description: Water drains very rapidly relative to supply. The control section
+          usually stores less than 2.5 cm of available water.
+        title: Very rapidly drained
+      R:
+        text: R
+        description: Water drains rapidly. The control section typically stores 2.5
+          to 4 cm of available water.
+        title: Rapidly drained
+      W:
+        text: W
+        description: Water drains readily. The control section typically stores 4
+          to 5 cm of available water.
+        title: Well drained
+      MW:
+        text: MW
+        description: Restricted permeability, a shallow water table or a low gradient
+          slows drainage. Typical water storage is 5 to 6 cm.
+        title: Moderately well drained
+      I:
+        text: I
+        description: Slow water removal keeps the profile wet for a significant part
+          of the growing season.
+        title: Imperfectly drained
+      P:
+        text: P
+        description: The profile stays wet through much of the unfrozen period, often
+          with inputs from groundwater or subsurface flow.
+        title: Poorly drained
+      VP:
+        text: VP
+        description: The water table stays at or on the surface for most of the unfrozen
+          period.
+        title: Very poorly drained
+      '-':
+        text: '-'
+        description: The material, such as rock or ice, has no applicable soil drainage
+          class.
+        title: Not applicable
+  CanadianSoilWaterTableClass:
+    name: CanadianSoilWaterTableClass
+    definition_uri: https://w3id.org/valuesets/CanadianSoilWaterTableClass
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    annotations:
+      source_field:
+        tag: source_field
+        value: WATERTBL
+      source_version:
+        tag: source_version
+        value: Soil Name Table v2 (2013-06-25)
+    description: Presence and timing of a water table at a depth of 100 cm in the
+      soil profile. A present water table can have an unspecified period. The table
+      also assigns separate codes to an absent water table and an inapplicable field.
+    title: Canadian Soil Water Table Characteristics
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    source: https://sis.agr.gc.ca/cansis/nsdb/soil/v2/snt/watertbl.html
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      YB:
+        text: YB
+        description: The water table is present year-round.
+        title: Always
+      YG:
+        text: YG
+        description: The water table is present during the growing season.
+        title: Growing season
+      YN:
+        text: YN
+        description: The water table is present outside the growing season.
+        title: Non growing season
+      YU:
+        text: YU
+        description: A water table is present, with its period of occurrence unspecified.
+        title: Unspecified period
+      'NO':
+        text: 'NO'
+        description: A water table is absent at this depth throughout the year.
+        title: Never
+      '-':
+        text: '-'
+        description: The water table field does not apply to this record.
+        title: Not applicable
   RemoteSensingPlatformType:
     name: RemoteSensingPlatformType
     definition_uri: https://w3id.org/valuesets/RemoteSensingPlatformType
@@ -64901,6 +65755,2096 @@ enums:
         text: CAPE_OPEN
         description: A CAPE-OPEN compliant simulator or unit (interoperability standard,
           simulator unspecified)
+  ModelingParadigm:
+    name: ModelingParadigm
+    definition_uri: https://w3id.org/valuesets/ModelingParadigm
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: 'The top-level kind of computational model: a mechanistic model whose
+      state evolves according to rules or equations, a mechanistic model that only
+      bounds the admissible states, or a statistical model learned from data.'
+    title: Modeling Paradigm
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      MECHANISTIC_DYNAMICAL:
+        text: MECHANISTIC_DYNAMICAL
+        description: A mechanistic model whose state changes according to explicit
+          rules or equations (differential equations, reaction kinetics, logical update
+          rules, agent rules).
+      MECHANISTIC_CONSTRAINT_BASED:
+        text: MECHANISTIC_CONSTRAINT_BASED
+        description: A mechanistic model that captures bounds on the possible behaviour
+          of a system, typically at steady state, which may be further reduced by
+          an objective function. Includes genome-scale metabolic models.
+        close_mappings:
+        - SBO:0000693
+      STATISTICAL_LEARNED:
+        text: STATISTICAL_LEARNED
+        description: A model whose input-output mapping is learned from data rather
+          than derived from mechanism, such as QSAR and machine-learning models.
+      OTHER:
+        text: OTHER
+        description: A paradigm not covered by the other values
+  ModelStateVariableType:
+    name: ModelStateVariableType
+    definition_uri: https://w3id.org/valuesets/ModelStateVariableType
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: The type of values that the state variables of a model can take.
+    title: Model State Variable Type
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      CONTINUOUS:
+        text: CONTINUOUS
+        description: State variables are real-valued quantities such as concentrations,
+          amounts or fluxes.
+        close_mappings:
+        - SBO:0000062
+      DISCRETE_COUNT:
+        text: DISCRETE_COUNT
+        description: State variables are integer counts, such as numbers of molecules.
+        close_mappings:
+        - SBO:0000063
+      BOOLEAN:
+        text: BOOLEAN
+        description: State variables take one of two values (on/off, active/inactive).
+        close_mappings:
+        - SBO:0000547
+      MULTI_VALUED:
+        text: MULTI_VALUED
+        description: State variables take one of a small, defined number of ordered
+          levels.
+        close_mappings:
+        - SBO:0000548
+      FUZZY:
+        text: FUZZY
+        description: State variables take intermediate or undetermined logical values.
+        close_mappings:
+        - SBO:0000549
+      MIXED:
+        text: MIXED
+        description: Different state variables are of different types, as in a hybrid
+          model with both continuous and discrete variables.
+  ModelTimeRepresentation:
+    name: ModelTimeRepresentation
+    definition_uri: https://w3id.org/valuesets/ModelTimeRepresentation
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: How a model represents time.
+    title: Model Time Representation
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      CONTINUOUS_TIME:
+        text: CONTINUOUS_TIME
+        description: Time is a real-valued variable; the state changes continuously
+          or at events placed anywhere on the time line.
+      DISCRETE_TIME:
+        text: DISCRETE_TIME
+        description: Time advances in discrete steps or updates, as in a logical network
+          or a cellular automaton.
+      NONE:
+        text: NONE
+        description: The model has no explicit time; it describes a steady state,
+          an equilibrium, or a static input-output mapping.
+  ModelStochasticity:
+    name: ModelStochasticity
+    definition_uri: https://w3id.org/valuesets/ModelStochasticity
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Whether a model's behaviour from a given state is fully determined,
+      branches without assigned probabilities, or branches with assigned probabilities.
+    title: Model Stochasticity
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      DETERMINISTIC:
+        text: DETERMINISTIC
+        description: The same initial state always produces the same behaviour.
+      NONDETERMINISTIC:
+        text: NONDETERMINISTIC
+        description: A state can have several possible successors, with no probabilities
+          attached, as in the asynchronous updating of a logical network. The analysis
+          concerns which behaviours are possible.
+      STOCHASTIC:
+        text: STOCHASTIC
+        description: A state can have several possible successors, each with an assigned
+          probability or rate, as in a stochastic reaction network or a stochastic
+          differential equation.
+  ModelSpatialRepresentation:
+    name: ModelSpatialRepresentation
+    definition_uri: https://w3id.org/valuesets/ModelSpatialRepresentation
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: How a model represents space.
+    title: Model Spatial Representation
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      NON_SPATIAL:
+        text: NON_SPATIAL
+        description: The system is treated as a single well-mixed volume, or space
+          is irrelevant.
+      COMPARTMENTAL:
+        text: COMPARTMENTAL
+        description: The system is divided into several well-mixed compartments (organelles,
+          organs, tissues) with exchange between them, but no geometry inside each
+          compartment.
+      CONTINUUM:
+        text: CONTINUUM
+        description: Quantities are fields defined over continuous space, typically
+          described by partial differential equations.
+      LATTICE:
+        text: LATTICE
+        description: Space is a discrete grid, as in cellular automata and cellular
+          Potts models.
+      OFF_LATTICE:
+        text: OFF_LATTICE
+        description: Entities have positions in continuous space without a grid, as
+          in centre-based cell models and particle-based molecular simulation.
+  ModelEntityResolution:
+    name: ModelEntityResolution
+    definition_uri: https://w3id.org/valuesets/ModelEntityResolution
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: 'What a single model variable or agent stands for: an aggregate quantity
+      for a population of identical entities, or an individual entity. This is the
+      axis that distinguishes an agent-based model from a population model independently
+      of how space is represented.'
+    title: Model Entity Resolution
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      POPULATION_AGGREGATE:
+        text: POPULATION_AGGREGATE
+        description: A variable is the amount, concentration or activity of a whole
+          population of entities of one type (a molecular species, a cell type).
+      INDIVIDUAL_PARTICLE:
+        text: INDIVIDUAL_PARTICLE
+        description: Each simulated element is an individual molecule or particle
+          with little internal state.
+      INDIVIDUAL_AGENT:
+        text: INDIVIDUAL_AGENT
+        description: Each simulated element is an individual agent (a cell, an organism,
+          a vesicle) with its own internal state and behavioural rules.
+  ModelSpecificationStyle:
+    name: ModelSpecificationStyle
+    definition_uri: https://w3id.org/valuesets/ModelSpecificationStyle
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: How a model is authored, independently of the formalism it is simulated
+      in. A rule-based model, for example, can be expanded into ordinary differential
+      equations or simulated stochastically without network generation.
+    title: Model Specification Style
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      REACTION_NETWORK:
+        text: REACTION_NETWORK
+        description: An explicit list of species and reactions with rate laws or stoichiometry.
+      RULE_BASED:
+        text: RULE_BASED
+        description: Rules over molecular sites and states from which the set of species
+          and reactions is generated or simulated implicitly.
+      EXPLICIT_EQUATIONS:
+        text: EXPLICIT_EQUATIONS
+        description: Mathematical equations written directly, rather than generated
+          from reactions.
+      LOGICAL_RULES:
+        text: LOGICAL_RULES
+        description: An update rule (a logical function of regulators) for each variable.
+      AGENT_RULES:
+        text: AGENT_RULES
+        description: Behavioural rules for individual agents and their interactions.
+      LEARNED_FUNCTION:
+        text: LEARNED_FUNCTION
+        description: A function fitted to data, such as a regression model or neural
+          network.
+      OTHER:
+        text: OTHER
+        description: A specification style not covered by the other values
+  ModelingFramework:
+    name: ModelingFramework
+    definition_uri: https://w3id.org/valuesets/ModelingFramework
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Named modeling frameworks, as shorthand for common combinations of
+      the formalism axes. Each value records its axis values as annotations (paradigm,
+      state_variable_type, time_representation, stochasticity, spatial_representation,
+      entity_resolution); where an axis admits several values they are separated by
+      "|". Use the axis enums directly when a model does not fit a named framework.
+    title: Modeling Framework
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      ODE:
+        text: ODE
+        description: Deterministic continuous model of well-mixed quantities, described
+          by ordinary differential equations. Includes most kinetic models of biochemical
+          networks and physiologically-based pharmacokinetic models.
+        meaning: SBO:0000675
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL|COMPARTMENTAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Ordinary differential equations
+        aliases:
+        - deterministic non-spatial continuous framework
+      DAE:
+        text: DAE
+        description: Deterministic continuous model combining differential equations
+          with algebraic constraints.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL|COMPARTMENTAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Differential-algebraic equations
+      DDE:
+        text: DDE
+        description: Deterministic continuous model in which rates depend on the state
+          at earlier times.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL|COMPARTMENTAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Delay differential equations
+      SDE:
+        text: SDE
+        description: Continuous model of well-mixed quantities with stochastic terms,
+          such as the chemical Langevin equation.
+        meaning: SBO:0000676
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL|COMPARTMENTAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Stochastic differential equations
+        aliases:
+        - stochastic non-spatial continuous framework
+      PDE:
+        text: PDE
+        description: Continuous model of quantities distributed over space, such as
+          a reaction-diffusion system.
+        meaning: SBO:0000292
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME|NONE
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: CONTINUUM
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Partial differential equations
+        aliases:
+        - spatial continuous framework
+      STOCHASTIC_REACTION_NETWORK:
+        text: STOCHASTIC_REACTION_NETWORK
+        description: Discrete stochastic model of molecule counts in a well-mixed
+          volume, governed by the chemical master equation and typically simulated
+          with the Gillespie algorithm or its approximations.
+        meaning: SBO:0000679
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: DISCRETE_COUNT
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL|COMPARTMENTAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Stochastic reaction network
+        aliases:
+        - population-based discrete non-spatial simulation
+      SPATIAL_STOCHASTIC_REACTION_NETWORK:
+        text: SPATIAL_STOCHASTIC_REACTION_NETWORK
+        description: Discrete stochastic model tracking molecule counts in each subvolume
+          of a spatial mesh (reaction-diffusion master equation).
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: DISCRETE_COUNT
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: LATTICE
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Spatial stochastic reaction network
+      PARTICLE_BASED_SPATIAL:
+        text: PARTICLE_BASED_SPATIAL
+        description: Model tracking individual molecules or particles moving in space,
+          for example by Brownian dynamics.
+        meaning: SBO:0000678
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME|DISCRETE_TIME
+          stochasticity:
+            tag: stochasticity
+            value: STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: OFF_LATTICE
+          entity_resolution:
+            tag: entity_resolution
+            value: INDIVIDUAL_PARTICLE
+        title: Particle-based spatial simulation
+        aliases:
+        - particle-based discrete spatial simulation
+      BOOLEAN_NETWORK:
+        text: BOOLEAN_NETWORK
+        description: Logical model in which each variable is on or off and is updated
+          by a Boolean function of its regulators.
+        meaning: SBO:0000547
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: BOOLEAN
+          time_representation:
+            tag: time_representation
+            value: DISCRETE_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC|NONDETERMINISTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Boolean network
+        aliases:
+        - boolean logical framework
+      MULTI_VALUED_LOGICAL_NETWORK:
+        text: MULTI_VALUED_LOGICAL_NETWORK
+        description: Logical model in which variables take one of several discrete
+          levels, as in the Thomas formalism.
+        meaning: SBO:0000548
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: MULTI_VALUED
+          time_representation:
+            tag: time_representation
+            value: DISCRETE_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC|NONDETERMINISTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Multi-valued logical network
+        aliases:
+        - multi-valued logical framework
+      STOCHASTIC_LOGICAL_NETWORK:
+        text: STOCHASTIC_LOGICAL_NETWORK
+        description: Logical model with transition rates or probabilities attached
+          to the update of each variable, simulated in continuous time as in MaBoSS.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: BOOLEAN|MULTI_VALUED
+          time_representation:
+            tag: time_representation
+            value: CONTINUOUS_TIME|DISCRETE_TIME
+          stochasticity:
+            tag: stochasticity
+            value: STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Stochastic logical network
+      PETRI_NET:
+        text: PETRI_NET
+        description: Bipartite graph of places and transitions with tokens; includes
+          the discrete, stochastic and continuous Petri net variants.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: DISCRETE_COUNT|CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: DISCRETE_TIME|CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC|NONDETERMINISTIC|STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Petri net
+      FLUX_BALANCE:
+        text: FLUX_BALANCE
+        description: Steady-state model of reaction fluxes constrained by stoichiometry
+          and flux bounds, typically optimised for an objective. Genome-scale metabolic
+          models are models of this kind; flux balance analysis is an algorithm applied
+          to them (see SimulationAlgorithm).
+        meaning: SBO:0000624
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_CONSTRAINT_BASED
+          state_variable_type:
+            tag: state_variable_type
+            value: CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: NONE
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL|COMPARTMENTAL
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Flux balance (constraint-based) model
+        aliases:
+        - flux balance framework
+      AGENT_BASED:
+        text: AGENT_BASED
+        description: Model of individual agents with internal state and behavioural
+          rules, with or without explicit space.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: MIXED|DISCRETE_COUNT|CONTINUOUS
+          time_representation:
+            tag: time_representation
+            value: DISCRETE_TIME|CONTINUOUS_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC|STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: NON_SPATIAL|COMPARTMENTAL|LATTICE|OFF_LATTICE
+          entity_resolution:
+            tag: entity_resolution
+            value: INDIVIDUAL_AGENT
+        title: Agent-based model
+      CELLULAR_POTTS:
+        text: CELLULAR_POTTS
+        description: Lattice-based multicellular model in which each cell occupies
+          a set of lattice sites and moves by energy-minimising stochastic updates.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: MIXED
+          time_representation:
+            tag: time_representation
+            value: DISCRETE_TIME
+          stochasticity:
+            tag: stochasticity
+            value: STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: LATTICE
+          entity_resolution:
+            tag: entity_resolution
+            value: INDIVIDUAL_AGENT
+        title: Cellular Potts model
+      CELLULAR_AUTOMATON:
+        text: CELLULAR_AUTOMATON
+        description: Lattice of cells, each with a discrete state updated by a rule
+          over its neighbours.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL
+          state_variable_type:
+            tag: state_variable_type
+            value: BOOLEAN|MULTI_VALUED
+          time_representation:
+            tag: time_representation
+            value: DISCRETE_TIME
+          stochasticity:
+            tag: stochasticity
+            value: DETERMINISTIC|STOCHASTIC
+          spatial_representation:
+            tag: spatial_representation
+            value: LATTICE
+          entity_resolution:
+            tag: entity_resolution
+            value: POPULATION_AGGREGATE
+        title: Cellular automaton
+        comments:
+        - A cellular automaton site holds a local state updated by a rule shared by
+          all sites, so it is a population-level variable at one location rather than
+          an agent with its own behavioural rules.
+      STATISTICAL_MODEL:
+        text: STATISTICAL_MODEL
+        description: Model learned from data, such as a QSAR regression, a classifier
+          or a neural network.
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: STATISTICAL_LEARNED
+        title: Statistical or machine-learning model
+      HYBRID:
+        text: HYBRID
+        description: Model combining several of the frameworks above, for example
+          an agent-based model with an intracellular logical network in each agent,
+          or flux balance coupled to ordinary differential equations. Describe each
+          component with its own framework where possible.
+        meaning: SBO:0000681
+        annotations:
+          paradigm:
+            tag: paradigm
+            value: MECHANISTIC_DYNAMICAL|MECHANISTIC_CONSTRAINT_BASED
+        title: Hybrid model
+        aliases:
+        - hybrid framework
+  ModelBiologicalScale:
+    name: ModelBiologicalScale
+    definition_uri: https://w3id.org/valuesets/ModelBiologicalScale
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: A level of biological organisation represented explicitly in a model.
+      A multiscale model takes several values.
+    title: Model Biological Scale
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      MOLECULAR:
+        text: MOLECULAR
+        description: Individual molecules, molecular structures, or molecular interactions.
+      SUBCELLULAR:
+        text: SUBCELLULAR
+        description: Pathways, networks, organelles or compartments within a cell,
+          such as a signalling cascade or a metabolic network.
+      CELLULAR:
+        text: CELLULAR
+        description: Whole cells and their behaviours (growth, division, death, migration).
+      TISSUE:
+        text: TISSUE
+        description: Multicellular tissues and their organisation.
+      ORGAN:
+        text: ORGAN
+        description: Organs or organ systems.
+      ORGANISM:
+        text: ORGANISM
+        description: The whole organism, including whole-body physiology and pharmacokinetics.
+      POPULATION:
+        text: POPULATION
+        description: Populations of organisms, as in epidemiological or ecological
+          models.
+  ModelPurpose:
+    name: ModelPurpose
+    definition_uri: https://w3id.org/valuesets/ModelPurpose
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: What a model is built to do.
+    title: Model Purpose
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      MECHANISTIC_EXPLANATION:
+        text: MECHANISTIC_EXPLANATION
+        description: To explain how an observed behaviour arises from known mechanisms.
+      HYPOTHESIS_TESTING:
+        text: HYPOTHESIS_TESTING
+        description: To test whether a hypothesised mechanism can produce an observed
+          behaviour.
+      QUANTITATIVE_PREDICTION:
+        text: QUANTITATIVE_PREDICTION
+        description: To predict quantitative outcomes of new conditions or perturbations.
+      DESIGN:
+        text: DESIGN
+        description: To design an intervention, experiment, strain or circuit, as
+          in metabolic engineering or synthetic biology.
+      RISK_ASSESSMENT:
+        text: RISK_ASSESSMENT
+        description: To estimate hazard, exposure or risk, as in toxicology and regulatory
+          science.
+      KNOWLEDGE_INTEGRATION:
+        text: KNOWLEDGE_INTEGRATION
+        description: To integrate curated knowledge into a consistent, checkable form,
+          for example to test whether a pathway description is complete.
+      EDUCATION:
+        text: EDUCATION
+        description: To teach or illustrate a mechanism.
+      OTHER:
+        text: OTHER
+        description: A purpose not covered by the other values
+  ModelSubjectSpecificity:
+    name: ModelSubjectSpecificity
+    definition_uri: https://w3id.org/valuesets/ModelSubjectSpecificity
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Whose biology a model represents.
+    title: Model Subject Specificity
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      GENERIC:
+        text: GENERIC
+        description: A generic mechanism not tied to a particular organism, cell type
+          or individual.
+      CONTEXT_SPECIFIC:
+        text: CONTEXT_SPECIFIC
+        description: A particular organism, strain, cell type or tissue, such as a
+          cell-type-specific metabolic model.
+      POPULATION_TYPICAL:
+        text: POPULATION_TYPICAL
+        description: A typical or average member of a population.
+      VIRTUAL_POPULATION:
+        text: VIRTUAL_POPULATION
+        description: A set of parameterisations representing the variability of a
+          population (a virtual cohort).
+      INDIVIDUAL_SPECIFIC:
+        text: INDIVIDUAL_SPECIFIC
+        description: A particular individual patient, organism or culture.
+  ModelDataCoupling:
+    name: ModelDataCoupling
+    definition_uri: https://w3id.org/valuesets/ModelDataCoupling
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: How a model is coupled to data from the system it represents over
+      time.
+    title: Model Data Coupling
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      STATIC:
+        text: STATIC
+        description: The model is built or calibrated once and then used without updating.
+      PERIODICALLY_RECALIBRATED:
+        text: PERIODICALLY_RECALIBRATED
+        description: The model is recalibrated against new data at intervals.
+      CONTINUOUSLY_ASSIMILATED:
+        text: CONTINUOUSLY_ASSIMILATED
+        description: The model's state or parameters are updated as data from the
+          represented system arrive, as in a digital twin.
+  ModelParameterizationStatus:
+    name: ModelParameterizationStatus
+    definition_uri: https://w3id.org/valuesets/ModelParameterizationStatus
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: How the parameters of a model were obtained.
+    title: Model Parameterization Status
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      NOT_APPLICABLE:
+        text: NOT_APPLICABLE
+        description: The formalism has no numerical parameters, as in a Boolean network.
+      STRUCTURE_ONLY:
+        text: STRUCTURE_ONLY
+        description: The structure is specified but parameters are not, so only behaviour
+          that holds for any parameter values can be analysed.
+      SAMPLED_UNCALIBRATED:
+        text: SAMPLED_UNCALIBRATED
+        description: Parameters are sampled from broad ranges to study behaviour across
+          parameter space, without calibration to data.
+      LITERATURE_VALUES:
+        text: LITERATURE_VALUES
+        description: Parameters are taken from published measurements or earlier models.
+      FITTED_POINT_ESTIMATE:
+        text: FITTED_POINT_ESTIMATE
+        description: Parameters are fitted to data as a single best estimate.
+      POSTERIOR_DISTRIBUTION:
+        text: POSTERIOR_DISTRIBUTION
+        description: Parameters are represented as a probability distribution inferred
+          from data, as in Bayesian kinetic model inference.
+  ModelDerivation:
+    name: ModelDerivation
+    definition_uri: https://w3id.org/valuesets/ModelDerivation
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Where the structure of a model came from.
+    title: Model Derivation
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      HAND_AUTHORED:
+        text: HAND_AUTHORED
+        description: Written by a modeller from the literature and expert knowledge.
+      GENERATED_FROM_KNOWLEDGE_BASE:
+        text: GENERATED_FROM_KNOWLEDGE_BASE
+        description: Generated mechanically from a curated knowledge resource, such
+          as a pathway database, a signed-interaction resource, or a causal activity
+          model, by a fixed translation rule.
+      RECONSTRUCTED_FROM_GENOME:
+        text: RECONSTRUCTED_FROM_GENOME
+        description: Reconstructed from genome annotation, as for draft genome-scale
+          metabolic models.
+      INFERRED_FROM_DATA:
+        text: INFERRED_FROM_DATA
+        description: Structure inferred from experimental data, as in network inference.
+      REDUCED_FROM_MODEL:
+        text: REDUCED_FROM_MODEL
+        description: Obtained by reducing, extracting from or approximating another
+          model.
+      COMPOSED_FROM_MODELS:
+        text: COMPOSED_FROM_MODELS
+        description: Assembled by combining existing models.
+      OTHER:
+        text: OTHER
+        description: A derivation not covered by the other values
+  ModelEncodingFormat:
+    name: ModelEncodingFormat
+    definition_uri: https://w3id.org/valuesets/ModelEncodingFormat
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Formats in which a computational model itself is encoded.
+    title: Model Encoding Format
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      SBML:
+        text: SBML
+        description: Systems Biology Markup Language, the standard XML format for
+          models of biological processes. Use SbmlPackage to record packages such
+          as qual (logical models) or fbc (constraint-based models).
+        meaning: EDAM:format_2585
+        title: SBML
+      CELLML:
+        text: CELLML
+        description: XML format for mathematical models, widely used for physiology.
+        meaning: EDAM:format_3240
+        title: CellML
+      NEUROML:
+        text: NEUROML
+        description: XML format for models of neurons and neuronal networks.
+        meaning: EDAM:format_3971
+        title: NeuroML
+      BNGL:
+        text: BNGL
+        description: Text format for rule-based models of biochemical systems.
+        meaning: EDAM:format_3972
+        title: BioNetGen language
+      KAPPA:
+        text: KAPPA
+        description: Rule-based modeling language for site-graph rewriting, used by
+          KaSim.
+        title: Kappa
+      PYSB:
+        text: PYSB
+        description: Rule-based models written as Python programs with the PySB library.
+        title: PySB
+      ANTIMONY:
+        text: ANTIMONY
+        description: Human-readable text language for reaction-network models that
+          compiles to SBML.
+        title: Antimony
+      VCML:
+        text: VCML
+        description: Native XML format of the Virtual Cell environment.
+        title: Virtual Cell Markup Language
+      BOOLNET:
+        text: BOOLNET
+        description: Text format listing one logical update rule per variable, used
+          by BoolNet, PyBoolNet and biodivine-aeon.
+        title: BoolNet / bnet
+      AEON:
+        text: AEON
+        description: Text format for logical models with partially specified rules,
+          used by biodivine-aeon.
+        title: AEON
+      GINML:
+        text: GINML
+        description: XML format of GINsim for logical regulatory graphs (zipped as
+          zginml).
+        title: GINML
+      MABOSS:
+        text: MABOSS
+        description: Paired network (bnd) and configuration (cfg) files for MaBoSS
+          stochastic logical models.
+        title: MaBoSS bnd/cfg
+      COBRA_JSON:
+        text: COBRA_JSON
+        description: JSON serialisation of constraint-based models used by COBRApy
+          and the BiGG database.
+        title: COBRApy JSON
+      COBRA_MAT:
+        text: COBRA_MAT
+        description: MATLAB MAT-file structure used by the COBRA Toolbox for constraint-based
+          models.
+        title: COBRA Toolbox MAT
+      SMOLDYN:
+        text: SMOLDYN
+        description: Text configuration format of the Smoldyn particle-based simulator.
+        title: Smoldyn configuration
+      MORPHEUSML:
+        text: MORPHEUSML
+        description: XML format of the Morpheus multicellular modeling environment.
+        title: MorpheusML
+      PHYSICELL_XML:
+        text: PHYSICELL_XML
+        description: XML settings and rules files of the PhysiCell agent-based framework.
+        title: PhysiCell XML
+      CC3D:
+        text: CC3D
+        description: Project files (CC3DML and Python steppables) of CompuCell3D.
+        title: CompuCell3D project
+      MULTICELLDS:
+        text: MULTICELLDS
+        description: XML data standard for multicellular simulation configurations
+          and outputs.
+        title: MultiCellDS
+      MAUD_TOML:
+        text: MAUD_TOML
+        description: TOML files describing a kinetic model, priors and measurements
+          for Maud.
+        title: Maud TOML
+      GENERAL_PURPOSE_CODE:
+        text: GENERAL_PURPOSE_CODE
+        description: A model written directly in a general-purpose programming language
+          (Python, MATLAB, Julia, R, C++) without a model exchange format.
+        title: General-purpose code
+      OTHER:
+        text: OTHER
+        description: A model encoding format not covered by the other values
+  SbmlPackage:
+    name: SbmlPackage
+    definition_uri: https://w3id.org/valuesets/SbmlPackage
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: SBML Level 3 packages. A model using several packages takes several
+      values; CORE stands for SBML Level 3 Core used with no package.
+    title: SBML Package
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      CORE:
+        text: CORE
+        description: SBML Level 3 Core, for reaction-network and equation-based models.
+      QUAL:
+        text: QUAL
+        description: Qualitative models, for logical (Boolean and multi-valued) networks.
+      FBC:
+        text: FBC
+        description: Flux balance constraints, for constraint-based models and gene-product
+          associations.
+      COMP:
+        text: COMP
+        description: Hierarchical model composition.
+      MULTI:
+        text: MULTI
+        description: Multistate and multicomponent species, for rule-based models.
+      SPATIAL:
+        text: SPATIAL
+        description: Spatial processes and geometry.
+      DISTRIB:
+        text: DISTRIB
+        description: Statistical distributions for parameters and values.
+      GROUPS:
+        text: GROUPS
+        description: Grouping of model elements.
+      LAYOUT:
+        text: LAYOUT
+        description: Diagram layout of model elements.
+      RENDER:
+        text: RENDER
+        description: Rendering style for diagram layouts.
+  SimulationExperimentFormat:
+    name: SimulationExperimentFormat
+    definition_uri: https://w3id.org/valuesets/SimulationExperimentFormat
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: 'Formats describing what is done with a model: the simulations, parameter
+      changes, estimation problems and outputs of an experiment.'
+    title: Simulation Experiment Format
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      SED_ML:
+        text: SED_ML
+        description: Simulation Experiment Description Markup Language.
+        meaning: EDAM:format_3685
+        title: SED-ML
+      PETAB:
+        text: PETAB
+        description: Tabular format for specifying parameter estimation problems for
+          kinetic models.
+        meaning: EDAM:format_4015
+        title: PEtab
+      OTHER:
+        text: OTHER
+        description: A simulation experiment format not covered by the other values
+  ModelPackagingFormat:
+    name: ModelPackagingFormat
+    definition_uri: https://w3id.org/valuesets/ModelPackagingFormat
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Formats that bundle a model with its experiments, data and metadata.
+    title: Model Packaging Format
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      COMBINE_OMEX:
+        text: COMBINE_OMEX
+        description: Zip archive with a manifest bundling models, SED-ML files, data
+          and metadata.
+        meaning: EDAM:format_3686
+        title: COMBINE OMEX archive
+        aliases:
+        - COMBINE OMEX
+      RO_CRATE:
+        text: RO_CRATE
+        description: Research Object Crate packaging of files with JSON-LD metadata.
+        title: RO-Crate
+      OTHER:
+        text: OTHER
+        description: A packaging format not covered by the other values
+  ModelAnalysisTask:
+    name: ModelAnalysisTask
+    definition_uri: https://w3id.org/valuesets/ModelAnalysisTask
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: What is done with a computational model, independently of the algorithm
+      used.
+    title: Model Analysis Task
+    from_schema: https://w3id.org/valuesets/computational_modeling/simulation_methods
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      TIME_COURSE:
+        text: TIME_COURSE
+        description: Simulate the state of the model over time from given initial
+          conditions.
+      STEADY_STATE:
+        text: STEADY_STATE
+        description: Find steady states or equilibria of the model.
+      ATTRACTOR_ANALYSIS:
+        text: ATTRACTOR_ANALYSIS
+        description: Identify the long-term behaviours of a discrete model (fixed
+          points, cyclic attractors, trap spaces).
+      PARAMETER_SCAN:
+        text: PARAMETER_SCAN
+        description: Repeat a simulation over a range or grid of parameter values.
+      SENSITIVITY_ANALYSIS:
+        text: SENSITIVITY_ANALYSIS
+        description: Quantify how outputs depend on parameters or inputs.
+      PARAMETER_ESTIMATION:
+        text: PARAMETER_ESTIMATION
+        description: Infer parameter values, or their distribution, from data.
+      IDENTIFIABILITY_ANALYSIS:
+        text: IDENTIFIABILITY_ANALYSIS
+        description: Determine which parameters can be determined from the available
+          data.
+      UNCERTAINTY_QUANTIFICATION:
+        text: UNCERTAINTY_QUANTIFICATION
+        description: Propagate uncertainty in parameters or inputs to outputs.
+      BIFURCATION_ANALYSIS:
+        text: BIFURCATION_ANALYSIS
+        description: Find parameter values at which the qualitative behaviour changes.
+      FLUX_OPTIMIZATION:
+        text: FLUX_OPTIMIZATION
+        description: Find a flux distribution optimal for an objective under constraints.
+      FLUX_RANGE_ANALYSIS:
+        text: FLUX_RANGE_ANALYSIS
+        description: Determine the feasible range of each flux under constraints.
+      PERTURBATION_SCREEN:
+        text: PERTURBATION_SCREEN
+        description: Simulate systematic perturbations such as gene knockouts, knockdowns,
+          constitutive activation or drug treatment.
+      MODEL_CHECKING:
+        text: MODEL_CHECKING
+        description: Verify formally whether the model satisfies a stated property.
+      MODEL_REDUCTION:
+        text: MODEL_REDUCTION
+        description: Derive a smaller model that preserves selected behaviour.
+      MODEL_COMPARISON:
+        text: MODEL_COMPARISON
+        description: Compare a model with another model or with a reference description.
+      OTHER:
+        text: OTHER
+        description: An analysis task not covered by the other values
+  SimulationAlgorithm:
+    name: SimulationAlgorithm
+    definition_uri: https://w3id.org/valuesets/SimulationAlgorithm
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Any modelling and simulation algorithm in the Kinetic Simulation
+      Algorithm Ontology (KiSAO).
+    title: Simulation Algorithm
+    from_schema: https://w3id.org/valuesets/computational_modeling/simulation_methods
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    reachable_from:
+      source_ontology: obo:kisao
+      source_nodes:
+      - KISAO:0000000
+      relationship_types:
+      - rdfs:subClassOf
+      include_self: false
+  CommonSimulationAlgorithm:
+    name: CommonSimulationAlgorithm
+    definition_uri: https://w3id.org/valuesets/CommonSimulationAlgorithm
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Frequently used simulation and analysis algorithms, each mapped to
+      its KiSAO term. The annotation "framework" names the ModelingFramework values
+      the algorithm applies to ("|"-separated).
+    title: Common Simulation Algorithm
+    from_schema: https://w3id.org/valuesets/computational_modeling/simulation_methods
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      CVODE:
+        text: CVODE
+        description: Variable-order, variable-step ODE solver from SUNDIALS (BDF or
+          Adams-Moulton).
+        meaning: KISAO:0000019
+        annotations:
+          framework:
+            tag: framework
+            value: ODE
+      CVODES:
+        text: CVODES
+        description: CVODE extended with forward and adjoint sensitivity analysis.
+        meaning: KISAO:0000496
+        annotations:
+          framework:
+            tag: framework
+            value: ODE
+      LSODA:
+        text: LSODA
+        description: Livermore ODE solver with automatic switching between stiff and
+          non-stiff methods.
+        meaning: KISAO:0000088
+        annotations:
+          framework:
+            tag: framework
+            value: ODE
+      IDA:
+        text: IDA
+        description: Variable-order, variable-step DAE solver from SUNDIALS.
+        meaning: KISAO:0000283
+        annotations:
+          framework:
+            tag: framework
+            value: DAE|ODE
+      EULER_FORWARD:
+        text: EULER_FORWARD
+        description: Explicit fixed-step forward Euler method.
+        meaning: KISAO:0000030
+        annotations:
+          framework:
+            tag: framework
+            value: ODE
+        aliases:
+        - Euler forward method
+      RUNGE_KUTTA_4:
+        text: RUNGE_KUTTA_4
+        description: Explicit fourth-order Runge-Kutta method.
+        meaning: KISAO:0000032
+        annotations:
+          framework:
+            tag: framework
+            value: ODE
+        aliases:
+        - explicit fourth-order Runge-Kutta method
+      GILLESPIE_DIRECT:
+        text: GILLESPIE_DIRECT
+        description: Exact stochastic simulation algorithm, direct method.
+        meaning: KISAO:0000029
+        annotations:
+          framework:
+            tag: framework
+            value: STOCHASTIC_REACTION_NETWORK
+        aliases:
+        - Gillespie direct algorithm
+      GIBSON_BRUCK_NEXT_REACTION:
+        text: GIBSON_BRUCK_NEXT_REACTION
+        description: Exact stochastic simulation algorithm using the next reaction
+          method.
+        meaning: KISAO:0000027
+        annotations:
+          framework:
+            tag: framework
+            value: STOCHASTIC_REACTION_NETWORK
+        aliases:
+        - Gibson-Bruck next reaction algorithm
+      TAU_LEAPING:
+        text: TAU_LEAPING
+        description: Approximate accelerated stochastic simulation firing several
+          reactions per step.
+        meaning: KISAO:0000039
+        annotations:
+          framework:
+            tag: framework
+            value: STOCHASTIC_REACTION_NETWORK
+        aliases:
+        - tau-leaping method
+      NETWORK_FREE_SIMULATION:
+        text: NETWORK_FREE_SIMULATION
+        description: Stochastic simulation of rule-based models without generating
+          the reaction network (NFsim).
+        meaning: KISAO:0000263
+        annotations:
+          framework:
+            tag: framework
+            value: STOCHASTIC_REACTION_NETWORK
+        aliases:
+        - NFSim agent-based simulation method
+      SYNCHRONOUS_LOGICAL_UPDATE:
+        text: SYNCHRONOUS_LOGICAL_UPDATE
+        description: Logical model simulation in which all variables are updated at
+          each step.
+        meaning: KISAO:0000449
+        annotations:
+          framework:
+            tag: framework
+            value: BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK
+        aliases:
+        - synchronous logical model simulation method
+      ASYNCHRONOUS_LOGICAL_UPDATE:
+        text: ASYNCHRONOUS_LOGICAL_UPDATE
+        description: Logical model simulation in which one variable is updated at
+          a time, giving branching behaviour.
+        meaning: KISAO:0000450
+        annotations:
+          framework:
+            tag: framework
+            value: BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK
+        aliases:
+        - asynchronous logical model simulation method
+      PROBABILISTIC_LOGICAL_UPDATE:
+        text: PROBABILISTIC_LOGICAL_UPDATE
+        description: Logical model simulation with probabilities attached to the updates.
+        meaning: KISAO:0000573
+        annotations:
+          framework:
+            tag: framework
+            value: BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK|STOCHASTIC_LOGICAL_NETWORK
+        aliases:
+        - probabilistic logical model simulation method
+      LOGICAL_STABLE_STATE_SEARCH:
+        text: LOGICAL_STABLE_STATE_SEARCH
+        description: Identification of the stable states (fixed points) of a logical
+          model.
+        meaning: KISAO:0000660
+        annotations:
+          framework:
+            tag: framework
+            value: BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK
+        aliases:
+        - logical model stable state search method
+      LOGICAL_TRAP_SPACE_IDENTIFICATION:
+        text: LOGICAL_TRAP_SPACE_IDENTIFICATION
+        description: Identification of the trap spaces of a logical model.
+        meaning: KISAO:0000661
+        annotations:
+          framework:
+            tag: framework
+            value: BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK
+        aliases:
+        - logical model trap space identification method
+      BOOLEAN_KINETIC_MONTE_CARLO:
+        text: BOOLEAN_KINETIC_MONTE_CARLO
+        description: Continuous-time stochastic simulation of logical models, as implemented
+          in MaBoSS.
+        meaning: KISAO:0000581
+        annotations:
+          framework:
+            tag: framework
+            value: STOCHASTIC_LOGICAL_NETWORK
+        aliases:
+        - BKMC
+      MULTI_STATE_AGENT_BASED_SIMULATION:
+        text: MULTI_STATE_AGENT_BASED_SIMULATION
+        description: Agent-based simulation of molecules with multiple states, as
+          used for rule-based models.
+        meaning: KISAO:0000017
+        annotations:
+          framework:
+            tag: framework
+            value: STOCHASTIC_REACTION_NETWORK|AGENT_BASED
+        aliases:
+        - multi-state agent-based simulation method
+      FLUX_BALANCE_ANALYSIS:
+        text: FLUX_BALANCE_ANALYSIS
+        description: Optimisation of an objective over the steady-state flux space.
+        meaning: KISAO:0000437
+        annotations:
+          framework:
+            tag: framework
+            value: FLUX_BALANCE
+        aliases:
+        - flux balance analysis
+      PARSIMONIOUS_FLUX_BALANCE_ANALYSIS:
+        text: PARSIMONIOUS_FLUX_BALANCE_ANALYSIS
+        description: Flux balance analysis that also minimises total flux.
+        meaning: KISAO:0000620
+        annotations:
+          framework:
+            tag: framework
+            value: FLUX_BALANCE
+        aliases:
+        - parsimonius flux balance analysis
+        - parsimonious flux balance analysis
+      FLUX_VARIABILITY_ANALYSIS:
+        text: FLUX_VARIABILITY_ANALYSIS
+        description: Determination of the minimum and maximum of each flux at (near-)optimal
+          objective.
+        meaning: KISAO:0000526
+        annotations:
+          framework:
+            tag: framework
+            value: FLUX_BALANCE
+        aliases:
+        - flux variability analysis
+      MOMA:
+        text: MOMA
+        description: Minimisation of metabolic adjustment (quadratic form) for predicting
+          knockout flux distributions.
+        meaning: KISAO:0000576
+        annotations:
+          framework:
+            tag: framework
+            value: FLUX_BALANCE
+        aliases:
+        - quadratic MOMA
+      ROOM:
+        text: ROOM
+        description: Regulatory on/off minimisation of flux changes for predicting
+          knockout flux distributions.
+        meaning: KISAO:0000580
+        annotations:
+          framework:
+            tag: framework
+            value: FLUX_BALANCE
+      DYNAMIC_FLUX_BALANCE_ANALYSIS:
+        text: DYNAMIC_FLUX_BALANCE_ANALYSIS
+        description: Flux balance analysis coupled to time-varying extracellular concentrations
+          (static optimisation approach).
+        meaning: KISAO:0000500
+        annotations:
+          framework:
+            tag: framework
+            value: FLUX_BALANCE|HYBRID
+        aliases:
+        - SOA-DFBA
+  ModelingSoftwareRole:
+    name: ModelingSoftwareRole
+    definition_uri: https://w3id.org/valuesets/ModelingSoftwareRole
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: The role a piece of software plays in a modeling workflow. One tool
+      can play several roles.
+    title: Modeling Software Role
+    from_schema: https://w3id.org/valuesets/computational_modeling/modeling_software
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      SIMULATOR:
+        text: SIMULATOR
+        description: Runs a model forward or solves for its states (simulation engine).
+      ANALYSIS_TOOLKIT:
+        text: ANALYSIS_TOOLKIT
+        description: Analyses model structure or behaviour without (only) forward
+          simulation, such as attractor enumeration or flux analysis.
+      PARAMETER_INFERENCE:
+        text: PARAMETER_INFERENCE
+        description: Estimates model parameters, or their distribution, from data.
+      FORMAT_TRANSLATOR:
+        text: FORMAT_TRANSLATOR
+        description: Converts models between formats or formalisms.
+      MODELING_ENVIRONMENT:
+        text: MODELING_ENVIRONMENT
+        description: Provides an integrated environment for building, editing and
+          running models.
+  ModelingSoftware:
+    name: ModelingSoftware
+    definition_uri: https://w3id.org/valuesets/ModelingSoftware
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Widely used software for computational models in biology.
+    title: Modeling Software
+    from_schema: https://w3id.org/valuesets/computational_modeling/modeling_software
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      TELLURIUM:
+        text: TELLURIUM
+        description: Python environment for reaction-network models, built on libRoadRunner
+          and Antimony.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: tellurium
+          roles:
+            tag: roles
+            value: SIMULATOR|MODELING_ENVIRONMENT
+          frameworks:
+            tag: frameworks
+            value: ODE|STOCHASTIC_REACTION_NETWORK
+          formats:
+            tag: formats
+            value: SBML|ANTIMONY
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: tellurium
+        see_also:
+        - http://tellurium.analogmachine.org/
+      LIBROADRUNNER:
+        text: LIBROADRUNNER
+        description: High-performance SBML simulation engine for ODE and stochastic
+          simulation.
+        annotations:
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: ODE|STOCHASTIC_REACTION_NETWORK
+          formats:
+            tag: formats
+            value: SBML
+        title: libRoadRunner
+        see_also:
+        - https://github.com/sys-bio/roadrunner
+      COPASI:
+        text: COPASI
+        description: Environment for simulation and analysis of biochemical networks.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: copasi
+          roles:
+            tag: roles
+            value: SIMULATOR|ANALYSIS_TOOLKIT|PARAMETER_INFERENCE|MODELING_ENVIRONMENT
+          frameworks:
+            tag: frameworks
+            value: ODE|STOCHASTIC_REACTION_NETWORK|SDE|HYBRID
+          formats:
+            tag: formats
+            value: SBML
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: COPASI
+        comments:
+        - 'PEtab is not recorded: COPASI reaches PEtab problems only through the separate
+          python-petab-importer converter listed in the PEtab project''s software
+          support documentation.'
+        see_also:
+        - http://copasi.org/
+      VCELL:
+        text: VCELL
+        description: Environment for non-spatial and spatial, deterministic and stochastic
+          cell models.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: vcell
+          roles:
+            tag: roles
+            value: SIMULATOR|MODELING_ENVIRONMENT
+          frameworks:
+            tag: frameworks
+            value: ODE|PDE|PARTICLE_BASED_SPATIAL|HYBRID
+          formats:
+            tag: formats
+            value: SBML|VCML
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: Virtual Cell
+        see_also:
+        - http://vcell.org/
+      AMICI:
+        text: AMICI
+        description: ODE simulation with forward and adjoint sensitivities, for parameter
+          estimation workflows.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: amici
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: ODE
+          formats:
+            tag: formats
+            value: SBML
+          experiment_formats:
+            tag: experiment_formats
+            value: PETAB|SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: AMICI
+        see_also:
+        - https://github.com/AMICI-dev/amici
+      GILLESPY2:
+        text: GILLESPY2
+        description: Python package for stochastic and deterministic simulation of
+          reaction networks.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: gillespy2
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: ODE|STOCHASTIC_REACTION_NETWORK
+          formats:
+            tag: formats
+            value: SBML
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: GillesPy2
+        see_also:
+        - https://github.com/StochSS/GillesPy2
+      BIONETGEN:
+        text: BIONETGEN
+        description: Rule-based modeling with network generation, ODE and stochastic
+          simulation.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: bionetgen
+          roles:
+            tag: roles
+            value: SIMULATOR|MODELING_ENVIRONMENT
+          frameworks:
+            tag: frameworks
+            value: ODE|STOCHASTIC_REACTION_NETWORK
+          formats:
+            tag: formats
+            value: BNGL
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: BioNetGen
+        see_also:
+        - https://bionetgen.org/
+      PYSB:
+        text: PYSB
+        description: Python framework for rule-based models, with export to BNGL,
+          Kappa and SBML.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: pysb
+          roles:
+            tag: roles
+            value: MODELING_ENVIRONMENT|FORMAT_TRANSLATOR|SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: ODE|STOCHASTIC_REACTION_NETWORK
+          formats:
+            tag: formats
+            value: PYSB|BNGL|KAPPA|SBML
+        title: PySB
+        see_also:
+        - http://pysb.org/
+      KASIM:
+        text: KASIM
+        description: Stochastic simulator for Kappa rule-based models.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: kasim
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: STOCHASTIC_REACTION_NETWORK
+          formats:
+            tag: formats
+            value: KAPPA
+        title: KaSim
+        see_also:
+        - https://github.com/Kappa-Dev/KappaTools
+      COBRAPY:
+        text: COBRAPY
+        description: Python package for constraint-based reconstruction and analysis.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: cobrapy
+          roles:
+            tag: roles
+            value: ANALYSIS_TOOLKIT
+          frameworks:
+            tag: frameworks
+            value: FLUX_BALANCE
+          formats:
+            tag: formats
+            value: SBML|COBRA_JSON|COBRA_MAT
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: COBRApy
+        see_also:
+        - https://opencobra.github.io/cobrapy/
+      COBRA_TOOLBOX:
+        text: COBRA_TOOLBOX
+        description: MATLAB toolbox for constraint-based reconstruction and analysis.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: cobratoolbox
+          roles:
+            tag: roles
+            value: ANALYSIS_TOOLKIT
+          frameworks:
+            tag: frameworks
+            value: FLUX_BALANCE|HYBRID
+          formats:
+            tag: formats
+            value: SBML|COBRA_MAT
+        title: COBRA Toolbox
+        see_also:
+        - https://opencobra.github.io/cobratoolbox/
+      MABOSS:
+        text: MABOSS
+        description: Continuous-time stochastic simulator for logical models.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: maboss
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: STOCHASTIC_LOGICAL_NETWORK
+          formats:
+            tag: formats
+            value: MABOSS|SBML
+        title: MaBoSS
+        see_also:
+        - https://maboss.curie.fr/
+      GINSIM:
+        text: GINSIM
+        description: Environment for building and analysing logical regulatory graphs.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: ginsim
+          roles:
+            tag: roles
+            value: MODELING_ENVIRONMENT|ANALYSIS_TOOLKIT|SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK
+          formats:
+            tag: formats
+            value: GINML|SBML
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: GINsim
+        see_also:
+        - http://ginsim.org/
+      BIOLQM:
+        text: BIOLQM
+        description: Java toolkit for logical model formats and transformations used
+          by GINsim.
+        annotations:
+          roles:
+            tag: roles
+            value: FORMAT_TRANSLATOR|ANALYSIS_TOOLKIT
+          frameworks:
+            tag: frameworks
+            value: BOOLEAN_NETWORK|MULTI_VALUED_LOGICAL_NETWORK
+          formats:
+            tag: formats
+            value: SBML|GINML|BOOLNET
+        title: bioLQM
+        see_also:
+        - https://github.com/colomoto/bioLQM
+      BOOLNET:
+        text: BOOLNET
+        description: R package for generating, simulating and analysing Boolean networks.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: boolnet
+          roles:
+            tag: roles
+            value: SIMULATOR|ANALYSIS_TOOLKIT
+          frameworks:
+            tag: frameworks
+            value: BOOLEAN_NETWORK
+          formats:
+            tag: formats
+            value: BOOLNET|SBML
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: BoolNet
+        see_also:
+        - https://sysbio.uni-ulm.de/?Software:BoolNet
+      BIODIVINE_AEON:
+        text: BIODIVINE_AEON
+        description: Symbolic attractor and parameter analysis of asynchronous Boolean
+          networks.
+        annotations:
+          roles:
+            tag: roles
+            value: ANALYSIS_TOOLKIT
+          frameworks:
+            tag: frameworks
+            value: BOOLEAN_NETWORK
+          formats:
+            tag: formats
+            value: AEON|BOOLNET|SBML
+        title: biodivine-aeon (AEON)
+        see_also:
+        - https://biodivine.fi.muni.cz/aeon/
+        - https://github.com/sybila/biodivine-aeon-py
+      PYBOOLNET:
+        text: PYBOOLNET
+        description: Python package for Boolean network analysis, including trap spaces
+          and model checking.
+        annotations:
+          roles:
+            tag: roles
+            value: ANALYSIS_TOOLKIT
+          frameworks:
+            tag: frameworks
+            value: BOOLEAN_NETWORK
+          formats:
+            tag: formats
+            value: BOOLNET
+        title: PyBoolNet
+        see_also:
+        - https://github.com/hklarner/pyboolnet
+      CASQ:
+        text: CASQ
+        description: Converts process-description maps (CellDesigner, SBGN) into SBML-qual
+          logical models.
+        annotations:
+          roles:
+            tag: roles
+            value: FORMAT_TRANSLATOR
+          frameworks:
+            tag: frameworks
+            value: BOOLEAN_NETWORK
+          formats:
+            tag: formats
+            value: SBML
+        title: CaSQ
+        see_also:
+        - https://github.com/soli/casq
+      COMPUCELL3D:
+        text: COMPUCELL3D
+        description: Multicellular modeling environment based on the cellular Potts
+          model.
+        annotations:
+          roles:
+            tag: roles
+            value: SIMULATOR|MODELING_ENVIRONMENT
+          frameworks:
+            tag: frameworks
+            value: CELLULAR_POTTS|PDE|HYBRID
+          formats:
+            tag: formats
+            value: CC3D
+        title: CompuCell3D
+        see_also:
+        - https://compucell3d.org/
+      MORPHEUS:
+        text: MORPHEUS
+        description: Multicellular modeling environment combining cellular Potts,
+          ODE and PDE models.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: morpheus
+          roles:
+            tag: roles
+            value: SIMULATOR|MODELING_ENVIRONMENT
+          frameworks:
+            tag: frameworks
+            value: CELLULAR_POTTS|ODE|SDE|PDE|STOCHASTIC_REACTION_NETWORK|HYBRID
+          formats:
+            tag: formats
+            value: MORPHEUSML|SBML
+        title: Morpheus
+        see_also:
+        - https://morpheus.gitlab.io/
+      PHYSICELL:
+        text: PHYSICELL
+        description: Off-lattice, centre-based agent-based framework for multicellular
+          systems.
+        annotations:
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: AGENT_BASED|PDE|HYBRID
+          formats:
+            tag: formats
+            value: PHYSICELL_XML|MULTICELLDS
+        title: PhysiCell
+        see_also:
+        - http://physicell.org/
+      CHASTE:
+        text: CHASTE
+        description: C++ library for cardiac, multicellular and tissue simulations.
+        annotations:
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: AGENT_BASED|PDE|ODE|HYBRID
+          formats:
+            tag: formats
+            value: GENERAL_PURPOSE_CODE|CELLML
+        title: Chaste
+        see_also:
+        - https://chaste.github.io/
+      NETLOGO:
+        text: NETLOGO
+        description: General-purpose agent-based modeling environment.
+        annotations:
+          roles:
+            tag: roles
+            value: MODELING_ENVIRONMENT|SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: AGENT_BASED|CELLULAR_AUTOMATON
+          formats:
+            tag: formats
+            value: GENERAL_PURPOSE_CODE
+        title: NetLogo
+        see_also:
+        - https://ccl.northwestern.edu/netlogo/
+      MESA:
+        text: MESA
+        description: Python framework for agent-based modeling.
+        annotations:
+          roles:
+            tag: roles
+            value: MODELING_ENVIRONMENT|SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: AGENT_BASED
+          formats:
+            tag: formats
+            value: GENERAL_PURPOSE_CODE
+        title: Mesa
+        see_also:
+        - https://github.com/projectmesa/mesa
+      SMOLDYN:
+        text: SMOLDYN
+        description: Particle-based spatial stochastic simulator.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: smoldyn
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: PARTICLE_BASED_SPATIAL
+          formats:
+            tag: formats
+            value: SMOLDYN
+          experiment_formats:
+            tag: experiment_formats
+            value: SED_ML
+          packaging_formats:
+            tag: packaging_formats
+            value: COMBINE_OMEX
+        title: Smoldyn
+        see_also:
+        - http://www.smoldyn.org/
+      MCELL:
+        text: MCELL
+        description: Monte Carlo simulator of molecules diffusing and reacting in
+          realistic 3D geometry.
+        annotations:
+          biosimulators_id:
+            tag: biosimulators_id
+            value: mcell
+          roles:
+            tag: roles
+            value: SIMULATOR
+          frameworks:
+            tag: frameworks
+            value: PARTICLE_BASED_SPATIAL
+          formats:
+            tag: formats
+            value: BNGL|GENERAL_PURPOSE_CODE
+        title: MCell
+        see_also:
+        - https://mcell.org/
+      MAUD:
+        text: MAUD
+        description: Bayesian inference of kinetic model parameters from steady-state
+          measurements, using Stan.
+        annotations:
+          roles:
+            tag: roles
+            value: PARAMETER_INFERENCE
+          frameworks:
+            tag: frameworks
+            value: ODE
+          formats:
+            tag: formats
+            value: MAUD_TOML
+        title: Maud
+        see_also:
+        - https://github.com/biosustain/Maud
+      PYPESTO:
+        text: PYPESTO
+        description: Python toolbox for parameter estimation, profiling and sampling.
+        annotations:
+          roles:
+            tag: roles
+            value: PARAMETER_INFERENCE
+          frameworks:
+            tag: frameworks
+            value: ODE
+          formats:
+            tag: formats
+            value: SBML
+          experiment_formats:
+            tag: experiment_formats
+            value: PETAB
+        title: pyPESTO
+        see_also:
+        - https://github.com/ICB-DCM/pyPESTO
+      DATA2DYNAMICS:
+        text: DATA2DYNAMICS
+        description: MATLAB framework for parameter estimation and identifiability
+          analysis of ODE models.
+        annotations:
+          roles:
+            tag: roles
+            value: PARAMETER_INFERENCE
+          frameworks:
+            tag: frameworks
+            value: ODE
+          formats:
+            tag: formats
+            value: SBML|GENERAL_PURPOSE_CODE
+          experiment_formats:
+            tag: experiment_formats
+            value: PETAB
+        title: Data2Dynamics
+        see_also:
+        - https://github.com/Data2Dynamics/d2d
   ChemicalIdentifierScheme:
     name: ChemicalIdentifierScheme
     definition_uri: https://w3id.org/valuesets/ChemicalIdentifierScheme
@@ -84625,6 +87569,25 @@ slots:
     from_schema: https://w3id.org/valuesets/bio/taxonomy
     slot_uri: valuesets:biological_kingdom
     range: BiologicalKingdom
+  establishment_means:
+    name: establishment_means
+    definition_uri: https://w3id.org/valuesets/establishment_means
+    description: How a taxon came to occur at the recorded place and time.
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    mappings:
+    - dwc:establishmentMeans
+    slot_uri: dwc:establishmentMeans
+    range: DarwinCoreEstablishmentMeans
+  degree_of_establishment:
+    name: degree_of_establishment
+    definition_uri: https://w3id.org/valuesets/degree_of_establishment
+    description: Extent of survival, reproduction and spread at the recorded place
+      and time.
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    mappings:
+    - dwc:degreeOfEstablishment
+    slot_uri: dwc:degreeOfEstablishment
+    range: DarwinCoreDegreeOfEstablishment
   cell_cycle_phase:
     name: cell_cycle_phase
     definition_uri: https://w3id.org/valuesets/cell_cycle_phase
@@ -85264,6 +88227,14 @@ slots:
     from_schema: https://w3id.org/valuesets/academic/research
     slot_uri: valuesets:publication
     range: PublicationType
+  coar_version:
+    name: coar_version
+    definition_uri: https://w3id.org/valuesets/coar_version
+    description: Identifies the version of a resource using the COAR Version Types
+      vocabulary
+    from_schema: https://w3id.org/valuesets/academic/research
+    slot_uri: valuesets:coar_version
+    range: COARVersionType
   peer_review_status:
     name: peer_review_status
     definition_uri: https://w3id.org/valuesets/peer_review_status
@@ -86213,6 +89184,20 @@ slots:
     from_schema: https://w3id.org/valuesets/data/data_use
     slot_uri: valuesets:data_use_modifier
     range: DataUseModifierEnum
+  duo_research_purpose:
+    name: duo_research_purpose
+    definition_uri: https://w3id.org/valuesets/duo_research_purpose
+    description: Kind of investigation described by a researcher
+    from_schema: https://w3id.org/valuesets/data/data_use
+    slot_uri: valuesets:duo_research_purpose
+    range: DuoResearchPurposeEnum
+  hl7_research_purpose:
+    name: hl7_research_purpose
+    definition_uri: https://w3id.org/valuesets/hl7_research_purpose
+    description: HL7 purpose for performing operations on health information
+    from_schema: https://w3id.org/valuesets/data/data_use
+    slot_uri: valuesets:hl7_research_purpose
+    range: Hl7ResearchPurposeEnum
   mime:
     name: mime
     definition_uri: https://w3id.org/valuesets/mime
@@ -86416,6 +89401,27 @@ slots:
     from_schema: https://w3id.org/valuesets/environmental-health/exposures
     slot_uri: valuesets:hhear_exposure_assessed
     range: HHEARExposureAssessedEnum
+  respiratory_dosimetry_reporting_level:
+    name: respiratory_dosimetry_reporting_level
+    definition_uri: https://w3id.org/valuesets/respiratory_dosimetry_reporting_level
+    description: Level at which a respiratory dosimetry measurement is reported.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:respiratory_dosimetry_reporting_level
+    range: RespiratoryDosimetryReportingLevelEnum
+  inhalation_route_detail:
+    name: inhalation_route_detail
+    definition_uri: https://w3id.org/valuesets/inhalation_route_detail
+    description: Breathing route for an exposure recorded as ExposureRouteEnum.INHALATION.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:inhalation_route_detail
+    range: InhalationRouteDetailEnum
+  airway_path_model_type:
+    name: airway_path_model_type
+    definition_uri: https://w3id.org/valuesets/airway_path_model_type
+    description: Method the model uses to represent paths through the airways.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:airway_path_model_type
+    range: AirwayPathModelTypeEnum
   country_code_iso2:
     name: country_code_iso2
     definition_uri: https://w3id.org/valuesets/country_code_iso2
@@ -86717,6 +89723,20 @@ slots:
     from_schema: https://w3id.org/valuesets/earth_science/hydrogeology
     slot_uri: valuesets:hydrogeology_well_type
     range: HydrogeologyWellType
+  canadian_soil_drainage:
+    name: canadian_soil_drainage
+    definition_uri: https://w3id.org/valuesets/canadian_soil_drainage
+    description: Code from the DRAINAGE field of the NSDB Soil Name Table.
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    slot_uri: valuesets:canadian_soil_drainage
+    range: CanadianSoilDrainageClass
+  canadian_soil_water_table:
+    name: canadian_soil_water_table
+    definition_uri: https://w3id.org/valuesets/canadian_soil_water_table
+    description: Code from the WATERTBL field of the NSDB Soil Name Table.
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    slot_uri: valuesets:canadian_soil_water_table
+    range: CanadianSoilWaterTableClass
   remote_sensing_platform_type:
     name: remote_sensing_platform_type
     definition_uri: https://w3id.org/valuesets/remote_sensing_platform_type
@@ -88461,6 +91481,175 @@ slots:
     from_schema: https://w3id.org/valuesets/process_engineering/process_modeling
     slot_uri: valuesets:process_simulator
     range: ProcessSimulator
+  modeling_paradigm:
+    name: modeling_paradigm
+    definition_uri: https://w3id.org/valuesets/modeling_paradigm
+    description: The top-level paradigm of a computational model
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:modeling_paradigm
+    range: ModelingParadigm
+  model_state_variable_type:
+    name: model_state_variable_type
+    definition_uri: https://w3id.org/valuesets/model_state_variable_type
+    description: The type of values the state variables of a model can take
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:model_state_variable_type
+    range: ModelStateVariableType
+  model_time_representation:
+    name: model_time_representation
+    definition_uri: https://w3id.org/valuesets/model_time_representation
+    description: How a model represents time
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:model_time_representation
+    range: ModelTimeRepresentation
+  model_stochasticity:
+    name: model_stochasticity
+    definition_uri: https://w3id.org/valuesets/model_stochasticity
+    description: Whether a model's behaviour is determined, branching, or probabilistic
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:model_stochasticity
+    range: ModelStochasticity
+  model_spatial_representation:
+    name: model_spatial_representation
+    definition_uri: https://w3id.org/valuesets/model_spatial_representation
+    description: How a model represents space
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:model_spatial_representation
+    range: ModelSpatialRepresentation
+  model_entity_resolution:
+    name: model_entity_resolution
+    definition_uri: https://w3id.org/valuesets/model_entity_resolution
+    description: What a single model variable or agent stands for
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:model_entity_resolution
+    range: ModelEntityResolution
+  model_specification_style:
+    name: model_specification_style
+    definition_uri: https://w3id.org/valuesets/model_specification_style
+    description: How a model is authored, independently of how it is simulated
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:model_specification_style
+    range: ModelSpecificationStyle
+  modeling_framework:
+    name: modeling_framework
+    definition_uri: https://w3id.org/valuesets/modeling_framework
+    description: A named modeling framework, shorthand for a combination of the formalism
+      axes
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formalism
+    slot_uri: valuesets:modeling_framework
+    range: ModelingFramework
+  model_biological_scale:
+    name: model_biological_scale
+    definition_uri: https://w3id.org/valuesets/model_biological_scale
+    description: A biological scale represented by a computational model; multivalued
+      for multiscale models
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    slot_uri: valuesets:model_biological_scale
+    range: ModelBiologicalScale
+    multivalued: true
+  model_purpose:
+    name: model_purpose
+    definition_uri: https://w3id.org/valuesets/model_purpose
+    description: What a computational model is built to do
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    slot_uri: valuesets:model_purpose
+    range: ModelPurpose
+    multivalued: true
+  model_subject_specificity:
+    name: model_subject_specificity
+    definition_uri: https://w3id.org/valuesets/model_subject_specificity
+    description: Whose biology a computational model represents
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    slot_uri: valuesets:model_subject_specificity
+    range: ModelSubjectSpecificity
+  model_data_coupling:
+    name: model_data_coupling
+    definition_uri: https://w3id.org/valuesets/model_data_coupling
+    description: How a computational model is coupled to data from the system it represents
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    slot_uri: valuesets:model_data_coupling
+    range: ModelDataCoupling
+  model_parameterization_status:
+    name: model_parameterization_status
+    definition_uri: https://w3id.org/valuesets/model_parameterization_status
+    description: How the parameters of a computational model were obtained
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    slot_uri: valuesets:model_parameterization_status
+    range: ModelParameterizationStatus
+  model_derivation:
+    name: model_derivation
+    definition_uri: https://w3id.org/valuesets/model_derivation
+    description: Where the structure of a computational model came from
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_context
+    slot_uri: valuesets:model_derivation
+    range: ModelDerivation
+  model_encoding_format:
+    name: model_encoding_format
+    definition_uri: https://w3id.org/valuesets/model_encoding_format
+    description: The format in which a computational model is encoded
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    slot_uri: valuesets:model_encoding_format
+    range: ModelEncodingFormat
+  sbml_package:
+    name: sbml_package
+    definition_uri: https://w3id.org/valuesets/sbml_package
+    description: An SBML Level 3 package used by an SBML model
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    slot_uri: valuesets:sbml_package
+    range: SbmlPackage
+    multivalued: true
+  simulation_experiment_format:
+    name: simulation_experiment_format
+    definition_uri: https://w3id.org/valuesets/simulation_experiment_format
+    description: The format in which a simulation or estimation experiment is described
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    slot_uri: valuesets:simulation_experiment_format
+    range: SimulationExperimentFormat
+  model_packaging_format:
+    name: model_packaging_format
+    definition_uri: https://w3id.org/valuesets/model_packaging_format
+    description: The format in which a modeling project is packaged
+    from_schema: https://w3id.org/valuesets/computational_modeling/model_formats
+    slot_uri: valuesets:model_packaging_format
+    range: ModelPackagingFormat
+  model_analysis_task:
+    name: model_analysis_task
+    definition_uri: https://w3id.org/valuesets/model_analysis_task
+    description: What is done with a computational model in a simulation or analysis
+    from_schema: https://w3id.org/valuesets/computational_modeling/simulation_methods
+    slot_uri: valuesets:model_analysis_task
+    range: ModelAnalysisTask
+  simulation_algorithm:
+    name: simulation_algorithm
+    definition_uri: https://w3id.org/valuesets/simulation_algorithm
+    description: The algorithm used to simulate or analyse a computational model,
+      from KiSAO
+    from_schema: https://w3id.org/valuesets/computational_modeling/simulation_methods
+    slot_uri: valuesets:simulation_algorithm
+    range: SimulationAlgorithm
+  common_simulation_algorithm:
+    name: common_simulation_algorithm
+    definition_uri: https://w3id.org/valuesets/common_simulation_algorithm
+    description: A frequently used simulation or analysis algorithm
+    from_schema: https://w3id.org/valuesets/computational_modeling/simulation_methods
+    slot_uri: valuesets:common_simulation_algorithm
+    range: CommonSimulationAlgorithm
+  modeling_software:
+    name: modeling_software
+    definition_uri: https://w3id.org/valuesets/modeling_software
+    description: Software used to simulate, analyse, fit or translate a computational
+      model
+    from_schema: https://w3id.org/valuesets/computational_modeling/modeling_software
+    slot_uri: valuesets:modeling_software
+    range: ModelingSoftware
+  modeling_software_role:
+    name: modeling_software_role
+    definition_uri: https://w3id.org/valuesets/modeling_software_role
+    description: The role a piece of software plays in a modeling workflow
+    from_schema: https://w3id.org/valuesets/computational_modeling/modeling_software
+    slot_uri: valuesets:modeling_software_role
+    range: ModelingSoftwareRole
+    multivalued: true
   chemical_identifier_scheme:
     name: chemical_identifier_scheme
     definition_uri: https://w3id.org/valuesets/chemical_identifier_scheme
@@ -89368,7 +92557,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-10-08T14:20:22'
-source_file_size: 4820
-generation_date: '2026-10-08T14:22:02'
+source_file_date: '2026-12-10T05:10:46'
+source_file_size: 5139
+generation_date: '2026-12-10T05:12:30'
 
