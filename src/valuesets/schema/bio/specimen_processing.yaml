@@ -194,7 +194,9 @@ enums:
       PUNCH_BIOPSY:
         description: Sample obtained by punch biopsy
       SWAB:
-        description: Sample collected by swabbing
+        title: collecting specimen with swab
+        description: Collecting a specimen using a swab
+        meaning: OBI:0002600
       VENIPUNCTURE:
         description: Blood sample obtained by venipuncture
         meaning: NCIT:C28221
@@ -212,6 +214,8 @@ enums:
   SpecimenTypeEnum:
     title: Biological Specimen Types
     description: Types of biological specimens used in research
+    comments:
+    - Some mappings identify the specimen itself, while others identify the material sampled.
     status: DRAFT
     contributors:
     - orcid:0000-0002-6601-2165
@@ -227,8 +231,11 @@ enums:
         aliases:
         - Tissue
       BLOOD:
-        description: Whole blood specimen
-        meaning: NCIT:C12434
+        title: Whole blood specimen
+        description: Specimen of whole blood containing both cells and plasma
+        meaning: SNOMED:258580003
+        broad_mappings:
+        - OBI:0000655
         aliases:
         - Blood
       PLASMA:
@@ -269,9 +276,13 @@ enums:
         - cerebrospinal fluid
         - Cerebrospinal Fluid
       SWEAT:
+        title: sweat specimen
         description: Sweat specimen
+        meaning: OBI:0002509
       MUCUS:
-        description: Mucus specimen
+        title: Mucus specimen
+        description: Mucus specimen from any anatomical collection site
+        meaning: SNOMED:258483004
       BONE_MARROW:
         description: Bone marrow specimen
         meaning: NCIT:C12431

@@ -9,6 +9,7 @@ prefixes:
   valuesets: https://w3id.org/valuesets/
   DCMITYPE: http://purl.org/dc/dcmitype/
   FABIO: http://purl.org/spar/fabio/
+  COAR_VERSION: http://purl.org/coar/version/
   SPDX: https://spdx.org/licenses/
   dcterms: http://purl.org/dc/terms/
   ORCID: https://orcid.org/
@@ -178,8 +179,11 @@ enums:
         description: Preprint or unrefereed manuscript
         meaning: FABIO:Preprint
       POSTPRINT:
-        description: Accepted manuscript after peer review
-        meaning: FABIO:Preprint
+        title: AM
+        description: The author's manuscript accepted for publication after peer review. COAR abbreviates accepted manuscript as AM.
+        meaning: COAR_VERSION:c_ab4af688f83e57aa
+        aliases:
+        - accepted manuscript
       PUBLISHED_VERSION:
         title: publication
         description: Final published version
