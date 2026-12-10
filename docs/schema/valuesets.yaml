@@ -16,6 +16,7 @@ imports:
 - investigation
 - bio/go_evidence
 - bio/taxonomy
+- bio/darwin_core_establishment
 - bio/cell_cycle
 - bio/genome_features
 - bio/bio_entities
@@ -70,6 +71,7 @@ imports:
 - physics/states_of_matter
 - physics/particle_physics
 - environmental_health/exposures
+- environmental_health/respiratory_dosimetry
 - geography/geographic_codes
 - data_science/sentiment_analysis
 - data_science/binary_classification
@@ -80,6 +82,7 @@ imports:
 - spatial/spatial_qualifiers
 - earth_science/subsurface
 - earth_science/hydrogeology
+- earth_science/canadian_soil_water
 - earth_science/remote_sensing
 - earth_science/water_resources
 - materials_science/crystal_structures
@@ -2537,6 +2540,196 @@ enums:
         text: VIRUSES
         description: Viruses (not a true kingdom)
         meaning: NCBITaxon:10239
+  DarwinCoreEstablishmentMeans:
+    name: DarwinCoreEstablishmentMeans
+    definition_uri: https://w3id.org/valuesets/DarwinCoreEstablishmentMeans
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Describes whether modern human activity accounts for a taxon's presence.
+      Use the case-sensitive string for dwc:establishmentMeans and the expanded meaning
+      IRI for dwciri:establishmentMeans.
+    title: Darwin Core Establishment Means
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    source: http://rs.tdwg.org/dwc/doc/em/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/em/
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    enum_uri: dwcem:e
+    permissible_values:
+      native:
+        text: native
+        description: The taxon occurs within its natural range, as understood from
+          the area's biogeographic history.
+        meaning: dwcem:e001
+        title: native (indigenous)
+      nativeReintroduced:
+        text: nativeReintroduced
+        description: People returned the taxon to a part of its natural range where
+          it had died out.
+        meaning: dwcem:e002
+        title: 'native: reintroduced'
+      introduced:
+        text: introduced
+        description: Human activity brought the taxon beyond its natural range, deliberately
+          or inadvertently.
+        meaning: dwcem:e003
+        title: introduced (alien, exotic, non-native, nonindigenous)
+      introducedAssistedColonisation:
+        text: introducedAssistedColonisation
+        description: People moved the taxon outside its natural range to establish
+          a self-sustaining wild population.
+        meaning: dwcem:e004
+        title: 'introduced: assisted colonisation'
+      vagrant:
+        text: vagrant
+        description: The taxon occurs temporarily far beyond the area where it normally
+          lives or migrates.
+        meaning: dwcem:e005
+        title: vagrant (casual)
+      uncertain:
+        text: uncertain
+        description: Available evidence leaves the origin of the taxon's presence
+          in the area unresolved.
+        meaning: dwcem:e006
+        title: uncertain (unknown, cryptogenic)
+      nativeEndemic:
+        text: nativeEndemic
+        description: The taxon's entire natural distribution lies within the geographic
+          area in question.
+        meaning: dwcem:e007
+        title: 'native: endemic'
+  DarwinCoreDegreeOfEstablishment:
+    name: DarwinCoreDegreeOfEstablishment
+    definition_uri: https://w3id.org/valuesets/DarwinCoreDegreeOfEstablishment
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Describes survival, reproduction and spread. Use the case-sensitive
+      string for dwc:degreeOfEstablishment and the expanded meaning IRI for dwciri:degreeOfEstablishment.
+      The blackburn_category annotation gives the corresponding invasion-framework
+      category.
+    title: Darwin Core Degree of Establishment
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    source: http://rs.tdwg.org/dwc/doc/doe/2026-10-13
+    see_also:
+    - https://dwc.tdwg.org/doe/
+    - https://doi.org/10.1016/j.tree.2011.03.023
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    enum_uri: dwcdoe:d
+    permissible_values:
+      native:
+        text: native
+        description: The individuals remain within their native range.
+        meaning: dwcdoe:d001
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: A
+        title: native (category A)
+      captive:
+        text: captive
+        description: Individuals are held in captivity or quarantine with measures
+          to prevent escape of individuals or propagules.
+        meaning: dwcdoe:d002
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B1
+        title: captive (category B1)
+      cultivated:
+        text: cultivated
+        description: Individuals grow under cultivation, with little or no containment
+          to prevent dispersal.
+        meaning: dwcdoe:d003
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B2
+        title: cultivated (category B2)
+      released:
+        text: released
+        description: People have released individuals directly into a new environment.
+        meaning: dwcdoe:d004
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: B3
+        title: released (category B3)
+      failing:
+        text: failing
+        description: Released individuals cannot persist for a significant time outside
+          captivity or cultivation.
+        meaning: dwcdoe:d005
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C0
+        title: failing (category C0)
+      casual:
+        text: casual
+        description: Individuals persist outside captivity or cultivation without
+          reproducing.
+        meaning: dwcdoe:d006
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C1
+        title: casual (category C1)
+      reproducing:
+        text: reproducing
+        description: Individuals reproduce outside captivity or cultivation, but reproduction
+          cannot sustain the population.
+        meaning: dwcdoe:d007
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C2
+        title: reproducing (category C2)
+      established:
+        text: established
+        description: Reproduction sustains the population outside captivity or cultivation
+          at the introduction site.
+        meaning: dwcdoe:d008
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: C3
+        title: established (category C3)
+      colonising:
+        text: colonising
+        description: The population sustains itself, and individuals survive a significant
+          distance from the introduction site.
+        meaning: dwcdoe:d009
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: D1
+        title: colonising (category D1)
+      invasive:
+        text: invasive
+        description: The population sustains itself, and individuals both survive
+          and reproduce far from the introduction site.
+        meaning: dwcdoe:d010
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: D2
+        title: invasive (category D2)
+      widespreadInvasive:
+        text: widespreadInvasive
+        description: Individuals disperse, survive and reproduce across multiple sites,
+          habitats and regions. Reserve this category for the highest degree of encroachment.
+        meaning: dwcdoe:d011
+        annotations:
+          blackburn_category:
+            tag: blackburn_category
+            value: E
+        title: widespread invasive (category E)
   CellCyclePhase:
     name: CellCyclePhase
     definition_uri: https://w3id.org/valuesets/CellCyclePhase
@@ -9231,8 +9424,12 @@ enums:
         meaning: FABIO:Preprint
       POSTPRINT:
         text: POSTPRINT
-        description: Accepted manuscript after peer review
-        meaning: FABIO:Preprint
+        description: The author's manuscript accepted for publication after peer review.
+          COAR abbreviates accepted manuscript as AM.
+        meaning: COAR_VERSION:c_ab4af688f83e57aa
+        title: AM
+        aliases:
+        - accepted manuscript
       PUBLISHED_VERSION:
         text: PUBLISHED_VERSION
         description: Final published version
@@ -23987,7 +24184,9 @@ enums:
         description: Sample obtained by punch biopsy
       SWAB:
         text: SWAB
-        description: Sample collected by swabbing
+        description: Collecting a specimen using a swab
+        meaning: OBI:0002600
+        title: collecting specimen with swab
       VENIPUNCTURE:
         text: VENIPUNCTURE
         description: Blood sample obtained by venipuncture
@@ -24011,6 +24210,9 @@ enums:
     - valuesets_meta:ValueSetEnumDefinition
     description: Types of biological specimens used in research
     title: Biological Specimen Types
+    comments:
+    - Some mappings identify the specimen itself, while others identify the material
+      sampled.
     from_schema: https://w3id.org/valuesets/bio/specimen_processing
     see_also:
     - https://nf-osi.github.io/nf-metadata-dictionary/
@@ -24027,10 +24229,13 @@ enums:
         - Tissue
       BLOOD:
         text: BLOOD
-        description: Whole blood specimen
-        meaning: NCIT:C12434
+        description: Specimen of whole blood containing both cells and plasma
+        meaning: SNOMED:258580003
+        title: Whole blood specimen
         aliases:
         - Blood
+        broad_mappings:
+        - OBI:0000655
       PLASMA:
         text: PLASMA
         description: Blood plasma specimen
@@ -24078,9 +24283,13 @@ enums:
       SWEAT:
         text: SWEAT
         description: Sweat specimen
+        meaning: OBI:0002509
+        title: sweat specimen
       MUCUS:
         text: MUCUS
-        description: Mucus specimen
+        description: Mucus specimen from any anatomical collection site
+        meaning: SNOMED:258483004
+        title: Mucus specimen
       BONE_MARROW:
         text: BONE_MARROW
         description: Bone marrow specimen
@@ -24774,12 +24983,14 @@ enums:
     title: Data Use Permissions
     from_schema: https://w3id.org/valuesets/data/data_use
     see_also:
-    - https://github.com/EBISPOT/DUO
-    - https://www.ga4gh.org/
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
     contributors:
     - orcid:0000-0002-6601-2165
     - https://github.com/anthropics/claude-code
     status: DRAFT
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
     permissible_values:
       GRU:
         text: GRU
@@ -24787,6 +24998,7 @@ enums:
           health/medical/biomedical, fundamental biology, population origins, statistical
           methods development, and social-sciences research.
         meaning: DUO:0000042
+        title: general research use
         aliases:
         - general research use
       HMB:
@@ -24794,6 +25006,7 @@ enums:
         description: Health/medical/biomedical research only - does not include study
           of population origins or ancestry.
         meaning: DUO:0000006
+        title: health or medical or biomedical research
         aliases:
         - health or medical or biomedical research
       DS:
@@ -24801,12 +25014,33 @@ enums:
         description: Disease-specific research - use allowed only for research related
           to specified disease(s). Should be coupled with disease ontology term.
         meaning: DUO:0000007
+        title: disease specific research
+        comments:
+        - DUO recommends identifying the disease with MONDO. Other disease vocabularies
+          may require mapping before comparing requests.
         aliases:
         - disease specific research
+      NRES:
+        text: NRES
+        description: This data use permission indicates there is no restriction on
+          use.
+        meaning: DUO:0000004
+        title: no restriction
+        comments:
+        - DUO editors note that access can still be limited to researchers. Record
+          dataset access rights separately.
+      POA:
+        text: POA
+        description: This data use permission indicates that use of the data is limited
+          to the study of population origins or ancestry.
+        meaning: DUO:0000011
+        title: population origins or ancestry research only
       NO_RESTRICTION:
         text: NO_RESTRICTION
         description: No restriction on use of the data.
         meaning: DUO:0000004
+        title: no restriction
+        deprecated: Use data_use_permission NRES.
         aliases:
         - no restriction
   DataUseModifierEnum:
@@ -24819,31 +25053,29 @@ enums:
     title: Data Use Modifiers
     from_schema: https://w3id.org/valuesets/data/data_use
     see_also:
-    - https://github.com/EBISPOT/DUO
-    - https://www.ga4gh.org/
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.csv
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
     contributors:
     - orcid:0000-0002-6601-2165
     - https://github.com/anthropics/claude-code
     status: DRAFT
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
     permissible_values:
       NPUNCU:
         text: NPUNCU
         description: Not-for-profit use only - use limited to not-for-profit organizations
           and non-commercial use.
         meaning: DUO:0000018
+        title: not for profit, non commercial use only
         aliases:
         - not for profit, non commercial use only
-      NPO:
-        text: NPO
-        description: Use limited to not-for-profit organizations only.
-        meaning: DUO:0000045
-        aliases:
-        - not for profit organisation use only
       NCU:
         text: NCU
         description: Non-commercial use only - data can be used by commercial organizations
           for research but not commercial purposes.
         meaning: DUO:0000046
+        title: non-commercial use only
         aliases:
         - non-commercial use only
       IRB:
@@ -24851,26 +25083,347 @@ enums:
         description: Ethics approval required - requestor must provide documentation
           of local IRB/ERB approval.
         meaning: DUO:0000021
+        title: ethics approval required
         aliases:
         - ethics approval required
       NRES:
         text: NRES
         description: No restriction on data use.
         meaning: DUO:0000004
+        title: no restriction
+        deprecated: Move to data_use_permission NRES after reconciling any existing
+          permission.
         aliases:
         - no restriction
       NMDS:
         text: NMDS
         description: No general methods research - does not allow methods development.
         meaning: DUO:0000015
+        title: no general methods research
         aliases:
         - no general methods research
       RS:
         text: RS
         description: Research-specific restrictions apply.
         meaning: DUO:0000012
+        title: research specific restrictions
         aliases:
         - research specific restrictions
+      PUB:
+        text: PUB
+        description: This data use modifier indicates that requestor agrees to make
+          results of studies using the data available to the larger scientific community.
+        meaning: DUO:0000019
+        title: publication required
+      US:
+        text: US
+        description: This data use modifier indicates that use is limited to use by
+          approved users.
+        meaning: DUO:0000026
+        title: user specific restriction
+      NPOA:
+        text: NPOA
+        description: This data use modifier indicates use for purposes of population,
+          origin, or ancestry research is prohibited.
+        meaning: DUO:00000044
+        title: population origins or ancestry research prohibited
+        comments:
+        - The released OWL class IRI ends in DUO_00000044. Its oboInOwl:id annotation
+          and the CSV give DUO:0000044.
+      COL:
+        text: COL
+        description: This data use modifier indicates that the requestor must agree
+          to collaboration with the primary study investigator(s).
+        meaning: DUO:0000020
+        title: collaboration required
+        comments:
+        - Identify the primary investigator(s) for collaboration.
+      TS:
+        text: TS
+        description: This data use modifier indicates that use is approved for a specific
+          number of months.
+        meaning: DUO:0000025
+        title: time limit on use
+        comments:
+        - Specify the approved duration in whole months.
+      NPU:
+        text: NPU
+        description: This data use modifier indicates that use of the data is limited
+          to not-for-profit organizations.
+        meaning: DUO:0000045
+        title: not for profit organisation use only
+      MOR:
+        text: MOR
+        description: This data use modifier indicates that requestor agrees not to
+          publish results of studies until a specific date.
+        meaning: DUO:0000024
+        title: publication moratorium
+        comments:
+        - Supply the publication moratorium end date in ISO 8601 format.
+      GSO:
+        text: GSO
+        description: This data use modifier indicates that use is limited to genetic
+          studies only (i.e., studies that include genotype research alone or both
+          genotype and phenotype research, but not phenotype research exclusively)
+        meaning: DUO:0000016
+        title: genetic studies only
+      RTN:
+        text: RTN
+        description: This data use modifier indicates that the requestor must return
+          derived/enriched data to the database/resource.
+        meaning: DUO:0000029
+        title: return to database or resource
+      CC:
+        text: CC
+        description: This data use modifier indicates that use is allowed for clinical
+          use and care.
+        meaning: DUO:0000043
+        title: clinical care use
+      IS:
+        text: IS
+        description: This data use modifier indicates that use is limited to use within
+          an approved institution.
+        meaning: DUO:0000028
+        title: institution specific restriction
+      GS:
+        text: GS
+        description: This data use modifier indicates that use is limited to within
+          a specific geographic region.
+        meaning: DUO:0000022
+        title: geographical restriction
+        comments:
+        - Specify the region with a geographic ontology term.
+      PS:
+        text: PS
+        description: This data use modifier indicates that use is limited to use within
+          an approved project.
+        meaning: DUO:0000027
+        title: project specific restriction
+      NPO:
+        text: NPO
+        description: Use limited to not-for-profit organizations only.
+        meaning: DUO:0000045
+        title: not for profit organisation use only
+        deprecated: Use data_use_modifier NPU.
+        aliases:
+        - not for profit organisation use only
+  DuoResearchPurposeEnum:
+    name: DuoResearchPurposeEnum
+    definition_uri: https://w3id.org/valuesets/DuoResearchPurposeEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: DUO classes describing an investigation under OBI:0000066, including
+      biomedical research and its subclasses. The keys are local names derived from
+      the OWL labels.
+    title: DUO Research Purposes
+    comments:
+    - DUO marks all ten definitions as ICBO 2018 placeholders. They have no consent-code
+      shorthands in the release CSV.
+    from_schema: https://w3id.org/valuesets/data/data_use
+    see_also:
+    - https://github.com/EBISPOT/DUO/blob/v2021-02-23/duo.owl
+    status: DRAFT
+    code_set: http://purl.obolibrary.org/obo/duo.owl
+    code_set_version: '2021-02-23'
+    permissible_values:
+      METHOD_DEVELOPMENT:
+        text: METHOD_DEVELOPMENT
+        description: An investigation concerning development of methods, algorithms,
+          software or analytical tools.
+        meaning: DUO:0000031
+        title: method development
+      POPULATION_RESEARCH:
+        text: POPULATION_RESEARCH
+        description: An investigation concerning a specific population group.
+        meaning: DUO:0000032
+        title: population research
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      ANCESTRY_RESEARCH:
+        text: ANCESTRY_RESEARCH
+        description: An investigation concerning ancestry or population origins.
+        meaning: DUO:0000033
+        title: ancestry research
+      AGE_CATEGORY_RESEARCH:
+        text: AGE_CATEGORY_RESEARCH
+        description: An investigation concerning specific age categories.
+        meaning: DUO:0000034
+        title: age category research
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      GENDER_CATEGORY_RESEARCH:
+        text: GENDER_CATEGORY_RESEARCH
+        description: An investigation concerning specific gender categories.
+        meaning: DUO:0000035
+        title: gender category research
+        comments:
+        - Pair with an ontology term identifying the population under study.
+      RESEARCH_CONTROL:
+        text: RESEARCH_CONTROL
+        description: An investigation concerning use of data as reference or control
+          material.
+        meaning: DUO:0000036
+        title: research control
+      BIOMEDICAL_RESEARCH:
+        text: BIOMEDICAL_RESEARCH
+        description: An investigation concerning health, medical, or biomedical research.
+        meaning: DUO:0000037
+        title: biomedical research
+      GENETIC_RESEARCH:
+        text: GENETIC_RESEARCH
+        description: Biomedical research concerning genetics (i.e., the study of genes,
+          genetic variations and heredity).
+        meaning: DUO:0000038
+        is_a: BIOMEDICAL_RESEARCH
+        title: genetic research
+      DRUG_DEVELOPMENT_RESEARCH:
+        text: DRUG_DEVELOPMENT_RESEARCH
+        description: Biomedical research concerning drug development.
+        meaning: DUO:0000039
+        is_a: BIOMEDICAL_RESEARCH
+        title: drug development research
+      DISEASE_CATEGORY_RESEARCH:
+        text: DISEASE_CATEGORY_RESEARCH
+        description: Biomedical research concerning specific diseases.
+        meaning: DUO:0000040
+        is_a: BIOMEDICAL_RESEARCH
+        title: disease category research
+  Hl7ResearchPurposeEnum:
+    name: Hl7ResearchPurposeEnum
+    definition_uri: https://w3id.org/valuesets/Hl7ResearchPurposeEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: The HRESCH branch of HL7 v3 ActReason, including HRESCH itself. This
+      snapshot supplies the codes for LinkML validators and Python enums.
+    title: HL7 Healthcare Research Purposes
+    from_schema: https://w3id.org/valuesets/data/data_use
+    see_also:
+    - https://linkml.github.io/valuesets/terminology/ValueSet-healthcare-research.json
+    - https://terminology.hl7.org/7.0.0/CodeSystem-v3-ActReason.json
+    - https://terminology.hl7.org/7.0.0/ValueSet-v3-PurposeOfUse.json
+    status: DRAFT
+    code_set: http://terminology.hl7.org/CodeSystem/v3-ActReason
+    code_set_version: 3.1.0
+    permissible_values:
+      HRESCH:
+        text: HRESCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge. Use of the data
+          iincludes basic and applied research such as biomedical, population origin
+          or ancestry, translational research, and disease, discipline, specialty
+          specific healthcare research and clinical trial research.
+        meaning: ActReason:HRESCH
+        title: healthcare research
+      BIORCH:
+        text: BIORCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge. Use of the data
+          must be related to specified biomedical basic or applied research. For example,
+          research on rare plants to determine whether biologic properties may be
+          useful for pharmaceutical development. May be used in combination with clinical
+          trial and other healthcare research purposes of use.
+        meaning: ActReason:BIORCH
+        is_a: HRESCH
+        title: biomedical research
+        comments:
+        - Both describe biomedical research. HL7 specifically describes operations
+          on information for that purpose.
+        close_mappings:
+        - DUO:0000037
+      CLINTRCH:
+        text: CLINTRCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations in accordance with clinical trial protocols to
+          obtain health care knowledge.
+        meaning: ActReason:CLINTRCH
+        is_a: HRESCH
+        title: clinical trial research
+      CLINTRCHNPC:
+        text: CLINTRCHNPC
+        description: To perform one or more operations on information for conducting
+          scientific investigations in accordance with clinical trial protocols to
+          obtain health care knowledge without provision of patient care. May be post-coordinated
+          or used with other purposes of use such as disease, discipline, specialty,
+          population origins or ancestry, translational healthcare research. For example,
+          a clinical trial conducted on laboratory specimens collected from a specified
+          patient population.
+        meaning: ActReason:CLINTRCHNPC
+        is_a: CLINTRCH
+        title: clinical trial research without patient care
+      CLINTRCHPC:
+        text: CLINTRCHPC
+        description: To perform one or more operations on information for conducting
+          scientific investigations with patient care in accordance with clinical
+          trial protocols to obtain health care knowledge. May be post-coordinated
+          or used with other purposes of use such as disease, discipline, specialty,
+          population origins or ancestry, translational healthcare research. For example,
+          an "off-label" drug used for cancer therapy administer to a specified patient
+          population.
+        meaning: ActReason:CLINTRCHPC
+        is_a: CLINTRCH
+        title: clinical trial research with patient care
+      PRECLINTRCH:
+        text: PRECLINTRCH
+        description: To perform one or more operations on information in preparation
+          for conducting scientific investigation to obtain health care knowledge,
+          such as research on animals or review of patient health records, to determine
+          the feasibility of a clinical trial study; assist with protocol design;
+          or in preparation for institutional review board or ethics committee approval
+          process. May be post-coordinated or used with other purposes of use such
+          as disease, discipline, specialty, population origins or ancestry, translational
+          healthcare research.
+        meaning: ActReason:PRECLINTRCH
+        is_a: CLINTRCH
+        title: preclinical trial research
+      DSRCH:
+        text: DSRCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge. Use of the data
+          must be related to specified conditions, diagnosis, or disease healthcare
+          research. For example, conducting cancer research by testing reaction of
+          tumor cells to certain biologics. May be used in combination with clinical
+          trial and other healthcare research purposes of use.
+        meaning: ActReason:DSRCH
+        is_a: HRESCH
+        title: disease specific healthcare research
+        comments:
+        - Both identify disease-focused research. Disease identity must be recorded
+          separately to evaluate a DS permission.
+        close_mappings:
+        - DUO:0000040
+      POARCH:
+        text: POARCH
+        description: To perform one or more operations on information, including genealogical
+          pedigrees, historical records, surveys, family health data, health records,
+          and genetic information, for conducting scientific investigations to obtain
+          health care knowledge. Use of the data must be related to population origins
+          and/or ancestry healthcare research. For example, gathering genetic specimens
+          from a specific population in order to determine the ancestry and population
+          origins of that group. May be used in combination with clinical trial and
+          other healthcare research purposes of use.
+        meaning: ActReason:POARCH
+        is_a: HRESCH
+        title: population origins or ancestry healthcare research
+        comments:
+        - Both cover population origins and ancestry. HL7 specifies a healthcare research
+          context.
+        close_mappings:
+        - DUO:0000033
+      TRANSRCH:
+        text: TRANSRCH
+        description: To perform one or more operations on information for conducting
+          scientific investigations to obtain health care knowledge related to evidence
+          based medicine during the course of providing healthcare treatment. Sometimes
+          referred to as "bench to bedside", which is the iterative feedback loop
+          between healthcare research and clinical trials with input from information
+          collected in the course of routine provision of healthcare. For example,
+          by extending a patient encounter to conduct a survey related to a research
+          topic such as attitudes about use of a wellness device that a patient agreed
+          to use. May be used in combination with clinical trial and other healthcare
+          research purposes of use.
+        meaning: ActReason:TRANSRCH
+        is_a: HRESCH
+        title: translational healthcare research
   MimeType:
     name: MimeType
     definition_uri: https://w3id.org/valuesets/MimeType
@@ -27649,6 +28202,106 @@ enums:
         title: exposure to weather
         exact_mappings:
         - NCIT:C170964
+  RespiratoryDosimetryReportingLevelEnum:
+    name: RespiratoryDosimetryReportingLevelEnum
+    definition_uri: https://w3id.org/valuesets/RespiratoryDosimetryReportingLevelEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: Grouping of a reported respiratory deposition or dosimetry measurement.
+    title: Respiratory Dosimetry Reporting Level
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      INDIVIDUAL:
+        text: INDIVIDUAL
+        description: One result for the modeled individual as a whole.
+        title: individual
+      LOBE:
+        text: LOBE
+        description: A separate result for each lung lobe.
+        title: lobe
+      RESPIRATORY_REGION:
+        text: RESPIRATORY_REGION
+        description: A separate result for each region of the respiratory tract.
+        title: respiratory region
+      AIRWAY_GENERATION:
+        text: AIRWAY_GENERATION
+        description: A result grouped by branching generation of the airway tree.
+        title: airway generation
+      INDIVIDUAL_AIRWAY:
+        text: INDIVIDUAL_AIRWAY
+        description: A separate result for each individual airway.
+        title: individual airway
+  InhalationRouteDetailEnum:
+    name: InhalationRouteDetailEnum
+    definition_uri: https://w3id.org/valuesets/InhalationRouteDetailEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: Route by which inhaled air enters the respiratory tract.
+    title: Inhalation Route Detail
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      NASAL:
+        text: NASAL
+        description: Inhaled air enters through the nose only.
+        title: nasal
+      ORAL:
+        text: ORAL
+        description: Inhaled air enters through the mouth only.
+        title: oral
+      ORONASAL:
+        text: ORONASAL
+        description: Inhaled air enters through both the nose and the mouth.
+        title: oronasal
+      ENDOTRACHEAL:
+        text: ENDOTRACHEAL
+        description: Inhaled air enters the trachea through an endotracheal tube.
+        title: endotracheal
+  AirwayPathModelTypeEnum:
+    name: AirwayPathModelTypeEnum
+    definition_uri: https://w3id.org/valuesets/AirwayPathModelTypeEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinitionWithSource
+    annotations:
+      source_version:
+        tag: source_version
+        value: MPPD v3.04
+    description: How the model represents airway paths when calculating particle deposition.
+    title: Airway Path Model Type
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    source: https://www.ara.com/mppd/
+    contributors:
+    - https://github.com/cmungall
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      SINGLE_PATH:
+        text: SINGLE_PATH
+        description: Represents each airway generation by a typical path for the deposition
+          calculation.
+        title: single-path
+      MULTIPLE_PATH:
+        text: MULTIPLE_PATH
+        description: Calculates deposition separately for every airway in the modeled
+          lung.
+        title: multiple-path
   CountryCodeISO2Enum:
     name: CountryCodeISO2Enum
     definition_uri: https://w3id.org/valuesets/CountryCodeISO2Enum
@@ -31133,6 +31786,116 @@ enums:
           or direct use
         broad_mappings:
         - ENVO:01000002
+  CanadianSoilDrainageClass:
+    name: CanadianSoilDrainageClass
+    definition_uri: https://w3id.org/valuesets/CanadianSoilDrainageClass
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    annotations:
+      source_field:
+        tag: source_field
+        value: DRAINAGE
+      source_version:
+        tag: source_version
+        value: Soil Name Table v2 (2013-06-25)
+    description: Rate at which a soil profile loses water relative to its supply.
+      The Soil Name Table uses different codes for these classes than Soil Landscapes
+      of Canada version 1.0.
+    title: Canadian Soil Drainage Class
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    source: https://sis.agr.gc.ca/cansis/nsdb/soil/v2/snt/drainage.html
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      VR:
+        text: VR
+        description: Water drains very rapidly relative to supply. The control section
+          usually stores less than 2.5 cm of available water.
+        title: Very rapidly drained
+      R:
+        text: R
+        description: Water drains rapidly. The control section typically stores 2.5
+          to 4 cm of available water.
+        title: Rapidly drained
+      W:
+        text: W
+        description: Water drains readily. The control section typically stores 4
+          to 5 cm of available water.
+        title: Well drained
+      MW:
+        text: MW
+        description: Restricted permeability, a shallow water table or a low gradient
+          slows drainage. Typical water storage is 5 to 6 cm.
+        title: Moderately well drained
+      I:
+        text: I
+        description: Slow water removal keeps the profile wet for a significant part
+          of the growing season.
+        title: Imperfectly drained
+      P:
+        text: P
+        description: The profile stays wet through much of the unfrozen period, often
+          with inputs from groundwater or subsurface flow.
+        title: Poorly drained
+      VP:
+        text: VP
+        description: The water table stays at or on the surface for most of the unfrozen
+          period.
+        title: Very poorly drained
+      '-':
+        text: '-'
+        description: The material, such as rock or ice, has no applicable soil drainage
+          class.
+        title: Not applicable
+  CanadianSoilWaterTableClass:
+    name: CanadianSoilWaterTableClass
+    definition_uri: https://w3id.org/valuesets/CanadianSoilWaterTableClass
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    annotations:
+      source_field:
+        tag: source_field
+        value: WATERTBL
+      source_version:
+        tag: source_version
+        value: Soil Name Table v2 (2013-06-25)
+    description: Presence and timing of a water table at a depth of 100 cm in the
+      soil profile. A present water table can have an unspecified period. The table
+      also assigns separate codes to an absent water table and an inapplicable field.
+    title: Canadian Soil Water Table Characteristics
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    source: https://sis.agr.gc.ca/cansis/nsdb/soil/v2/snt/watertbl.html
+    contributors:
+    - https://github.com/ddooley
+    - https://github.com/openai/codex
+    status: DRAFT
+    permissible_values:
+      YB:
+        text: YB
+        description: The water table is present year-round.
+        title: Always
+      YG:
+        text: YG
+        description: The water table is present during the growing season.
+        title: Growing season
+      YN:
+        text: YN
+        description: The water table is present outside the growing season.
+        title: Non growing season
+      YU:
+        text: YU
+        description: A water table is present, with its period of occurrence unspecified.
+        title: Unspecified period
+      'NO':
+        text: 'NO'
+        description: A water table is absent at this depth throughout the year.
+        title: Never
+      '-':
+        text: '-'
+        description: The water table field does not apply to this record.
+        title: Not applicable
   RemoteSensingPlatformType:
     name: RemoteSensingPlatformType
     definition_uri: https://w3id.org/valuesets/RemoteSensingPlatformType
@@ -84625,6 +85388,25 @@ slots:
     from_schema: https://w3id.org/valuesets/bio/taxonomy
     slot_uri: valuesets:biological_kingdom
     range: BiologicalKingdom
+  establishment_means:
+    name: establishment_means
+    definition_uri: https://w3id.org/valuesets/establishment_means
+    description: How a taxon came to occur at the recorded place and time.
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    mappings:
+    - dwc:establishmentMeans
+    slot_uri: dwc:establishmentMeans
+    range: DarwinCoreEstablishmentMeans
+  degree_of_establishment:
+    name: degree_of_establishment
+    definition_uri: https://w3id.org/valuesets/degree_of_establishment
+    description: Extent of survival, reproduction and spread at the recorded place
+      and time.
+    from_schema: https://w3id.org/valuesets/bio/darwin_core_establishment
+    mappings:
+    - dwc:degreeOfEstablishment
+    slot_uri: dwc:degreeOfEstablishment
+    range: DarwinCoreDegreeOfEstablishment
   cell_cycle_phase:
     name: cell_cycle_phase
     definition_uri: https://w3id.org/valuesets/cell_cycle_phase
@@ -86213,6 +86995,20 @@ slots:
     from_schema: https://w3id.org/valuesets/data/data_use
     slot_uri: valuesets:data_use_modifier
     range: DataUseModifierEnum
+  duo_research_purpose:
+    name: duo_research_purpose
+    definition_uri: https://w3id.org/valuesets/duo_research_purpose
+    description: Kind of investigation described by a researcher
+    from_schema: https://w3id.org/valuesets/data/data_use
+    slot_uri: valuesets:duo_research_purpose
+    range: DuoResearchPurposeEnum
+  hl7_research_purpose:
+    name: hl7_research_purpose
+    definition_uri: https://w3id.org/valuesets/hl7_research_purpose
+    description: HL7 purpose for performing operations on health information
+    from_schema: https://w3id.org/valuesets/data/data_use
+    slot_uri: valuesets:hl7_research_purpose
+    range: Hl7ResearchPurposeEnum
   mime:
     name: mime
     definition_uri: https://w3id.org/valuesets/mime
@@ -86416,6 +87212,27 @@ slots:
     from_schema: https://w3id.org/valuesets/environmental-health/exposures
     slot_uri: valuesets:hhear_exposure_assessed
     range: HHEARExposureAssessedEnum
+  respiratory_dosimetry_reporting_level:
+    name: respiratory_dosimetry_reporting_level
+    definition_uri: https://w3id.org/valuesets/respiratory_dosimetry_reporting_level
+    description: Level at which a respiratory dosimetry measurement is reported.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:respiratory_dosimetry_reporting_level
+    range: RespiratoryDosimetryReportingLevelEnum
+  inhalation_route_detail:
+    name: inhalation_route_detail
+    definition_uri: https://w3id.org/valuesets/inhalation_route_detail
+    description: Breathing route for an exposure recorded as ExposureRouteEnum.INHALATION.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:inhalation_route_detail
+    range: InhalationRouteDetailEnum
+  airway_path_model_type:
+    name: airway_path_model_type
+    definition_uri: https://w3id.org/valuesets/airway_path_model_type
+    description: Method the model uses to represent paths through the airways.
+    from_schema: https://w3id.org/valuesets/environmental_health/respiratory_dosimetry
+    slot_uri: valuesets:airway_path_model_type
+    range: AirwayPathModelTypeEnum
   country_code_iso2:
     name: country_code_iso2
     definition_uri: https://w3id.org/valuesets/country_code_iso2
@@ -86717,6 +87534,20 @@ slots:
     from_schema: https://w3id.org/valuesets/earth_science/hydrogeology
     slot_uri: valuesets:hydrogeology_well_type
     range: HydrogeologyWellType
+  canadian_soil_drainage:
+    name: canadian_soil_drainage
+    definition_uri: https://w3id.org/valuesets/canadian_soil_drainage
+    description: Code from the DRAINAGE field of the NSDB Soil Name Table.
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    slot_uri: valuesets:canadian_soil_drainage
+    range: CanadianSoilDrainageClass
+  canadian_soil_water_table:
+    name: canadian_soil_water_table
+    definition_uri: https://w3id.org/valuesets/canadian_soil_water_table
+    description: Code from the WATERTBL field of the NSDB Soil Name Table.
+    from_schema: https://w3id.org/valuesets/earth_science/canadian_soil_water
+    slot_uri: valuesets:canadian_soil_water_table
+    range: CanadianSoilWaterTableClass
   remote_sensing_platform_type:
     name: remote_sensing_platform_type
     definition_uri: https://w3id.org/valuesets/remote_sensing_platform_type
@@ -89368,7 +90199,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-10-08T14:20:22'
-source_file_size: 4820
-generation_date: '2026-10-08T14:22:02'
+source_file_date: '2026-12-10T00:19:20'
+source_file_size: 4933
+generation_date: '2026-12-10T00:21:06'
 

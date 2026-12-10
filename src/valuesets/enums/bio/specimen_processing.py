@@ -90,7 +90,7 @@ SpecimenCollectionMethodEnum._metadata = {
     "FINE_NEEDLE_ASPIRATE": {'description': 'Sample obtained by fine needle aspiration', 'meaning': 'NCIT:C15361', 'aliases': ['FNA', 'Fine-Needle Aspiration']},
     "CORE_NEEDLE_BIOPSY": {'description': 'Sample obtained by core needle biopsy', 'meaning': 'NCIT:C15190', 'aliases': ['Needle Biopsy']},
     "PUNCH_BIOPSY": {'description': 'Sample obtained by punch biopsy'},
-    "SWAB": {'description': 'Sample collected by swabbing'},
+    "SWAB": {'description': 'Collecting a specimen using a swab', 'meaning': 'OBI:0002600'},
     "VENIPUNCTURE": {'description': 'Blood sample obtained by venipuncture', 'meaning': 'NCIT:C28221', 'aliases': ['Phlebotomy']},
     "LUMBAR_PUNCTURE": {'description': 'CSF sample obtained by lumbar puncture', 'meaning': 'NCIT:C15327', 'aliases': ['spinal tap', 'Lumbar Puncture']},
     "LAVAGE": {'description': 'Sample obtained by lavage (washing)'},
@@ -125,7 +125,7 @@ class SpecimenTypeEnum(RichEnum):
 # Set metadata after class creation
 SpecimenTypeEnum._metadata = {
     "TISSUE": {'description': 'Solid tissue specimen', 'meaning': 'NCIT:C12801', 'aliases': ['Tissue']},
-    "BLOOD": {'description': 'Whole blood specimen', 'meaning': 'NCIT:C12434', 'aliases': ['Blood']},
+    "BLOOD": {'description': 'Specimen of whole blood containing both cells and plasma', 'meaning': 'SNOMED:258580003', 'aliases': ['Blood']},
     "PLASMA": {'description': 'Blood plasma specimen', 'meaning': 'NCIT:C13356', 'aliases': ['Plasma']},
     "SERUM": {'description': 'Blood serum specimen', 'meaning': 'NCIT:C13325', 'aliases': ['Serum']},
     "BUFFY_COAT": {'description': 'Leukocyte-enriched blood fraction', 'meaning': 'NCIT:C84507', 'aliases': ['Buffy Coat']},
@@ -133,8 +133,8 @@ SpecimenTypeEnum._metadata = {
     "SALIVA": {'description': 'Saliva specimen', 'meaning': 'NCIT:C13275', 'aliases': ['Saliva']},
     "STOOL": {'description': 'Stool/fecal specimen', 'meaning': 'NCIT:C13234', 'aliases': ['Feces', 'fecal']},
     "CSF": {'description': 'Cerebrospinal fluid specimen', 'meaning': 'NCIT:C12692', 'aliases': ['cerebrospinal fluid', 'Cerebrospinal Fluid']},
-    "SWEAT": {'description': 'Sweat specimen'},
-    "MUCUS": {'description': 'Mucus specimen'},
+    "SWEAT": {'description': 'Sweat specimen', 'meaning': 'OBI:0002509'},
+    "MUCUS": {'description': 'Mucus specimen from any anatomical collection site', 'meaning': 'SNOMED:258483004'},
     "BONE_MARROW": {'description': 'Bone marrow specimen', 'meaning': 'NCIT:C12431', 'aliases': ['Bone Marrow']},
     "PRIMARY_TUMOR": {'description': 'Primary tumor tissue specimen', 'meaning': 'NCIT:C8509', 'aliases': ['Primary Neoplasm']},
     "METASTATIC_TUMOR": {'description': 'Metastatic tumor tissue specimen', 'meaning': 'NCIT:C3261', 'aliases': ['Metastatic Neoplasm']},

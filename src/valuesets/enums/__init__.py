@@ -33,6 +33,7 @@ from .bio.biosafety import BiosafetyLevelEnum
 from .bio.cell_cycle import CellCyclePhase, MitoticPhase, CellCycleCheckpoint, MeioticPhase, CellCycleRegulator, CellProliferationState, DNADamageResponse
 from .bio.cell_free_expression import CellFreeExpressionSystemEnum, CellFreeReactionFormatEnum, EnergyRegenerationSubstrateEnum, CellFreeApplicationEnum
 from .bio.currency_chemicals import CurrencyChemical
+from .bio.darwin_core_establishment import DarwinCoreEstablishmentMeans, DarwinCoreDegreeOfEstablishment
 from .bio.developmental_stages import HumanDevelopmentalStage, MouseDevelopmentalStage, HumanAgeGroupEnum, MousePostnatalAgeGroupEnum
 from .bio.expression_units import ExpressionUnitEnum, ConcentrationUnitEnum, TimeUnitEnum
 from .bio.gene_perturbation import GenePerturbationMethodEnum, GeneKnockoutMethodEnum, GenotypeEnum, VectorTypeEnum
@@ -121,7 +122,7 @@ from .stewardship import ValueSetStewardEnum
 
 # Data domain
 from .data.data_absent_reason import DataAbsentEnum
-from .data.data_use import DataUsePermissionEnum, DataUseModifierEnum
+from .data.data_use import DataUsePermissionEnum, DataUseModifierEnum, DuoResearchPurposeEnum, Hl7ResearchPurposeEnum
 
 # Data_Catalog domain
 from .data_catalog.access import AccessRights, DatasetStatus, UpdateFrequency, DataServiceType
@@ -138,6 +139,7 @@ from .data_science.sentiment_analysis import SentimentClassificationEnum, FineSe
 from .data_science.text_classification import NewsTopicCategoryEnum, ToxicityClassificationEnum, IntentClassificationEnum
 
 # Earth_Science domain
+from .earth_science.canadian_soil_water import CanadianSoilDrainageClass, CanadianSoilWaterTableClass
 from .earth_science.collection_methods import SESARCollectionMethod
 from .earth_science.fao_soil import FAOSoilType
 from .earth_science.hydrogeology import AquiferType, GroundwaterProcessType, HydrogeologyWellType
@@ -173,6 +175,7 @@ from .environmental_health.carcinogenicity import IARCCarcinogenicityGroup, EPAI
 from .environmental_health.exposures import AirPollutantEnum, PesticideTypeEnum, HeavyMetalEnum, ExposureRouteEnum, ExposureSourceEnum, WaterContaminantEnum, EndocrineDisruptorEnum, ExposureDurationEnum, SmokingStatusEnum, ExposureStressorTypeEnum, ExposureTransportPathEnum, ExposureFrequencyEnum, StudyPopulationEnum, HHEARExposureAssessedEnum
 from .environmental_health.gb_edoh import ExtremeWeatherEventEnum, ExposureAgentCategoryEnum, TemporalAggregationEnum, SpatialResolutionEnum
 from .environmental_health.radionuclides import RadionuclideEnum, NORMEnum
+from .environmental_health.respiratory_dosimetry import RespiratoryDosimetryReportingLevelEnum, InhalationRouteDetailEnum, AirwayPathModelTypeEnum
 
 # Geography domain
 from .geography.geographic_codes import CountryCodeISO2Enum, CountryCodeISO3Enum, USStateCodeEnum, CanadianProvinceCodeEnum, CompassDirection, RelativeDirection, WindDirection, ContinentEnum, UNRegionEnum, LanguageCodeISO6391enum, TimeZoneEnum, CurrencyCodeISO4217Enum
@@ -272,6 +275,7 @@ __all__ = [
     "AgeGroupEnum",
     "AgitationTypeEnum",
     "AirPollutantEnum",
+    "AirwayPathModelTypeEnum",
     "AllelicStateEnum",
     "AllergyTypeEnum",
     "AminoAcidEnum",
@@ -337,6 +341,8 @@ __all__ = [
     "CElegansChromosome",
     "CIOConfidenceLevel",
     "CanadianProvinceCodeEnum",
+    "CanadianSoilDrainageClass",
+    "CanadianSoilWaterTableClass",
     "CapabilityMaturityLevel",
     "CapabilityStatus",
     "CarbonIntensity",
@@ -413,6 +419,8 @@ __all__ = [
     "DNABaseEnum",
     "DNABaseExtendedEnum",
     "DNADamageResponse",
+    "DarwinCoreDegreeOfEstablishment",
+    "DarwinCoreEstablishmentMeans",
     "DataAbsentEnum",
     "DataCenterCoolingType",
     "DataCenterTierLevel",
@@ -451,6 +459,7 @@ __all__ = [
     "DrugExposureProvenanceEnum",
     "DrugResponseEnum",
     "DrugRouteEnum",
+    "DuoResearchPurposeEnum",
     "EPAIRISCarcinogenicityGroup",
     "EcologicalEnvironmentExposureEnum",
     "EconomicSectorEnum",
@@ -574,6 +583,7 @@ __all__ = [
     "HeavyMetalEnum",
     "HistoricalPeriod",
     "HistoricalStatusEnum",
+    "Hl7ResearchPurposeEnum",
     "HomoscedasticityTestEnum",
     "HousingStatus",
     "HumanAgeGroupEnum",
@@ -611,6 +621,7 @@ __all__ = [
     "IndustryMaturityEnum",
     "IndustryRegulationLevelEnum",
     "InfraredRadiationTypeEnum",
+    "InhalationRouteDetailEnum",
     "InsdcGeographicLocationEnum",
     "InsdcMissingValueEnum",
     "InspectionTypeEnum",
@@ -860,6 +871,7 @@ __all__ = [
     "ResearchReactorTypeEnum",
     "ResearchRole",
     "ReservoirCharacterizationMethodType",
+    "RespiratoryDosimetryReportingLevelEnum",
     "RightsBasis",
     "RoboticArmTypeEnum",
     "SESARCollectionMethod",

@@ -90,7 +90,7 @@ PublicationType._metadata = {
     "SOFTWARE_PAPER": {'description': 'Software or tools paper', 'meaning': 'FABIO:ResearchPaper'},
     "PROTOCOL": {'description': 'Research protocol or methodology', 'meaning': 'FABIO:Protocol'},
     "PREPRINT": {'description': 'Preprint or unrefereed manuscript', 'meaning': 'FABIO:Preprint'},
-    "POSTPRINT": {'description': 'Accepted manuscript after peer review', 'meaning': 'FABIO:Preprint'},
+    "POSTPRINT": {'description': "The author's manuscript accepted for publication after peer review. COAR abbreviates accepted manuscript as AM.", 'meaning': 'COAR_VERSION:c_ab4af688f83e57aa', 'aliases': ['accepted manuscript']},
     "PUBLISHED_VERSION": {'description': 'Final published version', 'meaning': 'IAO:0000311'},
     "PATENT": {'description': 'Patent or patent application', 'meaning': 'FABIO:Patent'},
     "STANDARD": {'description': 'Technical standard or specification', 'meaning': 'FABIO:Standard'},
