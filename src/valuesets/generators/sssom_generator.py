@@ -63,6 +63,8 @@ class SSSOMGenerator:
         self.oak_adapter_string = oak_adapter_string
         self._label_cache = {} if cache_labels else None
         self._per_prefix_adapters = {}
+        # These bindings are shared by this generator's rows. The first prefix
+        # seen for a base wins; each output includes only the bindings it uses.
         self._curie_map = SSSOM_PREFIXES.copy()
         self._prefix_for_base = {base: prefix for prefix, base in self._curie_map.items()}
         self._initialize_oak()
@@ -135,10 +137,20 @@ class SSSOMGenerator:
             for prefix, binding in schema.prefixes.items()
         }
 
+    @staticmethod
+    def _curie_prefix(identifier: str, namespaces: Mapping[str, str]) -> Optional[str]:
+        prefix, separator, local_id = identifier.partition(":")
+        # Hierarchical IRIs and common opaque IRI schemes carry their own identity.
+        if not separator or local_id.startswith("/"):
+            return None
+        if prefix not in namespaces and prefix.lower() in {"urn", "mailto", "data", "tag", "did", "tel"}:
+            return None
+        return prefix
+
     def _export_curie(self, identifier: str, namespaces: Mapping[str, str]) -> str:
         """Bind a row's prefix, disambiguating different IRIs in a combined export."""
-        prefix, separator, local_id = identifier.partition(":")
-        if not separator or prefix not in namespaces:
+        prefix = self._curie_prefix(identifier, namespaces)
+        if prefix is None or prefix not in namespaces:
             return identifier
 
         base = namespaces[prefix]
@@ -151,7 +163,7 @@ class SSSOMGenerator:
                 suffix += 1
             self._prefix_for_base[base] = output_prefix
             self._curie_map[output_prefix] = base
-        return f"{output_prefix}:{local_id}"
+        return output_prefix + identifier[len(prefix):]
 
     def generate_mappings(self, schema_path: Path) -> List[Dict[str, Any]]:
         """
@@ -169,20 +181,25 @@ class SSSOMGenerator:
             sv = SchemaView(str(schema_path))
             schema_id = sv.schema.id or str(schema_path)
             root_prefixes = self._declared_prefixes(sv)
-            namespaces = {schema_id: root_prefixes}
-            for import_name, schema in sv.schema_map.items():
-                if schema is sv.schema or not schema.enums:
+            # Follow the same import precedence as all_enums(), retaining the
+            # declaring module even when from_schema is missing or IDs repeat.
+            enums = {}
+            for import_name in sv.imports_closure():
+                schema = sv.schema_map[import_name]
+                if not schema.enums:
                     continue
-                # Traverse the already resolved graph from this import key. LinkML
-                # uses the key's directory to resolve the module's relative imports.
-                module = copy(schema)
-                module.name = import_name
-                module_view = SchemaView(module)
-                module_view.schema_map = sv.schema_map
-                namespaces[schema.id] = ChainMap(self._declared_prefixes(module_view), root_prefixes)
+                scope = root_prefixes
+                if schema is not sv.schema:
+                    # LinkML resolves relative imports from the key's directory.
+                    module = copy(schema)
+                    module.name = import_name
+                    module_view = SchemaView(module)
+                    module_view.schema_map = sv.schema_map
+                    scope = ChainMap(self._declared_prefixes(module_view), root_prefixes)
+                enums.update({name: (enum, scope) for name, enum in schema.enums.items()})
 
             # Process each enum
-            for enum_name, enum_def in sv.all_enums().items():
+            for enum_name, (enum_def, scope) in enums.items():
                 if not enum_def.permissible_values:
                     continue
 
@@ -206,7 +223,7 @@ class SSSOMGenerator:
                     pv_mappings = deduplicate_mappings(pv_mappings)
 
                     # Build subject URI
-                    subject_id = self._export_curie(f"{enum_uri}.{value_name}", namespaces[schema_id])
+                    subject_id = self._export_curie(f"{enum_uri}.{value_name}", root_prefixes)
 
                     # Process each mapping
                     for object_id, predicate, mapping_comment in pv_mappings:
@@ -235,7 +252,7 @@ class SSSOMGenerator:
                             "subject_id": subject_id,
                             "subject_label": pv.title or value_name,
                             "predicate_id": predicate,
-                            "object_id": self._export_curie(object_id, namespaces[enum_def.from_schema]),
+                            "object_id": self._export_curie(object_id, scope),
                             "object_label": object_label or "",
                             "mapping_justification": "semapv:ManualMappingCuration",
                             "subject_source": schema_id,
@@ -309,9 +326,16 @@ class SSSOMGenerator:
         with open(output_path, 'w', newline='') as f:
             # Write metadata header
             used_prefixes = {
-                row[field].partition(":")[0] for row in mappings for field in ("subject_id", "object_id")
+                prefix for row in mappings for field in ("subject_id", "object_id")
+                if (prefix := self._curie_prefix(row[field], self._curie_map)) is not None
             }
-            curie_map = {p: uri for p, uri in self._curie_map.items() if p in SSSOM_PREFIXES or p in used_prefixes}
+            curie_map = {
+                p: uri for p, uri in self._curie_map.items()
+                if p in SSSOM_PREFIXES or p in used_prefixes
+            }
+            missing = used_prefixes.difference(curie_map)
+            if missing:
+                logger.warning("%s uses undeclared CURIE prefixes: %s", output_path, ", ".join(sorted(missing)))
             for line in yaml.safe_dump({"curie_map": curie_map}, sort_keys=False).splitlines():
                 f.write(f"#{line}\n")
             f.write("#\n")

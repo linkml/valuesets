@@ -180,7 +180,7 @@ enums:
         meaning: FABIO:Preprint
       POSTPRINT:
         title: AM
-        description: Author manuscript accepted for publication after peer review
+        description: The author's manuscript accepted for publication after peer review. COAR abbreviates accepted manuscript as AM.
         meaning: COAR_VERSION:c_ab4af688f83e57aa
         aliases:
         - accepted manuscript
