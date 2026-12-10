@@ -9424,8 +9424,12 @@ enums:
         meaning: FABIO:Preprint
       POSTPRINT:
         text: POSTPRINT
-        description: Accepted manuscript after peer review
-        meaning: FABIO:Preprint
+        description: The author's manuscript accepted for publication after peer review.
+          COAR abbreviates accepted manuscript as AM.
+        meaning: COAR_VERSION:c_ab4af688f83e57aa
+        title: AM
+        aliases:
+        - accepted manuscript
       PUBLISHED_VERSION:
         text: PUBLISHED_VERSION
         description: Final published version
@@ -24180,7 +24184,9 @@ enums:
         description: Sample obtained by punch biopsy
       SWAB:
         text: SWAB
-        description: Sample collected by swabbing
+        description: Collecting a specimen using a swab
+        meaning: OBI:0002600
+        title: collecting specimen with swab
       VENIPUNCTURE:
         text: VENIPUNCTURE
         description: Blood sample obtained by venipuncture
@@ -24204,6 +24210,9 @@ enums:
     - valuesets_meta:ValueSetEnumDefinition
     description: Types of biological specimens used in research
     title: Biological Specimen Types
+    comments:
+    - Some mappings identify the specimen itself, while others identify the material
+      sampled.
     from_schema: https://w3id.org/valuesets/bio/specimen_processing
     see_also:
     - https://nf-osi.github.io/nf-metadata-dictionary/
@@ -24220,10 +24229,13 @@ enums:
         - Tissue
       BLOOD:
         text: BLOOD
-        description: Whole blood specimen
-        meaning: NCIT:C12434
+        description: Specimen of whole blood containing both cells and plasma
+        meaning: SNOMED:258580003
+        title: Whole blood specimen
         aliases:
         - Blood
+        broad_mappings:
+        - OBI:0000655
       PLASMA:
         text: PLASMA
         description: Blood plasma specimen
@@ -24271,9 +24283,13 @@ enums:
       SWEAT:
         text: SWEAT
         description: Sweat specimen
+        meaning: OBI:0002509
+        title: sweat specimen
       MUCUS:
         text: MUCUS
-        description: Mucus specimen
+        description: Mucus specimen from any anatomical collection site
+        meaning: SNOMED:258483004
+        title: Mucus specimen
       BONE_MARROW:
         text: BONE_MARROW
         description: Bone marrow specimen
@@ -90183,7 +90199,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-07T23:17:44'
+source_file_date: '2026-12-10T00:19:19'
 source_file_size: 4933
-generation_date: '2026-12-07T23:18:56'
+generation_date: '2026-12-10T00:21:08'
 

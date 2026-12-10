@@ -714,10 +714,12 @@
 <!-- bioportal-link -->
 <p><a href="https://bioportal.bioontology.org/ontologies/VALUESETS?p=classes&amp;conceptid=https%3A%2F%2Fw3id.org%2Fvaluesets%2FSpecimenCollectionMethodEnum">View in BioPortal</a></p>
 <h2 id="permissible-values">Permissible Values</h2>
+<!-- annotations-table -->
 <table>
 <thead>
 <tr>
 <th>Value</th>
+<th>Title</th>
 <th>Meaning</th>
 <th>Description</th>
 </tr>
@@ -725,52 +727,62 @@
 <tbody>
 <tr>
 <td>BIOPSY</td>
-<td>NCIT:C15189</td>
+<td></td>
+<td><a href="http://purl.obolibrary.org/obo/NCIT_C15189">NCIT:C15189</a></td>
 <td>Tissue sample obtained by biopsy</td>
 </tr>
 <tr>
 <td>SURGICAL_RESECTION</td>
-<td>NCIT:C15329</td>
+<td></td>
+<td><a href="http://purl.obolibrary.org/obo/NCIT_C15329">NCIT:C15329</a></td>
 <td>Tissue obtained during surgical resection</td>
 </tr>
 <tr>
 <td>AUTOPSY</td>
-<td>NCIT:C25153</td>
+<td></td>
+<td><a href="http://purl.obolibrary.org/obo/NCIT_C25153">NCIT:C25153</a></td>
 <td>Specimen obtained at autopsy</td>
 </tr>
 <tr>
 <td>FINE_NEEDLE_ASPIRATE</td>
-<td>NCIT:C15361</td>
+<td></td>
+<td><a href="http://purl.obolibrary.org/obo/NCIT_C15361">NCIT:C15361</a></td>
 <td>Sample obtained by fine needle aspiration</td>
 </tr>
 <tr>
 <td>CORE_NEEDLE_BIOPSY</td>
-<td>NCIT:C15190</td>
+<td></td>
+<td><a href="http://purl.obolibrary.org/obo/NCIT_C15190">NCIT:C15190</a></td>
 <td>Sample obtained by core needle biopsy</td>
 </tr>
 <tr>
 <td>PUNCH_BIOPSY</td>
-<td>None</td>
+<td></td>
+<td></td>
 <td>Sample obtained by punch biopsy</td>
 </tr>
 <tr>
 <td>SWAB</td>
-<td>None</td>
-<td>Sample collected by swabbing</td>
+<td>collecting specimen with swab</td>
+<td><a href="http://purl.obolibrary.org/obo/OBI_0002600">OBI:0002600</a></td>
+<td>Collecting a specimen using a swab</td>
 </tr>
 <tr>
 <td>VENIPUNCTURE</td>
-<td>NCIT:C28221</td>
+<td></td>
+<td><a href="http://purl.obolibrary.org/obo/NCIT_C28221">NCIT:C28221</a></td>
 <td>Blood sample obtained by venipuncture</td>
 </tr>
 <tr>
 <td>LUMBAR_PUNCTURE</td>
-<td>NCIT:C15327</td>
+<td></td>
+<td><a href="http://purl.obolibrary.org/obo/NCIT_C15327">NCIT:C15327</a></td>
 <td>CSF sample obtained by lumbar puncture</td>
 </tr>
 <tr>
 <td>LAVAGE</td>
-<td>None</td>
+<td></td>
+<td></td>
 <td>Sample obtained by lavage (washing)</td>
 </tr>
 </tbody>
@@ -831,7 +843,9 @@ permissible_values:
     description: Sample obtained by punch biopsy
   SWAB:
     text: SWAB
-    description: Sample collected by swabbing
+    description: Collecting a specimen using a swab
+    meaning: OBI:0002600
+    title: collecting specimen with swab
   VENIPUNCTURE:
     text: VENIPUNCTURE
     description: Blood sample obtained by venipuncture
