@@ -25,6 +25,9 @@ slots:
   publication:
     description: Types of academic and research publications
     range: PublicationType
+  coar_version:
+    description: Identifies the version of a resource using the COAR Version Types vocabulary
+    range: COARVersionType
   peer_review_status:
     description: Status of peer review process
     range: PeerReviewStatus
@@ -185,11 +188,11 @@ enums:
         aliases:
         - accepted manuscript
       PUBLISHED_VERSION:
-        title: publication
-        description: Final published version
-        meaning: IAO:0000311
-        exact_mappings:
-        - FABIO:PublishedVersion
+        title: VoR
+        description: The fixed version of record formally declared published by the publisher.
+        meaning: COAR_VERSION:c_970fb48d4fbd8a85
+        aliases:
+        - version of record
       PATENT:
         description: Patent or patent application
         meaning: FABIO:Patent
@@ -212,6 +215,73 @@ enums:
       ANNOTATION:
         description: Annotation or scholarly note
         meaning: FABIO:Annotation
+  COARVersionType:
+    title: COAR Version Types
+    description: Identifies the version of a resource using the COAR Version Types vocabulary.
+    code_set: http://purl.org/coar/version/scheme
+    code_set_version: '1.1'
+    source: https://vocabularies.coar-repositories.org/version_types/1.1/
+    status: DRAFT
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/openai/codex
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      AM:
+        title: AM
+        description: A manuscript accepted for publication, for which a second party takes permanent responsibility.
+        meaning: COAR_VERSION:c_ab4af688f83e57aa
+        aliases:
+        - accepted manuscript
+        - accepted version
+        - postprint version
+      AO:
+        title: AO
+        description: A version the author takes responsibility for and considers ready to submit for formal peer review.
+        meaning: COAR_VERSION:c_b1a7d7d4d402bcce
+        aliases:
+        - author's original
+        - draft
+        - preprint version
+      CVoR:
+        title: CVoR
+        description: A version of record corrected for errors introduced by the author, publisher, or during processing.
+        meaning: COAR_VERSION:c_e19f295774971610
+        aliases:
+        - corrected version of record
+      EVoR:
+        title: EVoR
+        description: A version of record updated or enhanced with supplementary material.
+        meaning: COAR_VERSION:c_dc82b40f9837b551
+        aliases:
+        - enhanced version of record
+      NA:
+        title: NA
+        description: The version type does not apply or is unknown.
+        meaning: COAR_VERSION:c_be7fb7dd8ff6fe43
+        aliases:
+        - not applicable (or unknown)
+      P:
+        title: P
+        description: A production version between acceptance and publication, such as a copy-edited manuscript or a galley, page, or revised proof.
+        meaning: COAR_VERSION:c_fa2ee174bc00049f
+        aliases:
+        - proof
+      SMUR:
+        title: SMUR
+        description: A submitted manuscript undergoing formal expert review managed by a publishing entity that will decide whether to accept it.
+        meaning: COAR_VERSION:c_71e4c1898caa6e32
+        aliases:
+        - submitted manuscript under review
+        - submitted version
+      VoR:
+        title: VoR
+        description: A fixed version formally declared published by the publisher, including a citable, fixed early release.
+        meaning: COAR_VERSION:c_970fb48d4fbd8a85
+        aliases:
+        - version of record
+        - publisher version
   PeerReviewStatus:
     title: Peer Review Status
     description: Status of peer review process

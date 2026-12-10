@@ -40,6 +40,20 @@ def test_imported_specimen_and_publication_ids(tmp_path, monkeypatch):
         "SpecimenTypeEnum.BLOOD": "http://snomed.info/id/258580003",
         "SpecimenTypeEnum.MUCUS": "http://snomed.info/id/258483004",
         "PublicationType.POSTPRINT": "http://purl.org/coar/version/c_ab4af688f83e57aa",
+        "PublicationType.PUBLISHED_VERSION": "http://purl.org/coar/version/c_970fb48d4fbd8a85",
+        "COARVersionType.AM": "http://purl.org/coar/version/c_ab4af688f83e57aa",
+        "COARVersionType.AO": "http://purl.org/coar/version/c_b1a7d7d4d402bcce",
+        "COARVersionType.CVoR": "http://purl.org/coar/version/c_e19f295774971610",
+        "COARVersionType.EVoR": "http://purl.org/coar/version/c_dc82b40f9837b551",
+        "COARVersionType.NA": "http://purl.org/coar/version/c_be7fb7dd8ff6fe43",
+        "COARVersionType.P": "http://purl.org/coar/version/c_fa2ee174bc00049f",
+        "COARVersionType.SMUR": "http://purl.org/coar/version/c_71e4c1898caa6e32",
+        "COARVersionType.VoR": "http://purl.org/coar/version/c_970fb48d4fbd8a85",
+    }
+    view = SchemaView(str(schema))
+    version_type = view.get_enum(view.get_slot("coar_version").range)
+    assert {f"{version_type.name}.{code}" for code in version_type.permissible_values} == {
+        name for name in expected if name.startswith("COARVersionType.")
     }
     for name, object_iri in expected.items():
         [row] = [
