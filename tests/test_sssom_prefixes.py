@@ -51,7 +51,7 @@ def test_imported_specimen_and_publication_ids(tmp_path, monkeypatch):
         "COARVersionType.VoR": "http://purl.org/coar/version/c_970fb48d4fbd8a85",
     }
     view = SchemaView(str(schema))
-    version_type = view.get_enum(view.get_slot("publication_version").range)
+    version_type = view.get_enum(view.get_slot("coar_version").range)
     assert {f"{version_type.name}.{code}" for code in version_type.permissible_values} == {
         name for name in expected if name.startswith("COARVersionType.")
     }
