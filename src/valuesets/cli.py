@@ -11,6 +11,7 @@ from typing import Any, Dict, Iterator, List, Optional, Type
 import typer
 
 from valuesets.utils.classifier import classify, detect_classifier_fields
+from valuesets.utils.huggingface import MAX_MODELS, HubError, expand_models, resolve_model
 
 app = typer.Typer(
     name="valuesets",
@@ -375,6 +376,39 @@ def inspect(
                     min_str = str(min_val) if min_val is not None else "-inf"
                     max_str = str(max_val) if max_val is not None else "+inf"
                     typer.echo(f"    {field}: [{min_str}, {max_str}]")
+
+
+@app.command("hf-resolve")
+def hf_resolve(
+    repo_id: str = typer.Argument(..., help="Exact public publisher/repository ID."),
+    revision: Optional[str] = typer.Option(None, help="Branch, tag or commit SHA."),
+) -> None:
+    """Look up one model on the Hugging Face Hub and print pinned JSON metadata."""
+    try:
+        model = resolve_model(repo_id, revision)
+    except HubError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(json.dumps(model, indent=2))
+
+
+@app.command("hf-expand")
+def hf_expand(
+    publisher: str = typer.Option(..., help="Exact Hub publisher."),
+    task: str = typer.Option(..., help="Hub pipeline task, e.g. image-text-to-text."),
+    limit: int = typer.Option(10, min=1, max=MAX_MODELS, help="Maximum number of models."),
+    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Write YAML to this file."),
+) -> None:
+    """Fetch a bounded Hub selection and write a standalone LinkML schema."""
+    from ruamel.yaml import YAML
+
+    try:
+        schema = expand_models(publisher, task, limit)
+    except HubError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(1) from exc
+    with (output.open("w", encoding="utf-8") if output else nullcontext(sys.stdout)) as stream:
+        YAML().dump(schema, stream)
 
 
 def main():
