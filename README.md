@@ -64,6 +64,34 @@ print(side.get_meaning())  # "BSPO:0000000" (Biological Spatial Ontology)
 found = AnatomicalSide.from_meaning("BSPO:0000000")  # Returns LEFT
 ```
 
+### AI model identifiers
+
+`FrontierModelEnum` in the public valuesets schema groups curated releases by
+developer and family. Its codes include `gpt-6.2-sol` and `claude-fable-5-2`.
+Release annotations and source links are in the [frontier model schema](src/valuesets/schema/computing/frontier_ai_models.yaml).
+
+For public Hugging Face repositories, the following commands explicitly fetch
+Hub metadata. The lookup accepts a branch, tag or commit and prints the
+canonical repository ID, resolved commit SHA and metadata source. Omitting
+`--revision` selects the default branch.
+
+```sh
+uv run valuesets hf-resolve HuggingFaceTB/SmolVLM2-2.2B-Instruct --revision main
+uv run valuesets hf-expand --publisher HuggingFaceTB --task image-text-to-text --limit 2 -o models.yaml
+```
+
+Expansion requires both a publisher and a pipeline task (for example,
+`text-generation`, `image-text-to-text` or `automatic-speech-recognition`).
+It emits up to 100 models, with a default limit of 10. The snapshot contains
+ordinary LinkML permissible values keyed by repo ID, each with its revision
+SHA. Save it to reproduce validation offline. This example validates the first
+model in the saved selection.
+
+```sh
+uv run python -c 'import yaml; s=yaml.safe_load(open("models.yaml")); print("model:", next(iter(s["enums"]["HuggingFaceModelEnum"]["permissible_values"])))' > selection.yaml
+uv run linkml-validate -s models.yaml -C ModelSelection selection.yaml
+```
+
 ### For Data Scientists
 
 ```python
