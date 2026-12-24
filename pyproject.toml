@@ -11,7 +11,7 @@ authors = [
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.10,<4.0"
+requires-python = ">=3.11"
 dynamic = ["version"]
 dependencies = [
   "linkml-runtime >=1.9.4",
