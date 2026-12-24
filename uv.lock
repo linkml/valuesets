@@ -3903,6 +3903,7 @@ source = { editable = "." }
 dependencies = [
     { name = "linkml-runtime" },
     { name = "oaklib" },
+    { name = "requests" },
     { name = "ruamel-yaml" },
     { name = "typer" },
 ]
@@ -3921,6 +3922,7 @@ dev = [
 requires-dist = [
     { name = "linkml-runtime", specifier = ">=1.9.4" },
     { name = "oaklib", specifier = ">=0.6.23" },
+    { name = "requests", specifier = ">=2.28" },
     { name = "ruamel-yaml", specifier = ">=0.18.15" },
     { name = "typer", specifier = ">=0.20.0" },
 ]

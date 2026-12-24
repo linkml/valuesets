@@ -9,10 +9,11 @@ description: >-
   cutoff, context window, max output tokens, release date, links to model cards)
   is attached as annotations and see_also links where available.
 
-  NOTE: The frontier model landscape changes rapidly; values reflect the state of
-  provider documentation as of mid-2026. Canonical API identifiers for
-  open-weight models (Llama, DeepSeek, Mistral, Kimi) can vary between inference
-  hosts; the identifiers given are the developer's reference names.
+  This selection includes general-purpose language, coding and multimodal releases.
+  Existing codes retain their historical meaning. New leaves identify a release
+  by its developer's API ID or published checkpoint name. Dates on newer entries
+  record when the linked sources were checked (UTC). CBorg input limits apply
+  to the listed deployment; context_window is the developer's total context.
 id: https://w3id.org/valuesets/computing/frontier_ai_models
 imports:
 - linkml:types
@@ -38,6 +39,17 @@ enums:
       (e.g. claude-opus-4-8). Intermediate developer and family nodes are
       uppercase categorical values; leaf nodes are the verbatim API identifiers.
     status: DRAFT
+    comments:
+    - >-
+      CBorg's December 14, 2026 catalog routes cloud-standard to gpt-6.1-sol
+      at medium effort and cloud-advanced to the same model at xhigh effort.
+      The openai/gpt-6.1-sol-high-flex deployment combines high effort and flex
+      processing. All three select the gpt-6.1-sol leaf.
+    - >-
+      Developer names identify who built the model. For example, Google's
+      Vertex AI serves Anthropic's Claude releases. CBorg's gemini-3.1-pro
+      route selects gemini-3.1-pro-preview. Short service aliases can move
+      between releases.
     contributors:
     - orcid:0000-0002-6601-2165
     - https://github.com/anthropics/claude-code
@@ -63,10 +75,45 @@ enums:
           node_type: family
           tier: most capable
 
+      claude-opus-5:
+        title: Claude Opus 5
+        description: Version 5 of Anthropic's Claude Opus model.
+        is_a: CLAUDE_OPUS
+        annotations:
+          node_type: model
+          developer: Anthropic
+          api_model_id: claude-opus-5
+          cborg_underlying_model: vertex_ai/claude-opus-5
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.claude.com/docs/en/about-claude/models/overview
+        - https://cborg.lbl.gov/models/
+
+      claude-opus-5-5:
+        title: Claude Opus 5.5
+        description: Version 5.5 of Anthropic's Claude Opus model.
+        is_a: CLAUDE_OPUS
+        annotations:
+          node_type: model
+          developer: Anthropic
+          api_model_id: claude-opus-5-5
+          cborg_underlying_model: vertex_ai/claude-opus-5-5
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          context_window: 1000000
+          knowledge_cutoff: 2026-06
+          training_cutoff: 2026-06
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.claude.com/docs/en/about-claude/models/overview
+        - https://cborg.lbl.gov/models/
+
       claude-opus-4-8:
         description: >-
-          Claude Opus 4.8 - Anthropic's most capable Opus-tier model; highly
-          autonomous, state-of-the-art on long-horizon agentic work, knowledge
+          Claude Opus 4.8 - an Opus-tier model for
+          long-horizon agentic work, knowledge
           work, and memory. Adaptive thinking only.
         is_a: CLAUDE_OPUS
         title: Claude Opus 4.8
@@ -133,6 +180,41 @@ enums:
           node_type: family
           tier: balanced
 
+      claude-sonnet-5:
+        title: Claude Sonnet 5
+        description: Version 5 of Anthropic's Claude Sonnet model.
+        is_a: CLAUDE_SONNET
+        annotations:
+          node_type: model
+          developer: Anthropic
+          api_model_id: claude-sonnet-5
+          cborg_underlying_model: vertex_ai/claude-sonnet-5
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.claude.com/docs/en/about-claude/models/overview
+        - https://cborg.lbl.gov/models/
+
+      claude-sonnet-5-5:
+        title: Claude Sonnet 5.5
+        description: Version 5.5 of Anthropic's Claude Sonnet model.
+        is_a: CLAUDE_SONNET
+        annotations:
+          node_type: model
+          developer: Anthropic
+          api_model_id: claude-sonnet-5-5
+          cborg_underlying_model: vertex_ai/claude-sonnet-5-5
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          context_window: 1000000
+          knowledge_cutoff: 2026-06
+          training_cutoff: 2026-06
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.claude.com/docs/en/about-claude/models/overview
+        - https://cborg.lbl.gov/models/
+
       claude-sonnet-4-6:
         description: >-
           Claude Sonnet 4.6 - Anthropic's best combination of speed and
@@ -170,6 +252,25 @@ enums:
           node_type: family
           tier: fast
 
+      claude-haiku-5-5:
+        title: Claude Haiku 5.5
+        description: Version 5.5 of Anthropic's Claude Haiku model.
+        is_a: CLAUDE_HAIKU
+        annotations:
+          node_type: model
+          developer: Anthropic
+          api_model_id: claude-haiku-5-5
+          cborg_underlying_model: vertex_ai/claude-haiku-5-5
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          context_window: 1000000
+          knowledge_cutoff: 2026-06
+          training_cutoff: 2026-06
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.claude.com/docs/en/about-claude/models/overview
+        - https://cborg.lbl.gov/models/
+
       claude-haiku-4-5:
         description: >-
           Claude Haiku 4.5 - Anthropic's fastest and most cost-effective model for
@@ -198,9 +299,48 @@ enums:
           node_type: family
           tier: frontier
 
+      claude-fable-5-1:
+        title: Claude Fable 5.1
+        description: Version 5.1 of Anthropic's Claude Fable model.
+        is_a: CLAUDE_FABLE
+        annotations:
+          node_type: model
+          developer: Anthropic
+          api_model_id: claude-fable-5-1
+          cborg_underlying_model: vertex_ai/claude-fable-5-1
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          release_date: '2026-09-01'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.claude.com/docs/en/about-claude/models/overview
+        - https://www.anthropic.com/claude/fable
+        - https://cborg.lbl.gov/models/
+
+      claude-fable-5-2:
+        title: Claude Fable 5.2
+        description: Version 5.2 of Anthropic's Claude Fable model.
+        is_a: CLAUDE_FABLE
+        annotations:
+          node_type: model
+          developer: Anthropic
+          api_model_id: claude-fable-5-2
+          cborg_underlying_model: vertex_ai/claude-fable-5-2
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          context_window: 1000000
+          knowledge_cutoff: 2026-06
+          training_cutoff: 2026-06
+          release_date: '2026-11-09'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.claude.com/docs/en/about-claude/models/overview
+        - https://www.anthropic.com/claude/fable
+        - https://cborg.lbl.gov/models/
+
       claude-fable-5:
         description: >-
-          Claude Fable 5 - Anthropic's most capable widely released model. Thinking
+          Claude Fable 5 - the initial Fable release. Thinking
           is always on; raw chain of thought is never returned. Requires 30-day
           data retention.
         is_a: CLAUDE_FABLE
@@ -253,6 +393,189 @@ enums:
         see_also:
         - https://developers.openai.com/api/docs/models
 
+      GPT_6:
+        description: OpenAI GPT-6 release family.
+        is_a: OPENAI
+        annotations:
+          node_type: family
+
+      gpt-6-astra:
+        title: GPT-6 Astra
+        description: Astra model in the GPT-6 release.
+        is_a: GPT_6
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6-astra
+          cborg_underlying_model: openai/gpt-6-astra
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-04-30'
+          release_date: '2026-09-03'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6-astra
+        - https://openai.com/index/safety-overview-gpt-6-astra/
+        - https://cborg.lbl.gov/models/
+
+      gpt-6-sol:
+        title: GPT-6 Sol
+        description: Sol model in the GPT-6 release.
+        is_a: GPT_6
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6-sol
+          cborg_underlying_model: openai/gpt-6-sol
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-04-20'
+          release_date: '2026-09-22'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6-sol
+        - https://openai.com/index/introducing-gpt-6-sol-and-luna/
+        - https://cborg.lbl.gov/models/
+
+      gpt-6-luna:
+        title: GPT-6 Luna
+        description: Luna model in the GPT-6 release.
+        is_a: GPT_6
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6-luna
+          cborg_underlying_model: openai/gpt-6-luna
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-05-18'
+          release_date: '2026-09-22'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6-luna
+        - https://openai.com/index/introducing-gpt-6-sol-and-luna/
+        - https://cborg.lbl.gov/models/
+
+      GPT_6_1:
+        description: OpenAI GPT-6.1 release family.
+        is_a: OPENAI
+        annotations:
+          node_type: family
+
+      gpt-6.1-sol:
+        title: GPT-6.1 Sol
+        description: Sol model in the GPT-6.1 release.
+        is_a: GPT_6_1
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6.1-sol
+          cborg_underlying_model: openai/gpt-6.1-sol
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-04-30'
+          release_date: '2026-09-29'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6.1-sol
+        - https://openai.com/index/introducing-gpt-6-1-sol/
+        - https://cborg.lbl.gov/models/
+
+      gpt-6.1-terra:
+        title: GPT-6.1 Terra
+        description: Terra model in the GPT-6.1 release.
+        is_a: GPT_6_1
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6.1-terra
+          cborg_underlying_model: openai/gpt-6.1-terra
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-06-01'
+          release_date: '2026-10-26'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6.1-terra
+        - https://openai.com/index/introducing-gpt-6-1-terra/
+        - https://cborg.lbl.gov/models/
+
+      GPT_6_2:
+        description: OpenAI GPT-6.2 release family.
+        is_a: OPENAI
+        annotations:
+          node_type: family
+
+      gpt-6.2-astra:
+        title: GPT-6.2 Astra
+        description: Astra model in the GPT-6.2 release.
+        is_a: GPT_6_2
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6.2-astra
+          cborg_underlying_model: openai/gpt-6.2-astra
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-05-18'
+          release_date: '2026-11-17'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6.2-astra
+        - https://openai.com/index/introducing-gpt-6-2-astra-sol/
+        - https://cborg.lbl.gov/models/
+
+      gpt-6.2-sol:
+        title: GPT-6.2 Sol
+        description: Sol model in the GPT-6.2 release.
+        is_a: GPT_6_2
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6.2-sol
+          cborg_underlying_model: openai/gpt-6.2-sol
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-06-01'
+          release_date: '2026-11-17'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6.2-sol
+        - https://openai.com/index/introducing-gpt-6-2-astra-sol/
+        - https://cborg.lbl.gov/models/
+
+      GPT_6_3:
+        description: OpenAI GPT-6.3 release family.
+        is_a: OPENAI
+        annotations:
+          node_type: family
+
+      gpt-6.3-astra:
+        title: GPT-6.3 Astra
+        description: Astra model in the GPT-6.3 release.
+        is_a: GPT_6_3
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-6.3-astra
+          context_window: 1050000
+          knowledge_cutoff: '2026-05-18'
+          release_date: '2026-12-11'
+          max_input_tokens: 922000
+          max_input_tokens_source: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+          max_output_tokens: 128000
+          source_checked: '2026-12-24'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-6.3-astra
+        - https://openai.com/index/introducing-gpt-6-3-astra/
+
       GPT_5:
         description: GPT-5 - OpenAI's frontier model family for coding and professional work
         is_a: OPENAI
@@ -260,10 +583,95 @@ enums:
           node_type: family
           tier: frontier
 
+      gpt-5.6-sol:
+        title: GPT-5.6 Sol
+        description: Sol model in the GPT-5.6 release.
+        is_a: GPT_5
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-5.6-sol
+          cborg_underlying_model: openai/gpt-5.6-sol
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-02-16'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-5.6-sol
+        - https://cborg.lbl.gov/models/
+
+      gpt-5.6-terra:
+        title: GPT-5.6 Terra
+        description: Terra model in the GPT-5.6 release.
+        is_a: GPT_5
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-5.6-terra
+          cborg_underlying_model: openai/gpt-5.6-terra
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-02-16'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-5.6-terra
+        - https://cborg.lbl.gov/models/
+
+      gpt-5.6-luna:
+        title: GPT-5.6 Luna
+        description: Luna model in the GPT-5.6 release.
+        is_a: GPT_5
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-5.6-luna
+          cborg_underlying_model: openai/gpt-5.6-luna
+          max_input_tokens: 922000
+          max_output_tokens: 128000
+          context_window: 1050000
+          knowledge_cutoff: '2026-02-16'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-5.6-luna
+        - https://cborg.lbl.gov/models/
+
+      gpt-5.5-pro:
+        title: GPT-5.5 Pro
+        description: GPT-5 series model for complex reasoning.
+        is_a: GPT_5
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-5.5-pro
+          cborg_underlying_model: openai/gpt-5.5-pro
+          max_input_tokens: 1050000
+          max_output_tokens: 128000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-5.5-pro
+        - https://cborg.lbl.gov/models/
+
+      gpt-5.3-codex:
+        title: GPT-5.3 Codex
+        description: GPT-5 series model for coding.
+        is_a: GPT_5
+        annotations:
+          node_type: model
+          developer: OpenAI
+          api_model_id: gpt-5.3-codex
+          cborg_underlying_model: openai/gpt-5.3-codex
+          max_input_tokens: 272000
+          max_output_tokens: 128000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://developers.openai.com/api/docs/models/gpt-5.3-codex
+        - https://cborg.lbl.gov/models/
+
       gpt-5.5:
         description: >-
-          GPT-5.5 - OpenAI's newest frontier model, "a new class of intelligence
-          for coding and professional work".
+          GPT-5.5 model for coding and professional work.
         is_a: GPT_5
         title: GPT-5.5
         aliases:
@@ -341,17 +749,107 @@ enums:
         see_also:
         - https://ai.google.dev/gemini-api/docs/models
 
+      GEMINI_4:
+        description: Google DeepMind Gemini 4 multimodal model family.
+        is_a: GOOGLE
+        annotations:
+          node_type: family
+
+      gemini-4-argon:
+        title: Gemini 4 Argon
+        description: Gemini 4 Argon release on Google Cloud.
+        is_a: GEMINI_4
+        annotations:
+          node_type: model
+          developer: Google DeepMind
+          api_model_id: gemini-4-argon
+          release_date: '2026-10-13'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.cloud.google.com/gemini/platform/models/model-versions
+
+      gemini-4-carbon:
+        title: Gemini 4 Carbon
+        description: Gemini 4 Carbon release on Google Cloud.
+        is_a: GEMINI_4
+        annotations:
+          node_type: model
+          developer: Google DeepMind
+          api_model_id: gemini-4-carbon
+          release_date: '2026-11-10'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.cloud.google.com/gemini/platform/models/model-versions
+
+      gemini-4-hydrogen:
+        title: Gemini 4 Hydrogen
+        description: Gemini 4 Hydrogen release on Google Cloud.
+        is_a: GEMINI_4
+        annotations:
+          node_type: model
+          developer: Google DeepMind
+          api_model_id: gemini-4-hydrogen
+          release_date: '2026-11-12'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.cloud.google.com/gemini/platform/models/model-versions
+
+      gemini-4-neon:
+        title: Gemini 4 Neon
+        description: Gemini 4 Neon release on Google Cloud.
+        is_a: GEMINI_4
+        annotations:
+          node_type: model
+          developer: Google DeepMind
+          api_model_id: gemini-4-neon
+          release_date: '2026-11-18'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.cloud.google.com/gemini/platform/models/model-versions
+
       GEMINI_3:
-        description: Gemini 3 - Google's latest generation multimodal model family
+        description: Gemini 3 - Google's third-generation multimodal model family
         is_a: GOOGLE
         annotations:
           node_type: family
           tier: frontier
 
+      gemini-3.7-flash:
+        title: Gemini 3.7 Flash
+        description: Multimodal Gemini Flash model.
+        is_a: GEMINI_3
+        annotations:
+          node_type: model
+          developer: Google DeepMind
+          api_model_id: gemini-3.7-flash
+          cborg_underlying_model: vertex_ai/gemini-3.7-flash
+          max_input_tokens: 1048576
+          max_output_tokens: 65536
+          release_date: '2026-08-13'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.cloud.google.com/gemini/platform/models/model-versions
+        - https://cborg.lbl.gov/models/
+
+      gemini-3.8-flash:
+        title: Gemini 3.8 Flash
+        description: Multimodal Gemini Flash model.
+        is_a: GEMINI_3
+        annotations:
+          node_type: model
+          developer: Google DeepMind
+          api_model_id: gemini-3.8-flash
+          max_input_tokens: 1048576
+          max_output_tokens: 65536
+          release_date: '2026-09-02'
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.cloud.google.com/gemini/platform/models/model-versions
+        - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
+
       gemini-3.5-flash:
         description: >-
-          Gemini 3.5 Flash - Google's most intelligent model for agentic and coding
-          tasks, delivering near-Pro intelligence at Flash-tier speed and cost.
+          Gemini 3.5 Flash, a multimodal model for agentic and coding tasks.
         is_a: GEMINI_3
         title: Gemini 3.5 Flash
         aliases:
@@ -461,10 +959,22 @@ enums:
           node_type: family
           tier: frontier
 
+      grok-4.7:
+        title: Grok 4.7
+        description: Grok model for text and image inputs.
+        is_a: GROK_4
+        annotations:
+          node_type: model
+          developer: xAI
+          api_model_id: grok-4.7
+          context_window: 500000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.x.ai/developers/models/grok-4.7
+
       grok-4.3:
         description: >-
-          Grok 4.3 - xAI's reasoning-first flagship; the most intelligent and
-          fastest model xAI has built.
+          Grok 4.3 - a reasoning-first Grok release.
         is_a: GROK_4
         title: Grok 4.3
         aliases:
@@ -583,9 +1093,37 @@ enums:
         annotations:
           node_type: family
 
+      deepseek-flash:
+        title: DeepSeek V4.1 Flash
+        description: DeepSeek API release backed by DeepSeek-V4.1-Flash-1017.
+        is_a: DEEPSEEK_MODELS
+        annotations:
+          node_type: model
+          developer: DeepSeek
+          api_model_id: deepseek-flash
+          model_version: DeepSeek-V4.1-Flash-1017
+          context_window: 1000000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://api-docs.deepseek.com/quick_start/pricing
+
+      deepseek-v4-pro:
+        title: DeepSeek V4 Pro
+        description: DeepSeek API release backed by DeepSeek-V4-Pro-0813.
+        is_a: DEEPSEEK_MODELS
+        annotations:
+          node_type: model
+          developer: DeepSeek
+          api_model_id: deepseek-v4-pro
+          model_version: DeepSeek-V4-Pro-0813
+          context_window: 1000000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://api-docs.deepseek.com/quick_start/pricing
+
       deepseek-chat:
         description: >-
-          DeepSeek-V3 (served as deepseek-chat) - open-weight MoE model activating
+          DeepSeek-V3 (historically served as deepseek-chat) - open-weight MoE model activating
           ~37B of 671B parameters per token.
         is_a: DEEPSEEK_MODELS
         title: DeepSeek-V3
@@ -599,7 +1137,7 @@ enums:
 
       deepseek-reasoner:
         description: >-
-          DeepSeek-R1 (served as deepseek-reasoner) - open-weight reasoning model.
+          DeepSeek-R1 (historically served as deepseek-reasoner) - open-weight reasoning model.
         is_a: DEEPSEEK_MODELS
         title: DeepSeek-R1
         aliases:
@@ -626,6 +1164,20 @@ enums:
         is_a: MISTRAL
         annotations:
           node_type: family
+
+      mistral-large-4-0:
+        title: Mistral Large 4
+        description: Multilingual open-weight mixture-of-experts model.
+        is_a: MISTRAL_LARGE
+        annotations:
+          node_type: model
+          developer: Mistral AI
+          api_model_id: mistral-large-4-0
+          context_window: 1000000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://docs.mistral.ai/models/mistral-large-4-0
+        - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B
 
       mistral-large-3:
         description: >-
@@ -660,6 +1212,32 @@ enums:
         annotations:
           node_type: family
 
+      kimi-k3:
+        title: Kimi K3
+        description: Multimodal Kimi reasoning model.
+        is_a: KIMI
+        annotations:
+          node_type: model
+          developer: Moonshot AI
+          api_model_id: kimi-k3
+          context_window: 1000000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.kimi.ai/docs/models
+
+      kimi-k3.1-pro:
+        title: Kimi K3.1 PRO
+        description: Multimodal Kimi reasoning model.
+        is_a: KIMI
+        annotations:
+          node_type: model
+          developer: Moonshot AI
+          api_model_id: kimi-k3.1-pro
+          context_window: 1000000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://platform.kimi.ai/docs/models
+
       kimi-k2.6:
         description: >-
           Kimi K2.6 - frontier open-weight MoE coding model
@@ -672,3 +1250,49 @@ enums:
           node_type: model
           api_model_id: kimi-k2.6
           developer: Moonshot AI
+
+      ZAI:
+        description: Models developed by Z.ai.
+        annotations:
+          node_type: developer
+      GLM:
+        description: Z.ai's GLM language model family.
+        is_a: ZAI
+        annotations:
+          node_type: family
+      glm-5.3:
+        title: GLM-5.3
+        description: GLM-5.3 open-weight language model.
+        is_a: GLM
+        annotations:
+          node_type: model
+          developer: Z.ai
+          api_model_id: glm-5.3
+          cborg_underlying_model: bedrock/us.zai.glm-5.3
+          max_input_tokens: 1000000
+          max_output_tokens: 128000
+          source_checked: '2026-12-14'
+        see_also:
+        - https://huggingface.co/zai-org/GLM-5.3
+        - https://cborg.lbl.gov/models/
+
+      ALIBABA:
+        description: Models developed by Alibaba.
+        annotations:
+          node_type: developer
+      QWEN:
+        description: Alibaba's QWEN language model family.
+        is_a: ALIBABA
+        annotations:
+          node_type: family
+      Qwen3.8-2.4T-A95B:
+        title: Qwen3.8-2.4T-A95B
+        description: Qwen3.8-2.4T-A95B open-weight language model.
+        is_a: QWEN
+        annotations:
+          node_type: model
+          developer: Alibaba
+          source_checked: '2026-12-14'
+          checkpoint_name: Qwen3.8-2.4T-A95B
+        see_also:
+        - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
