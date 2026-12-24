@@ -569,8 +569,9 @@ enums:
           knowledge_cutoff: '2026-05-18'
           release_date: '2026-12-11'
           max_input_tokens: 922000
+          max_input_tokens_source: https://developers.openai.com/api/docs/models/gpt-6.3-astra
           max_output_tokens: 128000
-          source_checked: '2026-12-14'
+          source_checked: '2026-12-24'
         see_also:
         - https://developers.openai.com/api/docs/models/gpt-6.3-astra
         - https://openai.com/index/introducing-gpt-6-3-astra/

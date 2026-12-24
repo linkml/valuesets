@@ -8,6 +8,7 @@ import requests
 
 API = "https://huggingface.co/api/models"
 MAX_MODELS = 100
+MAX_PAGES = 10
 # Hub repository names may contain periods, underscores and hyphens.
 NAME = r"[\w-][\w.-]{0,95}"
 REPO = re.compile(rf"{NAME}/{NAME}", re.ASCII)
@@ -76,19 +77,21 @@ def expand_models(publisher: str, task: str, limit: int) -> dict:
         raise HubError("Expected a publisher name and a pipeline task such as image-text-to-text")
     if not 1 <= limit <= MAX_MODELS:
         raise HubError(f"Limit must be between 1 and {MAX_MODELS}")
-    params = {"author": publisher, "pipeline_tag": task, "expand": FIELDS}
+    params = {"author": publisher, "pipeline_tag": task, "expand": FIELDS, "limit": min(limit, 50)}
     values = {}
     seen_cursors = set()
     # Bound HTTP calls even if a server repeats or ignores the requested filters.
-    for _ in range(limit):
-        params["limit"] = min(limit - len(values), 50)
+    for _ in range(MAX_PAGES):
         rows, links = _get(API, params)
         if not isinstance(rows, list):
             raise HubError("Expected a list of models from the Hub")
         for row in rows:
-            model = _metadata(row)
-            if model["publisher"].casefold() != publisher.casefold() or model.get("pipeline_tag") != task:
+            if not isinstance(row, dict) or row.get("pipeline_tag") != task:
                 continue
+            repo_id = row.get("id")
+            if not isinstance(repo_id, str) or repo_id.partition("/")[0].casefold() != publisher.casefold():
+                continue
+            model = _metadata(row)
             repo = model.pop("id")
             source = model.pop("source")
             values[repo] = {"see_also": [source], "annotations": model}

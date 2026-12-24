@@ -11,7 +11,7 @@ from linkml_runtime import SchemaView
 from typer.testing import CliRunner
 
 from valuesets.cli import app
-from valuesets.utils.huggingface import API
+from valuesets.utils.huggingface import API, MAX_PAGES
 
 
 runner = CliRunner()
@@ -69,7 +69,7 @@ def test_expand_paginated_and_validate(get, tmp_path):
             assert params["limit"] == 2
             return response([metadata("OtherLab/first"), metadata(repo, "text-generation"),
                              metadata()], cursor="next-page")
-        assert params["limit"] == 1
+        assert params["limit"] == 2
         return response([metadata(), metadata(other), metadata("ExampleLab/Extra")], cursor="unused")
 
     get.side_effect = page
@@ -100,7 +100,7 @@ def test_offline_without_valid_selection(get, args):
     get.assert_not_called()
 
 
-@pytest.mark.parametrize("status", [401, 404, 429, 503])
+@pytest.mark.parametrize("status", [401, 403, 404, 429, 503])
 def test_http_failure(get, status):
     get.return_value = response({}, status)
     result = runner.invoke(app, ["hf-resolve", repo])
@@ -127,3 +127,39 @@ def test_repeated_cursor(get):
     get.return_value = response([metadata()], cursor="same")
     assert runner.invoke(app, expand).exit_code == 1
     assert get.call_count == 2
+
+
+@pytest.mark.parametrize("irrelevant", [
+    metadata("OtherLab/First"),
+    {"id": "OtherLab/MissingSHA", "pipeline_tag": "image-text-to-text"},
+    {**metadata(task="text-generation"), "tags": None},
+])
+def test_one_match_after_filtered_page(get, irrelevant):
+    get.side_effect = [response([irrelevant], cursor="next"), response([metadata()])]
+    result = runner.invoke(app, [*expand, "--limit", "1"])
+    assert result.exit_code == 0, result.output
+    assert repo in result.stdout
+    assert get.call_count == 2
+
+
+def test_filtered_pages_have_a_hard_request_budget(get):
+    get.side_effect = [response([], cursor=str(n)) for n in range(MAX_PAGES)]
+    result = runner.invoke(app, [*expand, "--limit", "1"])
+    assert result.exit_code == 1 and "request budget" in result.output
+    assert get.call_count == MAX_PAGES
+
+
+def test_serialization_failure_preserves_output(get, tmp_path):
+    get.return_value = response([metadata()])
+    path = tmp_path / "selection.yaml"
+    path.write_bytes(b"prior snapshot\n")
+
+    def fail_after_write(self, data, stream):
+        stream.write("partial document")
+        raise ValueError("serialization failed")
+
+    with patch("ruamel.yaml.YAML.dump", fail_after_write):
+        result = runner.invoke(app, [*expand, "-o", str(path)])
+    assert result.exit_code != 0
+    assert path.read_bytes() == b"prior snapshot\n"
+    assert list(tmp_path.iterdir()) == [path]

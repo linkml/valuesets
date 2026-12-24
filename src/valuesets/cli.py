@@ -6,6 +6,7 @@ import sys
 from contextlib import nullcontext
 from enum import Enum
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any, Dict, Iterator, List, Optional, Type
 
 import typer
@@ -407,8 +408,17 @@ def hf_expand(
     except HubError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(1) from exc
-    with (output.open("w", encoding="utf-8") if output else nullcontext(sys.stdout)) as stream:
-        YAML().dump(schema, stream)
+    if output is None:
+        YAML().dump(schema, sys.stdout)
+        return
+    output = output.resolve()
+    with TemporaryDirectory(dir=output.parent) as directory:
+        snapshot = Path(directory) / "snapshot.yaml"
+        with snapshot.open("w", encoding="utf-8") as stream:
+            YAML().dump(schema, stream)
+        if output.exists():
+            snapshot.chmod(output.stat().st_mode)
+        snapshot.replace(output)
 
 
 def main():
