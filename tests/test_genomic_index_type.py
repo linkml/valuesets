@@ -30,6 +30,7 @@ def bgzf_payload(data):
 
 
 def at_virtual_offset(filename, offset):
+    """Read from the indicated BGZF block through the end of the tiny fixture."""
     block, within = divmod(offset, 1 << 16)
     data = (DATA / filename).read_bytes()
     return bgzf_payload(data[block:])[within:]
@@ -101,5 +102,6 @@ def test_fai_sequence_lookup(index_types):
     assert (name, length, bases, width) == (b"c1", 10, 10, 11)
     with (DATA / "c1.fa").open("rb") as fasta:
         assert fasta.readline().split() == [b">" + name]
-        fasta.seek(offset + 2)
-        assert fasta.read(5) == b"CCGCG"  # c1:3-7, one-based inclusive
+        line, column = divmod(2, bases)  # zero-based start of c1:3-7
+        fasta.seek(offset + line * width + column)
+        assert fasta.read(5) == b"CCGCG"

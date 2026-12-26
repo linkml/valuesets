@@ -37,8 +37,8 @@ enums:
   GenomicIndexType:
     title: Genomic Index Type
     description: >-
-      Format of a genomic random-access index. Record index availability,
-      association with a specific primary file, and freshness separately.
+      Format of a genomic random-access index. Index availability, association
+      with a specific primary file, and freshness are separate properties.
     status: DRAFT
     instantiates:
     - valuesets_meta:ValueSetEnumDefinition
