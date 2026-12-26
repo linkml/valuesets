@@ -57,6 +57,10 @@
          <lastmod>2026-12-26</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/valuesets/elements/AlignmentSortOrder/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/valuesets/elements/AllelicStateEnum/</loc>
          <lastmod>2026-12-26</lastmod>
     </url>
@@ -3246,6 +3250,10 @@
     </url>
     <url>
          <loc>https://linkml.github.io/valuesets/elements/airway_path_model_type/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/alignment_sort_order/</loc>
          <lastmod>2026-12-26</lastmod>
     </url>
     <url>
