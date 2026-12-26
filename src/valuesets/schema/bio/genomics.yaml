@@ -13,6 +13,9 @@ prefixes:
   valuesets_meta: https://w3id.org/valuesets/meta/
 default_prefix: valuesets
 slots:
+  genomic_interval_convention:
+    description: Coordinate origin and endpoint inclusion used to report a genomic interval.
+    range: GenomicIntervalConvention
   genomic_index_type:
     description: Format of an index used for random access to genomic data.
     range: GenomicIndexType
@@ -34,6 +37,30 @@ slots:
     description: The type of sequence being represented
     range: SequenceType
 enums:
+  GenomicIntervalConvention:
+    title: Genomic Interval Convention
+    description: Numbering of bases and interpretation of the start and end of a genomic interval.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      ZERO_BASED_HALF_OPEN:
+        description: >-
+          The first base is numbered 0. The start is included and the end is excluded.
+          In BED, chr1 [10, 100) covers bases 10 through 99 (90 bases), while
+          chr2 [50, 50) denotes a boundary and covers zero bases.
+        see_also:
+        - https://genome.ucsc.edu/FAQ/FAQformat.html#format1
+      ONE_BASED_CLOSED:
+        description: >-
+          The first base is numbered 1 and both endpoints are included. The GFF3
+          EDEN binding site at 1000 through 1012 covers 13 bases, equivalent to
+          [999, 1012) in BED. An ordinary feature with equal endpoints covers one
+          base. For a zero-length feature such as an insertion site, GFF3 instead
+          uses equal endpoints to identify the boundary immediately after that
+          base in the direction of the landmark.
+        see_also:
+        - https://github.com/The-Sequence-Ontology/Specifications/blob/fe73505276dd324bf6a55773f3413fe2bed47af4/gff3.md#L42-L46
   GenomicIndexType:
     title: Genomic Index Type
     description: >-
