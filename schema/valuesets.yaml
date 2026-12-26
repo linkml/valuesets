@@ -42024,6 +42024,48 @@ enums:
       ANNOTATED:
         text: ANNOTATED
         description: Functionally annotated sequences
+  GenomicIntervalConvention:
+    name: GenomicIntervalConvention
+    definition_uri: https://w3id.org/valuesets/GenomicIntervalConvention
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Numbering of bases and interpretation of the start and end of a genomic
+      interval.
+    title: Genomic Interval Convention
+    from_schema: https://w3id.org/common-value-sets/genomics
+    status: DRAFT
+    permissible_values:
+      ZERO_BASED_HALF_OPEN:
+        text: ZERO_BASED_HALF_OPEN
+        description: The first base is numbered 0. The start is included and the end
+          is excluded.
+        examples:
+        - value: chr1 [10, 100)
+          description: BED interval covering bases 10 through 99 (90 bases).
+        - value: chr2 [50, 50)
+          description: Interbase site covering zero bases.
+        - value: chr2 [49, 50)
+          description: Single base immediately before that interbase site.
+        - value: chr1 [999, 1012)
+          description: The 13-base EDEN binding site expressed in BED coordinates.
+        see_also:
+        - https://genome.ucsc.edu/FAQ/FAQformat.html#format1
+      ONE_BASED_CLOSED:
+        text: ONE_BASED_CLOSED
+        description: The first base is numbered 1 and both endpoints are included.
+          An ordinary feature with equal endpoints covers one base. For a zero-length
+          feature such as an insertion site, GFF3 instead uses equal endpoints to
+          identify the boundary immediately after that base in the direction of the
+          landmark.
+        examples:
+        - value: chr1 [1000, 1012]
+          description: The EDEN binding site in GFF3 spans bases 1000 through 1012
+            inclusive.
+        - value: chr2 [50, 50]
+          description: An ordinary feature at base 50 occupies [49, 50) in BED. A
+            GFF3 insertion site with the same coordinates occupies [50, 50) in BED.
+        see_also:
+        - https://github.com/The-Sequence-Ontology/Specifications/blob/fe73505276dd324bf6a55773f3413fe2bed47af4/gff3.md?plain=1#L50-L54
   GenomicIndexType:
     name: GenomicIndexType
     definition_uri: https://w3id.org/valuesets/GenomicIndexType
@@ -91547,6 +91589,14 @@ slots:
     from_schema: https://w3id.org/valuesets/bio/sequencing_platforms
     slot_uri: valuesets:data_processing_level
     range: DataProcessingLevel
+  genomic_interval_convention:
+    name: genomic_interval_convention
+    definition_uri: https://w3id.org/valuesets/genomic_interval_convention
+    description: Coordinate origin and endpoint inclusion used to report a genomic
+      interval.
+    from_schema: https://w3id.org/common-value-sets/genomics
+    slot_uri: valuesets:genomic_interval_convention
+    range: GenomicIntervalConvention
   genomic_index_type:
     name: genomic_index_type
     definition_uri: https://w3id.org/valuesets/genomic_index_type
@@ -93877,7 +93927,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-26T17:07:46'
+source_file_date: '2026-12-26T23:09:14'
 source_file_size: 5139
-generation_date: '2026-12-26T17:09:34'
+generation_date: '2026-12-26T23:10:29'
 
