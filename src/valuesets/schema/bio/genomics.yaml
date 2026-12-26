@@ -5,6 +5,7 @@ id: https://w3id.org/common-value-sets/genomics
 imports:
 - linkml:types
 prefixes:
+  EDAM: http://edamontology.org/
   linkml: https://w3id.org/linkml/
   mixs: http://purl.obolibrary.org/obo/MIXS_
   valuesets: https://w3id.org/valuesets/
@@ -12,6 +13,9 @@ prefixes:
   valuesets_meta: https://w3id.org/valuesets/meta/
 default_prefix: valuesets
 slots:
+  genomic_index_type:
+    description: Format of an index used for random access to genomic data.
+    range: GenomicIndexType
   alignment_sort_order:
     description: Sort order declared by the SAM/BAM @HD SO header tag. Defaults to unknown when omitted.
     range: AlignmentSortOrder
@@ -30,6 +34,53 @@ slots:
     description: The type of sequence being represented
     range: SequenceType
 enums:
+  GenomicIndexType:
+    title: Genomic Index Type
+    description: >-
+      Format of a genomic random-access index. Record index availability,
+      association with a specific primary file, and freshness separately.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      BAI:
+        description: >-
+          BAM index using fixed hierarchical bins and a linear index for region
+          queries on coordinate-sorted BAM or BGZF-compressed SAM alignments.
+        meaning: EDAM:format_3327
+        see_also:
+        - https://samtools.github.io/hts-specs/SAMv1.pdf
+        - https://www.htslib.org/doc/samtools-index.html
+      CSI:
+        description: >-
+          Coordinate-sorted index with configurable binning depth and minimum
+          bin size, used for coordinate-sorted BAM, BCF and BGZF-compressed
+          text such as VCF, BED and SAM.
+        see_also:
+        - https://samtools.github.io/hts-specs/CSIv1.pdf
+        - https://www.htslib.org/doc/bcftools.html#index
+        - https://www.htslib.org/doc/tabix.html
+      CRAI:
+        description: >-
+          CRAM index mapping reference intervals to containers and slices
+          in a coordinate-sorted CRAM alignment file.
+        see_also:
+        - https://samtools.github.io/hts-specs/CRAMv3.pdf
+      TBI:
+        title: Tabix
+        description: >-
+          Tabix index for interval queries on position-sorted, BGZF-compressed,
+          tab-delimited genomic data such as VCF, BED and GFF.
+        meaning: EDAM:format_3616
+        see_also:
+        - https://samtools.github.io/hts-specs/tabix.pdf
+        - https://www.htslib.org/doc/tabix.html
+      FAI:
+        description: >-
+          Faidx text index recording sequence names, lengths, offsets and line
+          widths for random access to FASTA sequences or FASTQ sequences and qualities.
+        see_also:
+        - https://www.htslib.org/doc/faidx.html
   AlignmentSortOrder:
     title: Alignment Sort Order
     description: >-
