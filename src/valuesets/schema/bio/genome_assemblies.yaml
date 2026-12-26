@@ -49,6 +49,7 @@ enums:
     instantiates:
     - valuesets_meta:ValueSetEnumDefinition
     see_also:
+    - https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_assembly_report.txt
     - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chromAlias.txt
     permissible_values:
       UCSC:
@@ -56,7 +57,10 @@ enums:
         annotations:
           assembly_report_column: UCSC-style-name
       ASSEMBLY_SEQUENCE_NAME:
-        description: Sequence name assigned by the assembly submitter, for example 1 or MT in GRCh38.
+        description: >-
+          Sequence name assigned by the assembly submitter, for example 1 or MT in GRCh38.
+          Other providers can use the same names for some sequences. Check their alias tables
+          for the release when interpreting provider-specific files.
         annotations:
           assembly_report_column: Sequence-Name
       REFSEQ_ACCESSION:

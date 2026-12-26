@@ -21,13 +21,19 @@ def test_sequence_identifiers_by_release():
     with (ROOT / "examples/reference_assemblies/sequences.tsv").open() as report:
         rows = list(csv.DictReader(report, delimiter="\t"))
 
-    # Index the supplied rows by exact release and declared identifier convention.
+    # These curated rows have known RefSeq targets; full reports can contain "na".
+    # Index known identifiers by exact release and declared convention.
     resolved = {}
     for row in rows:
-        assert row["human_genome_build"] in builds
+        build = builds[row["human_genome_build"]]
+        if row["release"] != build.title:
+            assert row["release"] not in build.aliases
+            assert row["reference_assembly_accession"] != build.annotations["refseq_accession"].value
         accession = row["reference_assembly_accession"]
         assert re.fullmatch(accession_pattern, accession)
         for convention, column in columns.items():
+            if row[column] == "na":
+                continue
             key = (accession, convention, row[column])
             assert key not in resolved
             resolved[key] = row["RefSeq-Accn"]

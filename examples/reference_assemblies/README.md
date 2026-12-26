@@ -2,6 +2,8 @@
 
 A workflow can select a build and a particular FASTA together. For example, the GATK.GRCh37 configuration in [nf-core/sarek](https://github.com/nf-core/sarek/blob/master/conf/igenomes.config) selects `human_g1k_v37_decoy.fasta`. Record the FASTA distribution and checksum separately from its build.
 
+**Migration for patch-name lookups.** Earlier versions listed `GRCh37.p13` and `GRCh38.p14` as aliases on the base builds. For these inputs use `GRCh37` with `GCF_000001405.25` or `GRCh38` with `GCF_000001405.40`, respectively. A build code alone leaves the FASTA distribution unspecified.
+
 The TSV projects selected columns from NCBI assembly reports and adds the public build code, exact release name and versioned RefSeq assembly accession. The UCSC alias tables corroborate the sequence names on these rows.
 
 - GRCh37.p13 · [NCBI assembly report](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.25_GRCh37.p13/GCF_000001405.25_GRCh37.p13_assembly_report.txt) · [UCSC hg19 alias table](https://hgdownload.soe.ucsc.edu/goldenPath/hg19/bigZips/hg19.chromAlias.txt)
