@@ -13,6 +13,9 @@ prefixes:
   valuesets_meta: https://w3id.org/valuesets/meta/
 default_prefix: valuesets
 slots:
+  genomic_interval_convention:
+    description: Coordinate origin and endpoint inclusion used to report a genomic interval.
+    range: GenomicIntervalConvention
   genomic_index_type:
     description: Format of an index used for random access to genomic data.
     range: GenomicIndexType
@@ -34,6 +37,42 @@ slots:
     description: The type of sequence being represented
     range: SequenceType
 enums:
+  GenomicIntervalConvention:
+    title: Genomic Interval Convention
+    description: Numbering of bases and interpretation of the start and end of a genomic interval.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      ZERO_BASED_HALF_OPEN:
+        description: >-
+          The first base is numbered 0. The start is included and the end is excluded.
+        examples:
+        - value: chr1 [10, 100)
+          description: BED interval covering bases 10 through 99 (90 bases).
+        - value: chr2 [50, 50)
+          description: Interbase site covering zero bases.
+        - value: chr2 [49, 50)
+          description: Single base immediately before that interbase site.
+        - value: chr1 [999, 1012)
+          description: The 13-base EDEN binding site expressed in BED coordinates.
+        see_also:
+        - https://genome.ucsc.edu/FAQ/FAQformat.html#format1
+      ONE_BASED_CLOSED:
+        description: >-
+          The first base is numbered 1 and both endpoints are included.
+          An ordinary feature with equal endpoints covers one
+          base. For a zero-length feature such as an insertion site, GFF3 instead
+          uses equal endpoints to identify the boundary immediately after that
+          base in the direction of the landmark.
+        examples:
+        - value: chr1 [1000, 1012]
+          description: The EDEN binding site in GFF3 spans bases 1000 through 1012 inclusive.
+        - value: chr2 [50, 50]
+          description: An ordinary feature at base 50 occupies [49, 50) in BED.
+            A GFF3 insertion site with the same coordinates occupies [50, 50) in BED.
+        see_also:
+        - https://github.com/The-Sequence-Ontology/Specifications/blob/fe73505276dd324bf6a55773f3413fe2bed47af4/gff3.md?plain=1#L50-L54
   GenomicIndexType:
     title: Genomic Index Type
     description: >-
