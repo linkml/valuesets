@@ -10,9 +10,27 @@ from __future__ import annotations
 
 from valuesets.generators.rich_enum import RichEnum
 
+class SequenceIdentifierConvention(RichEnum):
+    """
+    Namespace used for sequence identifiers such as FASTA record names or VCF CHROM. Resolve names using the declared assembly's sequence report or provider alias table.
+    """
+    # Enum members
+    UCSC = "UCSC"
+    ASSEMBLY_SEQUENCE_NAME = "ASSEMBLY_SEQUENCE_NAME"
+    REFSEQ_ACCESSION = "REFSEQ_ACCESSION"
+    GENBANK_ACCESSION = "GENBANK_ACCESSION"
+
+# Set metadata after class creation
+SequenceIdentifierConvention._metadata = {
+    "UCSC": {'description': 'UCSC sequence name, for example chr1 or chrM in hg38.', 'annotations': {'assembly_report_column': 'UCSC-style-name'}},
+    "ASSEMBLY_SEQUENCE_NAME": {'description': 'Sequence name assigned by the assembly submitter, for example 1 or MT in GRCh38. Other providers can use the same names for some sequences. Check their alias tables for the release when interpreting provider-specific files.', 'annotations': {'assembly_report_column': 'Sequence-Name'}},
+    "REFSEQ_ACCESSION": {'description': 'Versioned RefSeq sequence accession, for example NC_000001.11.', 'annotations': {'assembly_report_column': 'RefSeq-Accn'}},
+    "GENBANK_ACCESSION": {'description': 'Versioned GenBank sequence accession, for example CM000663.2.', 'annotations': {'assembly_report_column': 'GenBank-Accn'}},
+}
+
 class HumanGenomeBuild(RichEnum):
     """
-    Human (Homo sapiens) reference genome assemblies. Permissible value names follow the Genome Reference Consortium (GRC) / NCBI assembly names; UCSC database names (hg38, hg19, ...) are given as aliases. Meanings are the INSDC assembly accessions for the base (unpatched) release; patch releases share the same coordinate system.
+    Human (Homo sapiens) reference genome assemblies. Permissible value names follow the Genome Reference Consortium (GRC) / NCBI assembly names; UCSC database names (hg38, hg19, ...) are given as aliases. Meanings are the INSDC assembly accessions for the base (unpatched) GRC release where available. A GRCh37 or GRCh38 workflow label can cover multiple patch releases and FASTA distributions. Record the exact assembly accession separately and identify the FASTA by provider, release and checksum when comparing files.
     """
     # Enum members
     GRCH38 = "GRCh38"
@@ -22,8 +40,8 @@ class HumanGenomeBuild(RichEnum):
 
 # Set metadata after class creation
 HumanGenomeBuild._metadata = {
-    "GRCH38": {'description': 'Genome Reference Consortium Human Build 38, released December 2013. Current primary human reference assembly (latest patch GRCh38.p14, GCA_000001405.29).', 'meaning': 'insdc.gca:GCA_000001405.15', 'annotations': {'ucsc_name': 'hg38', 'refseq_accession': 'GCF_000001405.26', 'ncbi_assembly_name': 'GRCh38'}, 'aliases': ['hg38', 'GRCh38', 'GRCh38.p14']},
-    "GRCH37": {'description': 'Genome Reference Consortium Human Build 37, released February 2009. UCSC hg19 is largely equivalent but uses a different mitochondrial sequence (NC_001807 rather than the rCRS NC_012920) and "chr"-prefixed sequence names.', 'meaning': 'insdc.gca:GCA_000001405.1', 'annotations': {'ucsc_name': 'hg19', 'refseq_accession': 'GCF_000001405.13', 'ncbi_assembly_name': 'GRCh37'}, 'aliases': ['hg19', 'GRCh37', 'GRCh37.p13', 'b37']},
+    "GRCH38": {'description': 'Genome Reference Consortium Human Build 38, released December 2013. Patch release GRCh38.p14 has its own assembly accession, GCA_000001405.29.', 'meaning': 'insdc.gca:GCA_000001405.15', 'annotations': {'ucsc_name': 'hg38', 'refseq_accession': 'GCF_000001405.26', 'ncbi_assembly_name': 'GRCh38'}, 'aliases': ['hg38', 'GRCh38']},
+    "GRCH37": {'description': 'Genome Reference Consortium Human Build 37, released February 2009. UCSC hg19 is largely equivalent but uses a different mitochondrial sequence (NC_001807 rather than the rCRS NC_012920) and "chr"-prefixed sequence names.', 'meaning': 'insdc.gca:GCA_000001405.1', 'annotations': {'ucsc_name': 'hg19', 'refseq_accession': 'GCF_000001405.13', 'ncbi_assembly_name': 'GRCh37'}, 'aliases': ['hg19', 'GRCh37', 'b37']},
     "NCBI36": {'description': 'NCBI Build 36.1 of the human genome, released March 2006. Superseded.', 'annotations': {'ucsc_name': 'hg18', 'refseq_accession': 'GCF_000001405.12', 'ncbi_assembly_name': 'NCBI36'}, 'aliases': ['hg18', 'NCBI Build 36']},
     "T2T_CHM13V2": {'description': 'Telomere-to-Telomere Consortium complete gapless assembly of the CHM13 hydatidiform mole cell line, version 2.0 (adds chrY from HG002), released 2022.', 'meaning': 'insdc.gca:GCA_009914755.4', 'annotations': {'ucsc_name': 'hs1', 'refseq_accession': 'GCF_009914755.1', 'ncbi_assembly_name': 'T2T-CHM13v2.0'}, 'aliases': ['T2T-CHM13v2.0', 'CHM13v2.0', 'hs1']},
 }
@@ -455,6 +473,7 @@ MarmosetChromosome._metadata = {
 }
 
 __all__ = [
+    "SequenceIdentifierConvention",
     "HumanGenomeBuild",
     "ModelOrganismGenomeBuild",
     "HumanChromosome",
