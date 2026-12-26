@@ -12,6 +12,10 @@ prefixes:
   valuesets_meta: https://w3id.org/valuesets/meta/
 default_prefix: valuesets
 slots:
+  alignment_sort_order:
+    description: Sort order declared by the SAM/BAM @HD SO header tag. Defaults to unknown when omitted.
+    range: AlignmentSortOrder
+    ifabsent: AlignmentSortOrder(unknown)
   cds_phase:
     description: For features of type CDS (coding sequence), the phase indicates where the feature begins with reference
       to the reading frame
@@ -26,6 +30,27 @@ slots:
     description: The type of sequence being represented
     range: SequenceType
 enums:
+  AlignmentSortOrder:
+    title: Alignment Sort Order
+    description: >-
+      Primary alignment order declared in the SAM/BAM header. Verifying the order
+      requires inspecting the alignment records.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    see_also:
+    - https://github.com/samtools/hts-specs/blob/510c107ba89aa13113818c9e4fa3071283cb7f7b/SAMv1.tex#L233-L243
+    permissible_values:
+      unknown:
+        description: Order is unknown. This is the default when the @HD line or its SO tag is absent.
+      unsorted:
+        description: The header explicitly declares the alignments unsorted.
+      queryname:
+        description: Alignments are ordered by query name using a consistent comparison throughout the file.
+      coordinate:
+        description: >-
+          Alignments are ordered by reference sequence in @SQ header order, then by
+          leftmost position. Records without a reference name follow all named references.
   CdsPhaseType:
     title: Cds Phase Type
     description: For features of type CDS (coding sequence), the phase indicates where the feature begins with reference
