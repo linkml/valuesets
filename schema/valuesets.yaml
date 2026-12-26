@@ -42024,6 +42024,56 @@ enums:
       ANNOTATED:
         text: ANNOTATED
         description: Functionally annotated sequences
+  GenomicIndexType:
+    name: GenomicIndexType
+    definition_uri: https://w3id.org/valuesets/GenomicIndexType
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Format of a genomic random-access index. Index availability, association
+      with a specific primary file, and freshness are separate properties.
+    title: Genomic Index Type
+    from_schema: https://w3id.org/common-value-sets/genomics
+    status: DRAFT
+    permissible_values:
+      BAI:
+        text: BAI
+        description: BAM index using fixed hierarchical bins and a linear index for
+          region queries on coordinate-sorted BAM or BGZF-compressed SAM alignments.
+        meaning: EDAM:format_3327
+        see_also:
+        - https://samtools.github.io/hts-specs/SAMv1.pdf
+        - https://www.htslib.org/doc/samtools-index.html
+      CSI:
+        text: CSI
+        description: Coordinate-sorted index with configurable binning depth and minimum
+          bin size, used for coordinate-sorted BAM, BCF and BGZF-compressed text such
+          as VCF, BED and SAM.
+        see_also:
+        - https://samtools.github.io/hts-specs/CSIv1.pdf
+        - https://www.htslib.org/doc/bcftools.html#index
+        - https://www.htslib.org/doc/tabix.html
+      CRAI:
+        text: CRAI
+        description: CRAM index mapping reference intervals to containers and slices
+          in a coordinate-sorted CRAM alignment file.
+        see_also:
+        - https://samtools.github.io/hts-specs/CRAMv3.pdf
+      TBI:
+        text: TBI
+        description: Tabix index for interval queries on position-sorted, BGZF-compressed,
+          tab-delimited genomic data such as VCF, BED and GFF.
+        meaning: EDAM:format_3616
+        title: Tabix
+        see_also:
+        - https://samtools.github.io/hts-specs/tabix.pdf
+        - https://www.htslib.org/doc/tabix.html
+      FAI:
+        text: FAI
+        description: Faidx text index recording sequence names, lengths, offsets and
+          line widths for random access to FASTA sequences or FASTQ sequences and
+          qualities.
+        see_also:
+        - https://www.htslib.org/doc/faidx.html
   AlignmentSortOrder:
     name: AlignmentSortOrder
     definition_uri: https://w3id.org/valuesets/AlignmentSortOrder
@@ -91497,6 +91547,13 @@ slots:
     from_schema: https://w3id.org/valuesets/bio/sequencing_platforms
     slot_uri: valuesets:data_processing_level
     range: DataProcessingLevel
+  genomic_index_type:
+    name: genomic_index_type
+    definition_uri: https://w3id.org/valuesets/genomic_index_type
+    description: Format of an index used for random access to genomic data.
+    from_schema: https://w3id.org/common-value-sets/genomics
+    slot_uri: valuesets:genomic_index_type
+    range: GenomicIndexType
   alignment_sort_order:
     name: alignment_sort_order
     definition_uri: https://w3id.org/valuesets/alignment_sort_order
@@ -93820,7 +93877,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-26T16:35:00'
+source_file_date: '2026-12-26T17:07:46'
 source_file_size: 5139
-generation_date: '2026-12-26T16:36:56'
+generation_date: '2026-12-26T17:09:34'
 

@@ -1233,6 +1233,10 @@
          <lastmod>2026-12-26</lastmod>
     </url>
     <url>
+         <loc>https://linkml.github.io/valuesets/elements/GenomicIndexType/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
          <loc>https://linkml.github.io/valuesets/elements/GeologicalEra/</loc>
          <lastmod>2026-12-26</lastmod>
     </url>
@@ -4338,6 +4342,10 @@
     </url>
     <url>
          <loc>https://linkml.github.io/valuesets/elements/genome_feature/</loc>
+         <lastmod>2026-12-26</lastmod>
+    </url>
+    <url>
+         <loc>https://linkml.github.io/valuesets/elements/genomic_index_type/</loc>
          <lastmod>2026-12-26</lastmod>
     </url>
     <url>
