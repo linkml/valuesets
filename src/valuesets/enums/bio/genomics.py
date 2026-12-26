@@ -10,6 +10,44 @@ from __future__ import annotations
 
 from valuesets.generators.rich_enum import RichEnum
 
+class GenomicIndexType(RichEnum):
+    """
+    Format of a genomic random-access index. Index availability, association with a specific primary file, and freshness are separate properties.
+    """
+    # Enum members
+    BAI = "BAI"
+    CSI = "CSI"
+    CRAI = "CRAI"
+    TBI = "TBI"
+    FAI = "FAI"
+
+# Set metadata after class creation
+GenomicIndexType._metadata = {
+    "BAI": {'description': 'BAM index using fixed hierarchical bins and a linear index for region queries on coordinate-sorted BAM or BGZF-compressed SAM alignments.', 'meaning': 'EDAM:format_3327'},
+    "CSI": {'description': 'Coordinate-sorted index with configurable binning depth and minimum bin size, used for coordinate-sorted BAM, BCF and BGZF-compressed text such as VCF, BED and SAM.'},
+    "CRAI": {'description': 'CRAM index mapping reference intervals to containers and slices in a coordinate-sorted CRAM alignment file.'},
+    "TBI": {'description': 'Tabix index for interval queries on position-sorted, BGZF-compressed, tab-delimited genomic data such as VCF, BED and GFF.', 'meaning': 'EDAM:format_3616'},
+    "FAI": {'description': 'Faidx text index recording sequence names, lengths, offsets and line widths for random access to FASTA sequences or FASTQ sequences and qualities.'},
+}
+
+class AlignmentSortOrder(RichEnum):
+    """
+    Primary alignment order declared in the SAM/BAM header. Verifying the order requires inspecting the alignment records.
+    """
+    # Enum members
+    UNKNOWN = "unknown"
+    UNSORTED = "unsorted"
+    QUERYNAME = "queryname"
+    COORDINATE = "coordinate"
+
+# Set metadata after class creation
+AlignmentSortOrder._metadata = {
+    "UNKNOWN": {'description': 'Order is unknown. This is the default when the @HD line or its SO tag is absent.'},
+    "UNSORTED": {'description': 'The header explicitly declares the alignments unsorted.'},
+    "QUERYNAME": {'description': 'Alignments are ordered by query name using a consistent comparison throughout the file.'},
+    "COORDINATE": {'description': 'Alignments are ordered by reference sequence in @SQ header order, then by leftmost position. Records without a reference name follow all named references.'},
+}
+
 class CdsPhaseType(RichEnum):
     """
     For features of type CDS (coding sequence), the phase indicates where the feature begins with reference to the reading frame. The phase is one of the integers 0, 1, or 2, indicating the number of bases that should be removed from the beginning of this feature to reach the first base of the next codon.
@@ -83,6 +121,8 @@ SequenceType._metadata = {
 }
 
 __all__ = [
+    "GenomicIndexType",
+    "AlignmentSortOrder",
     "CdsPhaseType",
     "ContigCollectionType",
     "StrandType",
