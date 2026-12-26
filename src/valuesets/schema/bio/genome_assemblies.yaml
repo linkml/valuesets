@@ -23,6 +23,13 @@ slots:
   human_genome_build:
     description: Reference genome build (assembly) for human sequence coordinates
     range: HumanGenomeBuild
+  reference_assembly_accession:
+    description: Versioned GenBank or RefSeq assembly accession for the specific release used.
+    range: string
+    pattern: '^(GCA|GCF)_[0-9]{9}\.[0-9]+$'
+  sequence_identifier_convention:
+    description: Naming convention used for sequence identifiers in a reference or derived file.
+    range: SequenceIdentifierConvention
   model_organism_genome_build:
     description: Reference genome build (assembly) for a model organism
     range: ModelOrganismGenomeBuild
@@ -33,13 +40,46 @@ slots:
     description: A mouse chromosome
     range: MouseChromosome
 enums:
+  SequenceIdentifierConvention:
+    title: Sequence Identifier Convention
+    description: >-
+      Namespace used for sequence identifiers such as FASTA record names or VCF CHROM.
+      Resolve names using the declared assembly's sequence report or provider alias table.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    see_also:
+    - https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_assembly_report.txt
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chromAlias.txt
+    permissible_values:
+      UCSC:
+        description: UCSC sequence name, for example chr1 or chrM in hg38.
+        annotations:
+          assembly_report_column: UCSC-style-name
+      ASSEMBLY_SEQUENCE_NAME:
+        description: >-
+          Sequence name assigned by the assembly submitter, for example 1 or MT in GRCh38.
+          Other providers can use the same names for some sequences. Check their alias tables
+          for the release when interpreting provider-specific files.
+        annotations:
+          assembly_report_column: Sequence-Name
+      REFSEQ_ACCESSION:
+        description: Versioned RefSeq sequence accession, for example NC_000001.11.
+        annotations:
+          assembly_report_column: RefSeq-Accn
+      GENBANK_ACCESSION:
+        description: Versioned GenBank sequence accession, for example CM000663.2.
+        annotations:
+          assembly_report_column: GenBank-Accn
   HumanGenomeBuild:
     title: Human Genome Build
     description: >-
       Human (Homo sapiens) reference genome assemblies. Permissible value names follow the
       Genome Reference Consortium (GRC) / NCBI assembly names; UCSC database names (hg38, hg19,
       ...) are given as aliases. Meanings are the INSDC assembly accessions for the base (unpatched)
-      release; patch releases share the same coordinate system.
+      GRC release where available. A GRCh37 or GRCh38 workflow label can cover multiple
+      patch releases and FASTA distributions. Record the exact assembly accession separately
+      and identify the FASTA by provider, release and checksum when comparing files.
     status: DRAFT
     contributors:
     - orcid:0000-0002-6601-2165
@@ -53,13 +93,12 @@ enums:
       GRCh38:
         title: GRCh38
         description: >-
-          Genome Reference Consortium Human Build 38, released December 2013. Current primary
-          human reference assembly (latest patch GRCh38.p14, GCA_000001405.29).
+          Genome Reference Consortium Human Build 38, released December 2013. Patch release
+          GRCh38.p14 has its own assembly accession, GCA_000001405.29.
         meaning: insdc.gca:GCA_000001405.15
         aliases:
         - hg38
         - GRCh38
-        - GRCh38.p14
         annotations:
           ucsc_name: hg38
           refseq_accession: GCF_000001405.26
@@ -74,7 +113,6 @@ enums:
         aliases:
         - hg19
         - GRCh37
-        - GRCh37.p13
         - b37
         annotations:
           ucsc_name: hg19
