@@ -16,7 +16,7 @@ def read_fixture(filename):
             return struct.unpack("<i", stream.read(4))[0]
 
         assert stream.read(4) == b"BAM\x01"
-        header = stream.read(read_int()).decode().splitlines()
+        header = stream.read(read_int()).rstrip(b"\0").decode().splitlines()
         references = [(stream.read(read_int()), read_int()) for _ in range(read_int())]
         records = []
         while size_bytes := stream.read(4):
@@ -35,7 +35,7 @@ def sort_order(header):
     return "unknown"
 
 
-def test_alignment_sort_order():
+def test_alignment_sort_order_declarations():
     schema = SchemaView(str(ROOT / "src/valuesets/schema/valuesets.yaml"))
     slot = schema.get_slot("alignment_sort_order")
     assert slot.range == "AlignmentSortOrder"
@@ -43,8 +43,8 @@ def test_alignment_sort_order():
     values = schema.get_enum(slot.range).permissible_values
     assert set(values) == {"unknown", "unsorted", "queryname", "coordinate"}
 
-    header, references, records = read_fixture("bam1.bam")
-    sorted_header, sorted_references, sorted_records = read_fixture("bam1_sorted.bam")
+    header, _, _ = read_fixture("bam1.bam")
+    sorted_header, _, _ = read_fixture("bam1_sorted.bam")
     assert not any(line.startswith("@HD\t") for line in header)
     assert sorted_header[0] == "@HD\tVN:1.3\tSO:coordinate"
     for lines, expected in [(header, "unknown"), (["@HD\tVN:1.6"], "unknown"), (sorted_header, "coordinate")]:
@@ -52,6 +52,19 @@ def test_alignment_sort_order():
         assert declared == expected
         assert declared in values
 
+
+def test_fixture_record_order():
+    _, references, records = read_fixture("bam1.bam")
+    _, sorted_references, sorted_records = read_fixture("bam1_sorted.bam")
     assert references == sorted_references
     assert len(records) == 200
     assert records == sorted_records
+
+    # BAM refIDs index the reference dictionary. Records without a reference
+    # (refID -1) follow all placed records and may appear in any relative order.
+    keys = []
+    for record in sorted_records:
+        ref_id, pos = struct.unpack_from("<ii", record)
+        assert -1 <= ref_id < len(references)
+        keys.append((len(references), 0) if ref_id == -1 else (ref_id, pos))
+    assert keys == sorted(keys)
