@@ -727,7 +727,7 @@
 
 
 <h1 id="enum-humangenomebuild">Enum: HumanGenomeBuild</h1>
-<p><em>Human (Homo sapiens) reference genome assemblies. Permissible value names follow the Genome Reference Consortium (GRC) / NCBI assembly names; UCSC database names (hg38, hg19, ...) are given as aliases. Meanings are the INSDC assembly accessions for the base (unpatched) release; patch releases share the same coordinate system.</em></p>
+<p><em>Human (Homo sapiens) reference genome assemblies. Permissible value names follow the Genome Reference Consortium (GRC) / NCBI assembly names; UCSC database names (hg38, hg19, ...) are given as aliases. Meanings are the INSDC assembly accessions for the base (unpatched) GRC release where available. A GRCh37 or GRCh38 workflow label can cover multiple patch releases and FASTA distributions. Record the exact assembly accession separately and identify the FASTA by provider, release and checksum when comparing files.</em></p>
 <p>URI: <a href="https://w3id.org/valuesets/HumanGenomeBuild">valuesets:HumanGenomeBuild</a></p>
 <!-- bioportal-link -->
 <p><a href="https://bioportal.bioontology.org/ontologies/VALUESETS?p=classes&amp;conceptid=https%3A%2F%2Fw3id.org%2Fvaluesets%2FHumanGenomeBuild">View in BioPortal</a></p>
@@ -750,7 +750,7 @@
 <td>GRCh38</td>
 <td>GRCh38</td>
 <td><a href="https://identifiers.org/insdc.gca:GCA_000001405.15">insdc.gca:GCA_000001405.15</a></td>
-<td>Genome Reference Consortium Human Build 38, released December 2013. Current primary human reference assembly (latest patch GRCh38.p14, GCA_000001405.29).</td>
+<td>Genome Reference Consortium Human Build 38, released December 2013. Patch release GRCh38.p14 has its own assembly accession, GCA_000001405.29.</td>
 <td>GRCh38</td>
 <td>GCF_000001405.26</td>
 <td>hg38</td>
@@ -839,7 +839,10 @@ annotations:
 description: Human (Homo sapiens) reference genome assemblies. Permissible value names
   follow the Genome Reference Consortium (GRC) / NCBI assembly names; UCSC database
   names (hg38, hg19, ...) are given as aliases. Meanings are the INSDC assembly accessions
-  for the base (unpatched) release; patch releases share the same coordinate system.
+  for the base (unpatched) GRC release where available. A GRCh37 or GRCh38 workflow
+  label can cover multiple patch releases and FASTA distributions. Record the exact
+  assembly accession separately and identify the FASTA by provider, release and checksum
+  when comparing files.
 title: Human Genome Build
 from_schema: https://w3id.org/valuesets
 contributors:
@@ -851,7 +854,7 @@ permissible_values:
   GRCh38:
     text: GRCh38
     description: Genome Reference Consortium Human Build 38, released December 2013.
-      Current primary human reference assembly (latest patch GRCh38.p14, GCA_000001405.29).
+      Patch release GRCh38.p14 has its own assembly accession, GCA_000001405.29.
     meaning: insdc.gca:GCA_000001405.15
     annotations:
       ucsc_name:
@@ -867,7 +870,6 @@ permissible_values:
     aliases:
     - hg38
     - GRCh38
-    - GRCh38.p14
   GRCh37:
     text: GRCh37
     description: Genome Reference Consortium Human Build 37, released February 2009.
@@ -888,7 +890,6 @@ permissible_values:
     aliases:
     - hg19
     - GRCh37
-    - GRCh37.p13
     - b37
   NCBI36:
     text: NCBI36

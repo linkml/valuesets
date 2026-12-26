@@ -42161,6 +42161,52 @@ enums:
       AMINO_ACID:
         text: AMINO_ACID
         description: An amino acid sequence, as would be found in an FAA file.
+  SequenceIdentifierConvention:
+    name: SequenceIdentifierConvention
+    definition_uri: https://w3id.org/valuesets/SequenceIdentifierConvention
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Namespace used for sequence identifiers such as FASTA record names
+      or VCF CHROM. Resolve names using the declared assembly's sequence report or
+      provider alias table.
+    title: Sequence Identifier Convention
+    from_schema: https://w3id.org/valuesets/bio/genome_assemblies
+    see_also:
+    - https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_assembly_report.txt
+    - https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.chromAlias.txt
+    status: DRAFT
+    permissible_values:
+      UCSC:
+        text: UCSC
+        description: UCSC sequence name, for example chr1 or chrM in hg38.
+        annotations:
+          assembly_report_column:
+            tag: assembly_report_column
+            value: UCSC-style-name
+      ASSEMBLY_SEQUENCE_NAME:
+        text: ASSEMBLY_SEQUENCE_NAME
+        description: Sequence name assigned by the assembly submitter, for example
+          1 or MT in GRCh38. Other providers can use the same names for some sequences.
+          Check their alias tables for the release when interpreting provider-specific
+          files.
+        annotations:
+          assembly_report_column:
+            tag: assembly_report_column
+            value: Sequence-Name
+      REFSEQ_ACCESSION:
+        text: REFSEQ_ACCESSION
+        description: Versioned RefSeq sequence accession, for example NC_000001.11.
+        annotations:
+          assembly_report_column:
+            tag: assembly_report_column
+            value: RefSeq-Accn
+      GENBANK_ACCESSION:
+        text: GENBANK_ACCESSION
+        description: Versioned GenBank sequence accession, for example CM000663.2.
+        annotations:
+          assembly_report_column:
+            tag: assembly_report_column
+            value: GenBank-Accn
   HumanGenomeBuild:
     name: HumanGenomeBuild
     definition_uri: https://w3id.org/valuesets/HumanGenomeBuild
@@ -42176,8 +42222,10 @@ enums:
     description: Human (Homo sapiens) reference genome assemblies. Permissible value
       names follow the Genome Reference Consortium (GRC) / NCBI assembly names; UCSC
       database names (hg38, hg19, ...) are given as aliases. Meanings are the INSDC
-      assembly accessions for the base (unpatched) release; patch releases share the
-      same coordinate system.
+      assembly accessions for the base (unpatched) GRC release where available. A
+      GRCh37 or GRCh38 workflow label can cover multiple patch releases and FASTA
+      distributions. Record the exact assembly accession separately and identify the
+      FASTA by provider, release and checksum when comparing files.
     title: Human Genome Build
     from_schema: https://w3id.org/valuesets/bio/genome_assemblies
     contributors:
@@ -42188,8 +42236,7 @@ enums:
       GRCh38:
         text: GRCh38
         description: Genome Reference Consortium Human Build 38, released December
-          2013. Current primary human reference assembly (latest patch GRCh38.p14,
-          GCA_000001405.29).
+          2013. Patch release GRCh38.p14 has its own assembly accession, GCA_000001405.29.
         meaning: insdc.gca:GCA_000001405.15
         annotations:
           ucsc_name:
@@ -42205,7 +42252,6 @@ enums:
         aliases:
         - hg38
         - GRCh38
-        - GRCh38.p14
       GRCh37:
         text: GRCh37
         description: Genome Reference Consortium Human Build 37, released February
@@ -42227,7 +42273,6 @@ enums:
         aliases:
         - hg19
         - GRCh37
-        - GRCh37.p13
         - b37
       NCBI36:
         text: NCBI36
@@ -91459,6 +91504,23 @@ slots:
     from_schema: https://w3id.org/valuesets/bio/genome_assemblies
     slot_uri: valuesets:human_genome_build
     range: HumanGenomeBuild
+  reference_assembly_accession:
+    name: reference_assembly_accession
+    definition_uri: https://w3id.org/valuesets/reference_assembly_accession
+    description: Versioned GenBank or RefSeq assembly accession for the specific release
+      used.
+    from_schema: https://w3id.org/valuesets/bio/genome_assemblies
+    slot_uri: valuesets:reference_assembly_accession
+    range: string
+    pattern: ^(GCA|GCF)_[0-9]{9}\.[0-9]+$
+  sequence_identifier_convention:
+    name: sequence_identifier_convention
+    definition_uri: https://w3id.org/valuesets/sequence_identifier_convention
+    description: Naming convention used for sequence identifiers in a reference or
+      derived file.
+    from_schema: https://w3id.org/valuesets/bio/genome_assemblies
+    slot_uri: valuesets:sequence_identifier_convention
+    range: SequenceIdentifierConvention
   model_organism_genome_build:
     name: model_organism_genome_build
     definition_uri: https://w3id.org/valuesets/model_organism_genome_build
@@ -93720,7 +93782,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-24T10:07:07'
+source_file_date: '2026-12-26T04:26:08'
 source_file_size: 5139
-generation_date: '2026-12-24T10:08:35'
+generation_date: '2026-12-26T04:27:32'
 
