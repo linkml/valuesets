@@ -10,6 +10,24 @@ from __future__ import annotations
 
 from valuesets.generators.rich_enum import RichEnum
 
+class AlignmentSortOrder(RichEnum):
+    """
+    Primary alignment order declared in the SAM/BAM header. Verifying the order requires inspecting the alignment records.
+    """
+    # Enum members
+    UNKNOWN = "unknown"
+    UNSORTED = "unsorted"
+    QUERYNAME = "queryname"
+    COORDINATE = "coordinate"
+
+# Set metadata after class creation
+AlignmentSortOrder._metadata = {
+    "UNKNOWN": {'description': 'Order is unknown. This is the default when the @HD line or its SO tag is absent.'},
+    "UNSORTED": {'description': 'The header explicitly declares the alignments unsorted.'},
+    "QUERYNAME": {'description': 'Alignments are ordered by query name using a consistent comparison throughout the file.'},
+    "COORDINATE": {'description': 'Alignments are ordered by reference sequence in @SQ header order, then by leftmost position. Records without a reference name follow all named references.'},
+}
+
 class CdsPhaseType(RichEnum):
     """
     For features of type CDS (coding sequence), the phase indicates where the feature begins with reference to the reading frame. The phase is one of the integers 0, 1, or 2, indicating the number of bases that should be removed from the beginning of this feature to reach the first base of the next codon.
@@ -83,6 +101,7 @@ SequenceType._metadata = {
 }
 
 __all__ = [
+    "AlignmentSortOrder",
     "CdsPhaseType",
     "ContigCollectionType",
     "StrandType",
