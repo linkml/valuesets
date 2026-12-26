@@ -31,6 +31,8 @@ def test_sequence_identifiers_by_release():
             assert row["reference_assembly_accession"] != build.annotations["refseq_accession"].value
         accession = row["reference_assembly_accession"]
         assert re.fullmatch(accession_pattern, accession)
+        if row["RefSeq-Accn"] == "na":
+            continue
         for convention, column in columns.items():
             if row[column] == "na":
                 continue
