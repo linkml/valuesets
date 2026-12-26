@@ -60,7 +60,7 @@ enums:
           uses equal endpoints to identify the boundary immediately after that
           base in the direction of the landmark.
         see_also:
-        - https://github.com/The-Sequence-Ontology/Specifications/blob/fe73505276dd324bf6a55773f3413fe2bed47af4/gff3.md#L42-L46
+        - https://github.com/The-Sequence-Ontology/Specifications/blob/fe73505276dd324bf6a55773f3413fe2bed47af4/gff3.md?plain=1#L50-L54
   GenomicIndexType:
     title: Genomic Index Type
     description: >-
