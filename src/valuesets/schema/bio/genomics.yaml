@@ -6,6 +6,7 @@ imports:
 - linkml:types
 prefixes:
   EDAM: http://edamontology.org/
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
   linkml: https://w3id.org/linkml/
   mixs: http://purl.obolibrary.org/obo/MIXS_
   valuesets: https://w3id.org/valuesets/
@@ -13,6 +14,9 @@ prefixes:
   valuesets_meta: https://w3id.org/valuesets/meta/
 default_prefix: valuesets
 slots:
+  genomic_file_compression:
+    description: Compression applied to the genomic file as a whole.
+    range: GenomicFileCompression
   genomic_interval_convention:
     description: Coordinate origin and endpoint inclusion used to report a genomic interval.
     range: GenomicIntervalConvention
@@ -37,6 +41,37 @@ slots:
     description: The type of sequence being represented
     range: SequenceType
 enums:
+  GenomicFileCompression:
+    title: Genomic File Compression
+    description: File-level compression used to store genomic data such as FASTQ or VCF.
+    status: DRAFT
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      UNCOMPRESSED:
+        title: Uncompressed File
+        description: The file stores its payload directly without compression.
+        meaning: NCIT:C190381
+      GZIP:
+        description: Ordinary gzip compression, excluding the BGZF subtype.
+        broad_mappings:
+        - EDAM:format_3989
+        see_also:
+        - https://www.rfc-editor.org/rfc/rfc1952
+      BGZF:
+        title: Blocked GNU Zip Format
+        description: >-
+          A gzip-compatible sequence of independently decompressible blocks.
+          Each block has a BC extra subfield recording its compressed size minus one.
+          Standard gzip readers can decode the stream sequentially. Block offsets
+          support random access. To build a tabix index, the input records must
+          also be in a supported tab-delimited format and sorted by genomic coordinate.
+        broad_mappings:
+        - EDAM:format_3989
+        see_also:
+        - https://samtools.github.io/hts-specs/SAMv1.pdf
+        - https://www.htslib.org/doc/bgzip.html
+        - https://www.htslib.org/doc/tabix.html
   GenomicIntervalConvention:
     title: Genomic Interval Convention
     description: Numbering of bases and interpretation of the start and end of a genomic interval.
