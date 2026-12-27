@@ -4,9 +4,9 @@ import gzip
 import struct
 from pathlib import Path
 
-import pysam
 import pytest
 from linkml_runtime import SchemaView
+from puretabix.tabix import TabixIndexedFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "tests/data/genomic_compression"
@@ -74,6 +74,7 @@ def test_gzip_with_unrelated_extra_subfield():
 
 def test_bgzf_indexed_region(compression_values):
     assert compression_of(VCF.read_bytes()) == compression_values["BGZF"].text
-    with pysam.TabixFile(str(VCF), index=str(VCF) + ".tbi") as tabix:
-        record, = tabix.fetch(region="20:1110696-1110696")
+    with VCF.open("rb") as data, VCF.with_suffix(".bgz.tbi").open("rb") as index:
+        tabix = TabixIndexedFile.from_files(data, index)
+        record, = tabix.fetch_lines("20", 1110696, 1110696)
     assert record.split("\t")[:5] == ["20", "1110696", "rs6040355", "A", "G,T"]

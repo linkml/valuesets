@@ -53,6 +53,7 @@ enums:
         description: The file stores its payload directly without compression.
         meaning: NCIT:C190381
       GZIP:
+        title: Ordinary gzip
         description: Ordinary gzip compression, excluding the BGZF subtype.
         broad_mappings:
         - EDAM:format_3989
@@ -62,7 +63,7 @@ enums:
         title: Blocked GNU Zip Format
         description: >-
           A gzip-compatible sequence of independently decompressible blocks.
-          Each block has a BC extra subfield recording its compressed size minus one.
+          Each block has a BC extra subfield recording the total block size minus one.
           Standard gzip readers can decode the stream sequentially. Block offsets
           support random access. To build a tabix index, the input records must
           also be in a supported tab-delimited format and sorted by genomic coordinate.
