@@ -42024,6 +42024,44 @@ enums:
       ANNOTATED:
         text: ANNOTATED
         description: Functionally annotated sequences
+  GenomicFileCompression:
+    name: GenomicFileCompression
+    definition_uri: https://w3id.org/valuesets/GenomicFileCompression
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: File-level compression used to store genomic data such as FASTQ or
+      VCF.
+    title: Genomic File Compression
+    from_schema: https://w3id.org/common-value-sets/genomics
+    status: DRAFT
+    permissible_values:
+      UNCOMPRESSED:
+        text: UNCOMPRESSED
+        description: The file stores its payload directly without compression.
+        meaning: NCIT:C190381
+        title: Uncompressed File
+      GZIP:
+        text: GZIP
+        description: Ordinary gzip compression, excluding the BGZF subtype.
+        title: Ordinary gzip
+        see_also:
+        - https://www.rfc-editor.org/rfc/rfc1952
+        broad_mappings:
+        - EDAM:format_3989
+      BGZF:
+        text: BGZF
+        description: A gzip-compatible sequence of independently decompressible blocks.
+          Each block has a BC extra subfield recording the total block size minus
+          one. Standard gzip readers can decode the stream sequentially. Block offsets
+          support random access. To build a tabix index, the input records must also
+          be in a supported tab-delimited format and sorted by genomic coordinate.
+        title: Blocked GNU Zip Format
+        see_also:
+        - https://samtools.github.io/hts-specs/SAMv1.pdf
+        - https://www.htslib.org/doc/bgzip.html
+        - https://www.htslib.org/doc/tabix.html
+        broad_mappings:
+        - EDAM:format_3989
   GenomicIntervalConvention:
     name: GenomicIntervalConvention
     definition_uri: https://w3id.org/valuesets/GenomicIntervalConvention
@@ -91589,6 +91627,13 @@ slots:
     from_schema: https://w3id.org/valuesets/bio/sequencing_platforms
     slot_uri: valuesets:data_processing_level
     range: DataProcessingLevel
+  genomic_file_compression:
+    name: genomic_file_compression
+    definition_uri: https://w3id.org/valuesets/genomic_file_compression
+    description: Compression applied to the genomic file as a whole.
+    from_schema: https://w3id.org/common-value-sets/genomics
+    slot_uri: valuesets:genomic_file_compression
+    range: GenomicFileCompression
   genomic_interval_convention:
     name: genomic_interval_convention
     definition_uri: https://w3id.org/valuesets/genomic_interval_convention
@@ -93927,7 +93972,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-26T23:09:14'
+source_file_date: '2026-12-27T17:20:13'
 source_file_size: 5139
-generation_date: '2026-12-26T23:10:29'
+generation_date: '2026-12-27T17:21:58'
 
