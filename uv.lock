@@ -2503,6 +2503,15 @@ wheels = [
 ]
 
 [[package]]
+name = "puretabix"
+version = "5.4.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/21/b4/946c81ccf63fbac991184d146ad6f4c3715987770f9c6443fc4384552180/puretabix-5.4.0.tar.gz", hash = "sha256:9c6d307ccb97fb55498e4e82f532afb2635e576454b6479da0c74af12681749d", size = 21985 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/59/60/593949da3a0f288873b8d5c83142158033a2194ec8744884424aebcc1797/puretabix-5.4.0-py3-none-any.whl", hash = "sha256:1ef9067e8dd0f8d91a9f4eff6fd482347dd664f01a51ebf45c4b184a283f5882", size = 21828 },
+]
+
+[[package]]
 name = "pycparser"
 version = "2.23"
 source = { registry = "https://pypi.org/simple" }
@@ -3916,6 +3925,7 @@ dev = [
     { name = "mkdocs-material" },
     { name = "mkdocs-mermaid2-plugin" },
     { name = "mknotebooks" },
+    { name = "puretabix" },
 ]
 
 [package.metadata]
@@ -3935,6 +3945,7 @@ dev = [
     { name = "mkdocs-material", specifier = ">=8.2.8" },
     { name = "mkdocs-mermaid2-plugin", specifier = ">=1.1.1" },
     { name = "mknotebooks", specifier = ">=0.8.0" },
+    { name = "puretabix", specifier = ">=5.4.0" },
 ]
 
 [[package]]
