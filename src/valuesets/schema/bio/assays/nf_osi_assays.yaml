@@ -64,7 +64,7 @@ enums:
         - snRNA-seq
       SPATIAL_TRANSCRIPTOMICS:
         description: Spatially resolved transcriptomics
-        meaning: EFO:0008992
+        meaning: EFO:0008994
       LNCRNA_SEQ:
         description: Long non-coding RNA sequencing
         aliases:
