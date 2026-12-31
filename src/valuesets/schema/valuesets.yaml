@@ -109,6 +109,7 @@ imports:
 - bio/assays/bio_assay
 - bio/assays/enzymology
 - bio/assays/immunology
+- bio/assays/spatial_transcriptomics
 - bio/assays/protein_engineering
 - bio/assays/toxicology
 - ecological_interactions

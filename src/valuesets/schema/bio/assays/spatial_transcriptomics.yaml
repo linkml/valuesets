@@ -1,0 +1,250 @@
+name: spatial_transcriptomics
+title: Spatial Transcriptomics Value Sets
+description: >-
+  Value sets for spatially resolved transcriptomics: the platform or method a
+  study used, and the spatial resolution it measures at. The platform list
+  covers the methods with ten or more published studies in the Spatial
+  Transcriptomics Data Atlas (https://spatial.kilianmaire.com, snapshot
+  2026-12-28), plus a few less common methods with their own EFO term.
+id: https://w3id.org/valuesets/bio/assays/spatial_transcriptomics
+imports:
+- linkml:types
+prefixes:
+  linkml: https://w3id.org/linkml/
+  valuesets: https://w3id.org/valuesets/
+  EFO: http://www.ebi.ac.uk/efo/EFO_
+  orcid: https://orcid.org/
+  valuesets_meta: https://w3id.org/valuesets/meta/
+default_prefix: valuesets
+slots:
+  spatial_transcriptomics_platform:
+    description: Spatial transcriptomics platform or method used to generate the data
+    range: SpatialTranscriptomicsPlatformEnum
+  spatial_transcriptomics_resolution:
+    description: Spatial resolution at which a spatial transcriptomics method measures expression
+    range: SpatialTranscriptomicsResolutionEnum
+enums:
+  SpatialTranscriptomicsPlatformEnum:
+    title: Spatial Transcriptomics Platforms
+    description: >-
+      Platforms and methods for measuring gene expression in place in a tissue
+      section. Meanings point to the EFO assay class, not the EFO instrument
+      class, where EFO has both (Xenium, CosMx). Annotations give the readout
+      (sequencing of spatially barcoded capture, or imaging of probes in situ)
+      and the usual resolution, as a SpatialTranscriptomicsResolutionEnum value. Methods with
+      no EFO term are listed without a meaning.
+    status: DRAFT
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      VISIUM:
+        title: Visium
+        description: 10x Genomics Visium Spatial Gene Expression, sequencing of transcripts captured on a grid of barcoded spots
+        meaning: EFO:0010961
+        aliases:
+        - 10x Visium
+        - Visium Spatial Gene Expression
+        annotations:
+          manufacturer: 10x Genomics
+          readout: sequencing
+          resolution: SPOT
+      VISIUM_HD:
+        title: Visium HD
+        description: 10x Genomics Visium HD, sequencing-based capture on a continuous lawn of small barcoded squares
+        meaning: EFO:0920058
+        aliases:
+        - Visium HD Spatial Gene Expression
+        annotations:
+          manufacturer: 10x Genomics
+          readout: sequencing
+          resolution: SUBCELLULAR
+      XENIUM:
+        title: Xenium
+        description: 10x Genomics Xenium in situ analysis, imaging of targeted RNA panels in intact tissue
+        meaning: EFO:0920126
+        aliases:
+        - 10x Xenium
+        annotations:
+          manufacturer: 10x Genomics
+          readout: imaging
+          resolution: SUBCELLULAR
+      GEOMX:
+        title: GeoMx DSP
+        description: NanoString GeoMx Digital Spatial Profiler, profiling of RNA or protein from user-selected regions of interest
+        meaning: EFO:0920109
+        aliases:
+        - GeoMx Digital Spatial Profiler
+        - NanoString digital spatial profiling
+        annotations:
+          manufacturer: NanoString
+          readout: sequencing
+          resolution: SPOT
+      COSMX:
+        title: CosMx SMI
+        description: NanoString CosMx Spatial Molecular Imager, cyclic in situ hybridization with sequential imaging
+        meaning: EFO:0022994
+        aliases:
+        - CosMx
+        - CosMx Spatial Molecular Imager
+        annotations:
+          manufacturer: NanoString
+          readout: imaging
+          resolution: SUBCELLULAR
+      MERFISH:
+        title: MERFISH
+        description: Multiplexed error-robust fluorescence in situ hybridization
+        meaning: EFO:0008992
+        aliases:
+        - multiplexed error-robust fluorescence in situ hybridization
+        - MERSCOPE
+        annotations:
+          readout: imaging
+          resolution: SUBCELLULAR
+      SEQFISH:
+        title: seqFISH
+        description: Sequential fluorescence in situ hybridization, including seqFISH+
+        meaning: EFO:0008991
+        aliases:
+        - sequential fluorescence in situ hybridization
+        - seqFISH+
+        annotations:
+          readout: imaging
+          resolution: SUBCELLULAR
+      STARMAP:
+        title: STARmap
+        description: Spatially-resolved transcript amplicon readout mapping, in situ sequencing in hydrogel-embedded tissue
+        meaning: EFO:0030000
+        aliases:
+        - Spatially-resolved Transcript Amplicon Readout Mapping
+        annotations:
+          readout: imaging
+          resolution: SUBCELLULAR
+      IN_SITU_SEQUENCING:
+        title: In situ sequencing
+        description: In situ sequencing of padlock-probe or rolling-circle amplicons in tissue, including the commercial CARTANA kit
+        meaning: EFO:0008989
+        aliases:
+        - ISS
+        - CARTANA
+        annotations:
+          readout: imaging
+          resolution: SUBCELLULAR
+      EXSEQ:
+        title: ExSeq
+        description: Expansion sequencing, in situ sequencing in expanded tissue
+        meaning: EFO:0700006
+        aliases:
+        - expansion sequencing
+        annotations:
+          readout: imaging
+          resolution: SUBCELLULAR
+      MOLECULAR_CARTOGRAPHY:
+        title: Molecular Cartography
+        description: Resolve Biosciences Molecular Cartography, combinatorial single-molecule fluorescence in situ hybridization
+        annotations:
+          manufacturer: Resolve Biosciences
+          readout: imaging
+          resolution: SUBCELLULAR
+      OSMFISH:
+        title: osmFISH
+        description: Cyclic-ouroboros single-molecule fluorescence in situ hybridization
+        annotations:
+          readout: imaging
+          resolution: SUBCELLULAR
+      STEREO_SEQ:
+        title: Stereo-seq
+        description: Spatial enhanced resolution omics sequencing on DNA nanoball patterned arrays
+        meaning: EFO:0920125
+        aliases:
+        - Spatial Enhanced Resolution Omics Sequencing
+        - STOmics
+        annotations:
+          readout: sequencing
+          resolution: SUBCELLULAR
+      SLIDE_SEQ:
+        title: Slide-seq
+        description: Transfer of RNA from a tissue section onto a surface of DNA-barcoded beads with known positions
+        meaning: EFO:0009920
+        annotations:
+          readout: sequencing
+          resolution: NEAR_CELLULAR
+      SLIDE_SEQ_V2:
+        title: Slide-seqV2
+        description: Slide-seq with improved capture efficiency
+        meaning: EFO:0030062
+        is_a: SLIDE_SEQ
+        annotations:
+          readout: sequencing
+          resolution: NEAR_CELLULAR
+      CURIO_SEEKER:
+        title: Curio Seeker
+        description: Curio Bioscience Seeker, a commercial bead-array kit based on Slide-seq
+        is_a: SLIDE_SEQ
+        annotations:
+          manufacturer: Curio Bioscience
+          readout: sequencing
+          resolution: NEAR_CELLULAR
+        comments:
+        - EFO has terms only for the 3 mm (EFO:0920002) and 10 mm (EFO:0920003) kit sizes, so no meaning is given
+      HDST:
+        title: HDST
+        description: High-definition spatial transcriptomics, capture on randomly deposited barcoded beads in small wells
+        aliases:
+        - high-definition spatial transcriptomics
+        annotations:
+          readout: sequencing
+          resolution: NEAR_CELLULAR
+      DBIT_SEQ:
+        title: DBiT-seq
+        description: Deterministic barcoding in tissue by microfluidic channels, for spatial omics sequencing
+        meaning: EFO:0920106
+        aliases:
+        - Deterministic Barcoding in Tissue for Spatial Omics Sequencing
+        annotations:
+          readout: sequencing
+          resolution: NEAR_CELLULAR
+      SEQ_SCOPE:
+        title: Seq-Scope
+        description: Spatial barcoding on an Illumina flow cell surface
+        meaning: EFO:0920122
+        annotations:
+          readout: sequencing
+          resolution: SUBCELLULAR
+      SPATIAL_TRANSCRIPTOMICS_ST:
+        title: Spatial Transcriptomics (ST)
+        description: >-
+          The original array-based Spatial Transcriptomics method, on slides of
+          barcoded spots, that 10x Genomics later developed into Visium
+        aliases:
+        - ST
+        annotations:
+          readout: sequencing
+          resolution: SPOT
+      OTHER:
+        title: Other
+        description: A spatial transcriptomics method not listed here
+  SpatialTranscriptomicsResolutionEnum:
+    title: Spatial Transcriptomics Resolution
+    description: >-
+      The spatial unit a spatial transcriptomics method measures expression in,
+      relative to the size of a cell. These are the three classes used by the
+      Spatial Transcriptomics Data Atlas.
+    status: DRAFT
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    permissible_values:
+      SPOT:
+        title: Spot
+        description: Each measurement pools transcripts from a spot or region larger than a cell, usually several cells
+      NEAR_CELLULAR:
+        title: Near-cellular
+        description: Each measurement unit is about the size of one cell (roughly 10 micrometres), so it may mix transcripts from neighbouring cells
+      SUBCELLULAR:
+        title: Subcellular
+        description: Transcripts are located individually, or in units smaller than a cell, so expression can be assigned to segmented cells
