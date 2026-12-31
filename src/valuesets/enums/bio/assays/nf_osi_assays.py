@@ -52,7 +52,7 @@ SequencingAssayEnum._metadata = {
     "RNA_SEQ": {'description': 'RNA sequencing to profile transcriptome', 'meaning': 'OBI:0001271', 'aliases': ['RNA-seq']},
     "SINGLE_CELL_RNA_SEQ": {'description': 'Single-cell RNA sequencing', 'meaning': 'OBI:0002631', 'aliases': ['scRNA-seq']},
     "SINGLE_NUCLEUS_RNA_SEQ": {'description': 'Single-nucleus RNA sequencing', 'aliases': ['snRNA-seq']},
-    "SPATIAL_TRANSCRIPTOMICS": {'description': 'Spatially resolved transcriptomics', 'meaning': 'EFO:0008992'},
+    "SPATIAL_TRANSCRIPTOMICS": {'description': 'Spatially resolved transcriptomics', 'meaning': 'EFO:0008994'},
     "LNCRNA_SEQ": {'description': 'Long non-coding RNA sequencing', 'aliases': ['lncRNA-seq']},
     "MIRNA_SEQ": {'description': 'MicroRNA sequencing', 'meaning': 'OBI:0002112', 'aliases': ['miRNA-seq']},
     "RIBO_SEQ": {'description': 'Ribosome profiling sequencing', 'aliases': ['Ribo-seq']},
