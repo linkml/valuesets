@@ -124,6 +124,7 @@ imports:
 - medical/dicom
 - medical/imaging_deidentification
 - medical/imaging_data_management
+- medical/imaging_platforms
 - medical/family_history
 - medical/pediatric_oncology/diagnosis_categories
 - medical/pediatric_oncology/iccc3
@@ -50532,7 +50533,7 @@ enums:
       SPATIAL_TRANSCRIPTOMICS:
         text: SPATIAL_TRANSCRIPTOMICS
         description: Spatially resolved transcriptomics
-        meaning: EFO:0008992
+        meaning: EFO:0008994
       LNCRNA_SEQ:
         text: LNCRNA_SEQ
         description: Long non-coding RNA sequencing
@@ -59735,6 +59736,701 @@ enums:
         title: CM4AI
         aliases:
         - Functional Genomics
+  MRIPlatformEnum:
+    name: MRIPlatformEnum
+    definition_uri: https://w3id.org/valuesets/MRIPlatformEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Specific MRI scanner models from major manufacturers. Includes field
+      strength information (1.5T, 3T, 7T) for proper data interpretation.
+    title: MRI Scanner Platforms
+    from_schema: https://w3id.org/valuesets/medical/imaging_platforms
+    see_also:
+    - https://nf-osi.github.io/nf-metadata-dictionary/
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      SIEMENS_AVANTO_1_5T:
+        text: SIEMENS_AVANTO_1_5T
+        description: Siemens Magnetom Avanto 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Siemens Avanto 1.5T
+      SIEMENS_AVANTO_FIT_1_5T:
+        text: SIEMENS_AVANTO_FIT_1_5T
+        description: Siemens Magnetom Avanto Fit 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Siemens Avanto Fit 1.5T
+      SIEMENS_AERA_1_5T:
+        text: SIEMENS_AERA_1_5T
+        description: Siemens Magnetom Aera 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Siemens Magnetom Aera 1.5T
+      SIEMENS_ESPREE_1_5T:
+        text: SIEMENS_ESPREE_1_5T
+        description: Siemens Magnetom Espree 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Siemens Magnetom Espree 1.5T
+      SIEMENS_TRIO_3T:
+        text: SIEMENS_TRIO_3T
+        description: Siemens Magnetom Trio 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Siemens Magnetom Trio 3T
+      SIEMENS_VERIO_3T:
+        text: SIEMENS_VERIO_3T
+        description: Siemens Magnetom Verio 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Siemens Magnetom Verio 3T
+      SIEMENS_SKYRA_3T:
+        text: SIEMENS_SKYRA_3T
+        description: Siemens Magnetom Skyra 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Siemens Magnetom Skyra 3T
+      SIEMENS_PRISMA_3T:
+        text: SIEMENS_PRISMA_3T
+        description: Siemens Magnetom Prisma 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Siemens Magnetom Prisma 3T
+      SIEMENS_PRISMA_FIT_3T:
+        text: SIEMENS_PRISMA_FIT_3T
+        description: Siemens Magnetom Prisma Fit 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Siemens
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Siemens Magnetom Prisma Fit 3T
+      GE_SIGNA_EXCITE_1_5T:
+        text: GE_SIGNA_EXCITE_1_5T
+        description: GE Signa Excite 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: GE Healthcare
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - GE Signa Excite 1.5T
+      GE_SIGNA_GENESIS_1_5T:
+        text: GE_SIGNA_GENESIS_1_5T
+        description: GE Signa Genesis 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: GE Healthcare
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - GE Signa Genesis 1.5T
+      GE_SIGNA_HDXT_1_5T:
+        text: GE_SIGNA_HDXT_1_5T
+        description: GE Signa HDxt 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: GE Healthcare
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - GE Signa HDxt 1.5T
+      GE_OPTIMA_MR450W_1_5T:
+        text: GE_OPTIMA_MR450W_1_5T
+        description: GE Optima MR450W 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: GE Healthcare
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - GE Optima MR450W 1.5T
+      GE_SIGNA_HDXT_3T:
+        text: GE_SIGNA_HDXT_3T
+        description: GE Signa HDxt 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: GE Healthcare
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - GE Signa HDxt 3T
+      GE_DISCOVERY_MR750_3T:
+        text: GE_DISCOVERY_MR750_3T
+        description: GE Discovery MR750 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: GE Healthcare
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - GE Discovery MR750 3T
+      GE_SIGNA_PREMIER_3T:
+        text: GE_SIGNA_PREMIER_3T
+        description: GE Signa Premier 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: GE Healthcare
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - GE Signa Premier 3T
+      PHILIPS_PANORAMA_1_0T:
+        text: PHILIPS_PANORAMA_1_0T
+        description: Philips Panorama 1.0T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Philips Healthcare
+          field_strength:
+            tag: field_strength
+            value: 1.0T
+        aliases:
+        - Philips Panorama 1.0T
+      PHILIPS_ACHIEVA_1_5T:
+        text: PHILIPS_ACHIEVA_1_5T
+        description: Philips Achieva 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Philips Healthcare
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Philips Achieva 1.5T
+      PHILIPS_INGENIA_1_5T:
+        text: PHILIPS_INGENIA_1_5T
+        description: Philips Ingenia 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Philips Healthcare
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Philips Ingenia 1.5T
+      PHILIPS_ACHIEVA_3T:
+        text: PHILIPS_ACHIEVA_3T
+        description: Philips Achieva 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Philips Healthcare
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Philips Achieva 3T
+      PHILIPS_INTERA_ACHIEVA_3T:
+        text: PHILIPS_INTERA_ACHIEVA_3T
+        description: Philips Intera Achieva 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Philips Healthcare
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Philips Intera Achieva 3T
+      PHILIPS_INGENIA_3T:
+        text: PHILIPS_INGENIA_3T
+        description: Philips Ingenia 3T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Philips Healthcare
+          field_strength:
+            tag: field_strength
+            value: 3T
+        aliases:
+        - Philips Ingenia 3T
+      HITACHI_ECHELON_1_5T:
+        text: HITACHI_ECHELON_1_5T
+        description: Hitachi Echelon 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Hitachi
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Hitachi Echelon 1.5T
+      HITACHI_OASIS_1_2T:
+        text: HITACHI_OASIS_1_2T
+        description: Hitachi Oasis 1.2T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Hitachi
+          field_strength:
+            tag: field_strength
+            value: 1.2T
+        aliases:
+        - Hitachi Oasis 1.2T
+      TOSHIBA_VANTAGE_TITAN_1_5T:
+        text: TOSHIBA_VANTAGE_TITAN_1_5T
+        description: Toshiba Vantage Titan 1.5T MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Toshiba/Canon
+          field_strength:
+            tag: field_strength
+            value: 1.5T
+        aliases:
+        - Toshiba Vantage Titan 1.5T
+      BRUKER_BIOSPEC_7T:
+        text: BRUKER_BIOSPEC_7T
+        description: Bruker Biospec 7T research MRI scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Bruker
+          field_strength:
+            tag: field_strength
+            value: 7T
+          type:
+            tag: type
+            value: research
+        aliases:
+        - 7T Bruker Biospec
+  MicroscopyPlatformEnum:
+    name: MicroscopyPlatformEnum
+    definition_uri: https://w3id.org/valuesets/MicroscopyPlatformEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Microscopy imaging systems and platforms
+    title: Microscopy Platforms
+    from_schema: https://w3id.org/valuesets/medical/imaging_platforms
+    see_also:
+    - https://nf-osi.github.io/nf-metadata-dictionary/
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      ZEISS_LSM_700:
+        text: ZEISS_LSM_700
+        description: Zeiss LSM 700 confocal microscope
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Zeiss
+          type:
+            tag: type
+            value: confocal
+        aliases:
+        - Zeiss LSM 700
+      ZEISS_LSM_980:
+        text: ZEISS_LSM_980
+        description: Zeiss LSM 980 confocal microscope
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Zeiss
+          type:
+            tag: type
+            value: confocal
+        aliases:
+        - Zeiss LSM 980
+      ZEISS_LSM:
+        text: ZEISS_LSM
+        description: Zeiss LSM confocal microscope (general)
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Zeiss
+          type:
+            tag: type
+            value: confocal
+        aliases:
+        - Zeiss LSM
+      LEICA_APERIO_AT2:
+        text: LEICA_APERIO_AT2
+        description: Leica Aperio AT2 whole slide scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Leica
+          type:
+            tag: type
+            value: slide scanner
+        aliases:
+        - Leica Aperio AT2
+      APERIO_CS2:
+        text: APERIO_CS2
+        description: Aperio CS2 slide scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Leica
+          type:
+            tag: type
+            value: slide scanner
+        aliases:
+        - Aperio CS2
+      LEICA_MZ16:
+        text: LEICA_MZ16
+        description: Leica MZ16 stereomicroscope
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Leica
+          type:
+            tag: type
+            value: stereomicroscope
+        aliases:
+        - Leica MZ16
+      LEICA_S9:
+        text: LEICA_S9
+        description: Leica S9 stereomicroscope
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Leica
+          type:
+            tag: type
+            value: stereomicroscope
+        aliases:
+        - Leica S9 Stereomicroscope
+      OLYMPUS_IX73:
+        text: OLYMPUS_IX73
+        description: Olympus IX73 inverted microscope
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Olympus
+          type:
+            tag: type
+            value: inverted fluorescence
+        aliases:
+        - Olympus IX73
+      OLYMPUS_DP80:
+        text: OLYMPUS_DP80
+        description: Olympus DP80 camera system
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Olympus
+          type:
+            tag: type
+            value: camera
+        aliases:
+        - Olympus DP80
+      PANNORAMIC_250_FLASH:
+        text: PANNORAMIC_250_FLASH
+        description: 3DHISTECH Pannoramic 250 Flash slide scanner
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: 3DHISTECH
+          type:
+            tag: type
+            value: slide scanner
+        aliases:
+        - Pannoramic 250 Flash
+      PHILIPS_FEI_TECNAI_12:
+        text: PHILIPS_FEI_TECNAI_12
+        description: Philips FEI Tecnai 12 electron microscope
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: FEI/Thermo Fisher
+          type:
+            tag: type
+            value: TEM
+        aliases:
+        - Philips FEI Tecnai 12
+      ECHO_CONFOCAL:
+        text: ECHO_CONFOCAL
+        description: ECHO confocal imaging system
+        annotations:
+          type:
+            tag: type
+            value: confocal
+        aliases:
+        - ECHO Confocal
+  ImagingSystemPlatformEnum:
+    name: ImagingSystemPlatformEnum
+    definition_uri: https://w3id.org/valuesets/ImagingSystemPlatformEnum
+    instantiates:
+    - valuesets_meta:ValueSetEnumDefinition
+    description: Other imaging systems including plate readers, flow cytometers, and
+      specialized systems
+    title: Other Imaging System Platforms
+    from_schema: https://w3id.org/valuesets/medical/imaging_platforms
+    see_also:
+    - https://nf-osi.github.io/nf-metadata-dictionary/
+    contributors:
+    - orcid:0000-0002-6601-2165
+    - https://github.com/anthropics/claude-code
+    status: DRAFT
+    permissible_values:
+      ENVISION_MULTIPLATE_READER:
+        text: ENVISION_MULTIPLATE_READER
+        description: PerkinElmer EnVision 2103 Multiplate Reader
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: PerkinElmer
+          type:
+            tag: type
+            value: plate reader
+        aliases:
+        - EnVision 2103 Multiplate Reader
+      SPECTRAMAX_M_SERIES:
+        text: SPECTRAMAX_M_SERIES
+        description: Molecular Devices SpectraMax M Series
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Molecular Devices
+          type:
+            tag: type
+            value: plate reader
+        aliases:
+        - Spectramax M Series
+      VARIOSKAN_LUX:
+        text: VARIOSKAN_LUX
+        description: Thermo Scientific Varioskan LUX
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Thermo Fisher
+          type:
+            tag: type
+            value: plate reader
+        aliases:
+        - Varioskan LUX
+      PROMEGA_GLOMAX_DISCOVER:
+        text: PROMEGA_GLOMAX_DISCOVER
+        description: Promega GloMax Discover
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Promega
+          type:
+            tag: type
+            value: plate reader
+        aliases:
+        - Promega GloMax Discover
+      BD_FACS_CALIBUR:
+        text: BD_FACS_CALIBUR
+        description: BD FACS Calibur flow cytometer
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: BD Biosciences
+          type:
+            tag: type
+            value: flow cytometer
+        aliases:
+        - BD FACS Calibur
+      BD_FACSSYMPHONY:
+        text: BD_FACSSYMPHONY
+        description: BD FACSymphony flow cytometer
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: BD Biosciences
+          type:
+            tag: type
+            value: flow cytometer
+        aliases:
+        - BD FACSymphony
+      IVIS_SPECTRUM:
+        text: IVIS_SPECTRUM
+        description: PerkinElmer IVIS Spectrum In Vivo Imaging System
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: PerkinElmer
+          type:
+            tag: type
+            value: in vivo bioluminescence
+        aliases:
+        - IVIS Spectrum In Vivo Imaging System
+      NANOSTRING_COSMX:
+        text: NANOSTRING_COSMX
+        description: NanoString CosMx Spatial Molecular Imager
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: NanoString
+          type:
+            tag: type
+            value: spatial transcriptomics
+        aliases:
+        - Nanostring CosMx
+      NANOSTRING_GEOMX:
+        text: NANOSTRING_GEOMX
+        description: NanoString GeoMx Digital Spatial Profiler
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: NanoString
+          type:
+            tag: type
+            value: spatial profiling
+        aliases:
+        - Nanostring GeoMx
+      VISIUM_10X:
+        text: VISIUM_10X
+        description: 10x Genomics Visium Spatial Gene Expression
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: 10x Genomics
+          type:
+            tag: type
+            value: spatial transcriptomics
+        aliases:
+        - 10x Visium Spatial Gene Expression
+      VEVO_3100:
+        text: VEVO_3100
+        description: Vevo 3100 Imaging System (ultrasound)
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: FUJIFILM VisualSonics
+          type:
+            tag: type
+            value: ultrasound
+        aliases:
+        - Vevo 3100 Imaging System
+      VENTANA_BENCHMARK_XT:
+        text: VENTANA_BENCHMARK_XT
+        description: Ventana Benchmark XT automated staining
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Roche
+          type:
+            tag: type
+            value: automated IHC stainer
+        aliases:
+        - Ventana Benchmark XT
+      VECTRA_H1:
+        text: VECTRA_H1
+        description: Vectra H1 3D Imaging System (Perkin Elmer)
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: PerkinElmer
+          type:
+            tag: type
+            value: multispectral imaging
+        aliases:
+        - Vectra H1 3D Imaging System
+      XF24_EXTRACELLULAR_FLUX:
+        text: XF24_EXTRACELLULAR_FLUX
+        description: Agilent XF24 Extracellular Flux Analyzer
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: Agilent/Seahorse
+          type:
+            tag: type
+            value: metabolic analyzer
+        aliases:
+        - XF24 Extracellular Flux Analyzer
+      LICOR_ODYSSEY_CLX:
+        text: LICOR_ODYSSEY_CLX
+        description: LI-COR Odyssey CLx Imaging System
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: LI-COR
+          type:
+            tag: type
+            value: western blot imager
+        aliases:
+        - LI-COR Odyssey CLx
+      BIORAD_CHEMIDOC_MP:
+        text: BIORAD_CHEMIDOC_MP
+        description: BioRad ChemiDoc MP Imaging System
+        annotations:
+          manufacturer:
+            tag: manufacturer
+            value: BioRad
+          type:
+            tag: type
+            value: gel/western imager
+        aliases:
+        - BioRad ChemiDoc MP Imaging System
   FamilyRelationship:
     name: FamilyRelationship
     definition_uri: https://w3id.org/valuesets/FamilyRelationship
@@ -92453,6 +93149,27 @@ slots:
     from_schema: https://w3id.org/valuesets/medical/imaging_data_management
     slot_uri: valuesets:bridge2ai_data_generation_project
     range: Bridge2AIDataGenerationProjectEnum
+  mri_platform:
+    name: mri_platform
+    definition_uri: https://w3id.org/valuesets/mri_platform
+    description: MRI scanner platform
+    from_schema: https://w3id.org/valuesets/medical/imaging_platforms
+    slot_uri: valuesets:mri_platform
+    range: MRIPlatformEnum
+  microscopy_platform:
+    name: microscopy_platform
+    definition_uri: https://w3id.org/valuesets/microscopy_platform
+    description: Microscopy imaging platform
+    from_schema: https://w3id.org/valuesets/medical/imaging_platforms
+    slot_uri: valuesets:microscopy_platform
+    range: MicroscopyPlatformEnum
+  imaging_system_platform:
+    name: imaging_system_platform
+    definition_uri: https://w3id.org/valuesets/imaging_system_platform
+    description: Other imaging system platform
+    from_schema: https://w3id.org/valuesets/medical/imaging_platforms
+    slot_uri: valuesets:imaging_system_platform
+    range: ImagingSystemPlatformEnum
   family_relationship:
     name: family_relationship
     definition_uri: https://w3id.org/valuesets/family_relationship
@@ -93972,7 +94689,7 @@ classes:
     class_uri: valuesets:Fake
 metamodel_version: 1.7.0
 source_file: valuesets.yaml
-source_file_date: '2026-12-27T17:20:13'
-source_file_size: 5139
-generation_date: '2026-12-27T17:21:58'
+source_file_date: '2026-12-31T18:42:50'
+source_file_size: 5167
+generation_date: '2026-12-31T18:44:29'
 
