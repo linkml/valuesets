@@ -90,14 +90,40 @@ PublicationType._metadata = {
     "SOFTWARE_PAPER": {'description': 'Software or tools paper', 'meaning': 'FABIO:ResearchPaper'},
     "PROTOCOL": {'description': 'Research protocol or methodology', 'meaning': 'FABIO:Protocol'},
     "PREPRINT": {'description': 'Preprint or unrefereed manuscript', 'meaning': 'FABIO:Preprint'},
-    "POSTPRINT": {'description': 'Accepted manuscript after peer review', 'meaning': 'FABIO:Preprint'},
-    "PUBLISHED_VERSION": {'description': 'Final published version', 'meaning': 'IAO:0000311'},
+    "POSTPRINT": {'description': "The author's manuscript accepted for publication after peer review. COAR abbreviates accepted manuscript as AM.", 'meaning': 'COAR_VERSION:c_ab4af688f83e57aa', 'aliases': ['accepted manuscript']},
+    "PUBLISHED_VERSION": {'description': 'The fixed version of record formally declared published by the publisher.', 'meaning': 'COAR_VERSION:c_970fb48d4fbd8a85', 'aliases': ['version of record']},
     "PATENT": {'description': 'Patent or patent application', 'meaning': 'FABIO:Patent'},
     "STANDARD": {'description': 'Technical standard or specification', 'meaning': 'FABIO:Standard'},
     "BLOG_POST": {'description': 'Academic blog post', 'meaning': 'FABIO:BlogPost'},
     "PRESENTATION": {'description': 'Presentation slides or talk', 'meaning': 'FABIO:Presentation'},
     "LECTURE": {'description': 'Lecture or educational material', 'meaning': 'FABIO:Presentation'},
     "ANNOTATION": {'description': 'Annotation or scholarly note', 'meaning': 'FABIO:Annotation'},
+}
+
+class COARVersionType(RichEnum):
+    """
+    Identifies the version of a resource using the COAR Version Types vocabulary.
+    """
+    # Enum members
+    AM = "AM"
+    AO = "AO"
+    CVOR = "CVoR"
+    EVOR = "EVoR"
+    NA = "NA"
+    P = "P"
+    SMUR = "SMUR"
+    VOR = "VoR"
+
+# Set metadata after class creation
+COARVersionType._metadata = {
+    "AM": {'description': 'A manuscript accepted for publication, for which a second party takes permanent responsibility.', 'meaning': 'COAR_VERSION:c_ab4af688f83e57aa', 'aliases': ['accepted manuscript', 'accepted version', 'postprint version']},
+    "AO": {'description': 'A version the author takes responsibility for and considers ready to submit for formal peer review.', 'meaning': 'COAR_VERSION:c_b1a7d7d4d402bcce', 'aliases': ["author's original", 'draft', 'preprint version']},
+    "CVOR": {'description': 'A version of record corrected for errors introduced by the author, publisher, or during processing.', 'meaning': 'COAR_VERSION:c_e19f295774971610', 'aliases': ['corrected version of record']},
+    "EVOR": {'description': 'A version of record updated or enhanced with supplementary material.', 'meaning': 'COAR_VERSION:c_dc82b40f9837b551', 'aliases': ['enhanced version of record']},
+    "NA": {'description': 'The version type does not apply or is unknown.', 'meaning': 'COAR_VERSION:c_be7fb7dd8ff6fe43', 'aliases': ['not applicable (or unknown)']},
+    "P": {'description': 'A production version between acceptance and publication, such as a copy-edited manuscript or a galley, page, or revised proof.', 'meaning': 'COAR_VERSION:c_fa2ee174bc00049f', 'aliases': ['proof']},
+    "SMUR": {'description': 'A submitted manuscript undergoing formal expert review managed by a publishing entity that will decide whether to accept it.', 'meaning': 'COAR_VERSION:c_71e4c1898caa6e32', 'aliases': ['submitted manuscript under review', 'submitted version']},
+    "VOR": {'description': 'A fixed version formally declared published by the publisher, including a citable, fixed early release.', 'meaning': 'COAR_VERSION:c_970fb48d4fbd8a85', 'aliases': ['version of record', 'publisher version']},
 }
 
 class PeerReviewStatus(RichEnum):
@@ -546,6 +572,7 @@ CitationStyle._metadata = {
 
 __all__ = [
     "PublicationType",
+    "COARVersionType",
     "PeerReviewStatus",
     "AcademicDegree",
     "LicenseType",
